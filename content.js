@@ -50,7 +50,7 @@ export const SERVICES = [
     id: "residential",
     slug: "residential-moving",
     title: "Residential Moving",
-    shortDesc: "Local and long-distance home moves. Houses, apartments, condos, senior relocations, and downsizing - handled with care.",
+    shortDesc: "Local and long-distance home moves. Houses, apartments, condos, senior relocations, and downsizing, all handled with care.",
     fullDesc: "Whether you're moving across town or across the state, we make home moves smooth, efficient, and stress-free. Houses, apartments, condos, townhouses, senior relocations, and downsizing - we've done it all.",
     features: [
       "Local & long-distance moves",

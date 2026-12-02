@@ -245,47 +245,46 @@ a { touch-action: manipulation; }
 }
 
 /* ─── SITE HEADER ───
-   Full navigation only from 1200px, where all eight links and the phone
-   number fit on one line; below that the compact menu (same links). The
-   logo is the cropped wordmark (components/Header.js). */
-.site-header-row { height: 100px; }
-.site-logo { display: block; height: 78px; width: auto; }
+   Slim 76px desktop bar: 5 links + phone number fit cleanly down to 960px
+   so laptops keep full desktop navigation. Below 960px, compact Call + Menu. */
+.site-header-row { height: 76px; }
+.site-logo { display: block; height: 56px; width: auto; }
 .header-phone {
-  margin-left: 6px; padding-left: 12px; border-left: 1px solid #E8D9A8;
+  margin-left: 8px; padding-left: 14px; border-left: 1px solid #E8D9A8;
   display: flex; align-items: center; gap: 9px; white-space: nowrap; text-decoration: none;
-  font-family: var(--font-dm-sans), Arial, sans-serif; font-weight: 800; font-size: 18px;
+  font-family: var(--font-dm-sans), Arial, sans-serif; font-weight: 800; font-size: 16.5px;
   letter-spacing: -0.01em; color: #1A1A2E;
 }
 .header-phone-ico {
   display: inline-flex; align-items: center; justify-content: center; flex: none;
-  width: 30px; height: 30px; border-radius: 50%; background: #FFC003; color: #1A1A2E;
+  width: 28px; height: 28px; border-radius: 50%; background: #FFC003; color: #1A1A2E;
 }
 .desktop-nav { margin-left: 16px; }
-.desktop-nav > a:not(.header-phone) { padding: 8px 8px !important; font-size: 14.5px !important; }
+.desktop-nav > a:not(.header-phone) { padding: 8px 10px !important; font-size: 14.5px !important; }
 header a:has(> .site-logo) { flex: none; }
 .mpc-long { display: none; }
-@media (max-width: 1199px) {
-  .site-header-row { height: 78px; }
-  .site-logo { height: 58px; }
+@media (max-width: 959px) {
+  .site-header-row { height: 70px; }
+  .site-logo { height: 50px; }
   .desktop-nav { display: none !important; }
   .mobile-toggle { display: flex !important; width: 44px; height: 44px; }
   .mobile-phone-cta { display: flex !important; white-space: nowrap; }
-  .mobile-nav { max-height: calc(100vh - 78px); overflow-y: auto; }
+  .mobile-nav { max-height: calc(100vh - 70px); overflow-y: auto; }
 }
-@media (min-width: 769px) and (max-width: 1199px) {
+@media (min-width: 769px) and (max-width: 959px) {
   .mpc-short { display: none; }
   .mpc-long { display: inline; }
   .mobile-nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
   .mobile-nav > a:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 768px) {
-  .site-header-row { height: 72px; }
-  .site-logo { height: 50px; }
+  .site-header-row { height: 68px; }
+  .site-logo { height: 48px; }
 }
 @media (max-width: 400px) {
-  .site-logo { height: 46px; }
+  .site-logo { height: 44px; }
 }
-@media (min-width: 1200px) {
+@media (min-width: 960px) {
   .mobile-nav { display: none !important; }
   .mobile-toggle { display: none !important; }
 }
@@ -541,66 +540,57 @@ html:not([data-hero="B"]) .hv-b { display: none !important; }
   .hero-v2 .hero-offer:empty { display: none; }
 }
 
-/* 1024-1199: copy + truck band | offer + estimate card. The badges repeat
-   the trust bar and the legal line moves under the photo. The band zooms
-   1.2x on the truck (right-anchored). */
-@media (min-width: 1024px) and (max-width: 1199px) {
-  .hero-v2 { padding-top: 26px; padding-bottom: 44px; }
-  .hero-v2 .hero-badges { display: none; }
-  .hero-v2 .hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
-  .hero-v2 .hero-copy > * { order: 1; }
-  .hero-v2 .hero-copy > .hv2-media { order: 2; align-self: stretch; margin-top: 18px; aspect-ratio: 2.39 / 1; }
-  .hero-v2 .hv2-media img { width: 120%; max-width: none; margin-left: 0; margin-top: -20.2%; }
-  .hero-v2 .hero-copy > .hero-legal { order: 3; margin-top: 12px; }
-  .hero-v2 .hero-h1 { margin-bottom: 10px; }
-  .hero-v2 .hero-intro { margin-bottom: 12px; max-width: none; }
-  .hero-v2 .hv2-promise { margin: 0 0 14px; }
-}
-
-/* 1200px and up (Nov 2026 mockup): the real photo fills the left of the hero
-   from the screen edge to just short of the estimate card, anchored to the
-   bottom; its top fades into the sky-colored background where the copy sits.
-   The card has its own cream column, so nothing covers the cab, the over-cab
-   attic or the truck lettering (truck = image x 0-45%, y 35-88%; the house is on the right).
-   --pw is the photo width; the hero is tall enough that the copy text ends
-   above the attic. The photo is aligned with the truck roofline at --truck-top, so a
-   taller hero (ads visitors see the offer above the card) never pushes the
-   truck below the first screen. */
-@media (min-width: 1200px) {
+/* 1024px and up: clean framed driveway truck photo under copy, interactive
+   Step 1 of 5 estimate form on the right. No redundant "Get Free Estimate"
+   button beside the already-visible form, and no foggy mask or floating pills
+   over the truck cab. */
+@media (min-width: 1024px) {
   .hero-v2 {
-    --card-off: max(24px, calc((100vw - 1240px) / 2 + 24px));
-    --pw: calc(100vw - var(--card-off) - 420px);
-    padding: 0; display: flex;
-    --truck-top: 300px;
-    min-height: calc(var(--pw) * 0.383 + var(--truck-top));
-    background: linear-gradient(180deg, rgba(255,255,255,0) 70%, #fff 100%), linear-gradient(90deg, #E3EEF9 0%, #EEF4FA calc(var(--pw) - 80px), #FDF8F2 calc(var(--pw) + 10px));
+    padding: 36px 24px 44px;
+    background: linear-gradient(180deg, #F4F7FB 0%, #FFFFFF 100%);
   }
-  .hero-v2::before {
-    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--pw); z-index: 1; pointer-events: none;
-    background:
-      radial-gradient(ellipse 62% 56% at 12% 22%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.82) 45%, rgba(255,255,255,0) 78%);
+  .hero-v2 .hero-grid {
+    grid-template-columns: minmax(0, 1fr) 416px;
+    gap: 44px;
+    align-items: start;
+    max-width: 1240px;
   }
-  .hero-v2 .hero-grid { width: 100%; padding: 26px 24px 30px; }
-  .hero-v2 .hero-copy > :where(:not(.hv2-media)) { position: relative; z-index: 2; }
-  .hero-v2 .hero-form { z-index: 2; }
   .hero-v2 .hero-badges { display: none; }
-  /* One line at every desktop width, so the copy always ends above the truck. */
-  .hero-v2 .hero-h1 { margin-bottom: 12px; font-size: clamp(42px, 3.6vw, 46px); white-space: nowrap; }
-  .hero-v2 .hero-h1 br { display: none; }
-  .hero-v2 .hero-intro { max-width: 680px; margin-bottom: 12px; }
-
-  .hero-v2 .hero-reviews { margin-top: 14px; }
-  .hero-v2 .hv2-reviews, .hero-v2 .hero-legal { background: rgba(255, 255, 255, 0.93); padding: 5px 12px; border-radius: 999px; }
-  .hero-v2 .hero-legal { position: absolute; z-index: 2; left: var(--card-off); bottom: 14px; margin: 0; white-space: nowrap; }
-  .hero-v2 .hv2-media {
-    position: absolute; left: 0; bottom: 0; z-index: 0; margin: 0; border-radius: 0; box-shadow: none; background: none;
-    top: calc(var(--truck-top) - var(--pw) * 0.207); bottom: auto; width: var(--pw); height: calc(var(--pw) * 0.59); overflow: hidden;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 21%, #000 94%, transparent 100%), linear-gradient(90deg, #000 97%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(180deg, transparent 0%, #000 21%, #000 94%, transparent 100%), linear-gradient(90deg, #000 97%, transparent 100%);
-    mask-composite: intersect;
+  .hero-v2 .hero-cta-estimate { display: none; }
+  .hero-v2 .hero-h1 {
+    font-size: clamp(36px, 3.5vw, 48px);
+    line-height: 1.06;
+    margin-bottom: 12px;
   }
-  .hero-v2 .hv2-media img { width: 105%; max-width: none; height: auto; margin-left: 0; }
+  .hero-v2 .hero-h1 br { display: none; }
+  .hero-v2 .hero-intro { max-width: 600px; margin-bottom: 16px; }
+  .hero-v2 .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hero-v2 .hero-ctas { margin-bottom: 0; }
+  .hero-v2 .hero-reviews { margin-top: 14px; }
+  .hero-v2 .hv2-media {
+    align-self: stretch;
+    margin-top: 20px;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 16 / 8.8;
+    background: #DCE8F1;
+    box-shadow: 0 14px 36px rgba(26, 26, 46, 0.14);
+  }
+  .hero-v2 .hv2-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 54%;
+  }
+  .hero-v2 .hero-legal {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--hv2-ink-soft);
+  }
 }
 
 @media (max-width: 768px) {
@@ -620,17 +610,33 @@ html:not([data-hero="B"]) .hv-b { display: none !important; }
   .hero-v2 .abo-details p { color: var(--hv2-ink-soft); }
 }
 
-/* Trust bar under the redesigned hero: larger labels, thin dividers. */
-.trust-bar.tb-v2 { gap: 0; padding: 18px 16px; background: #fff; }
+/* Trust bar under the redesigned hero: compact 2x2 grid on phones. */
+.trust-bar.tb-v2 { gap: 0; padding: 18px 16px; background: #fff; border-top: 1px solid #EEF0F4; }
 .trust-bar.tb-v2 .trust-item {
-  font-family: var(--font-dm-sans), Arial, sans-serif; font-weight: 700; font-size: 16.5px; color: #1A1A2E;
-  padding: 6px 28px; gap: 10px;
+  font-family: var(--font-dm-sans), Arial, sans-serif; font-weight: 700; font-size: 15.5px; color: #1A1A2E;
+  padding: 6px 24px; gap: 10px;
 }
 .trust-bar.tb-v2 .trust-item + .trust-item { border-left: 1px solid #E5E7EB; }
 @media (max-width: 768px) {
-  .trust-bar.tb-v2 { gap: 6px 0; }
-  .trust-bar.tb-v2 .trust-item { font-size: 13.5px; padding: 6px 14px; }
-  .trust-bar.tb-v2 .trust-item + .trust-item { border-left: none; }
+  .trust-bar.tb-v2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 10px 12px;
+    padding: 16px;
+  }
+  .trust-bar.tb-v2 .trust-item {
+    height: 100%;
+    font-size: 13px;
+    line-height: 1.3;
+    padding: 10px 10px;
+    gap: 8px;
+    background: #FAFAF8;
+    border: 1px solid #ECE8DF;
+    border-radius: 10px;
+    justify-content: flex-start;
+  }
+  .trust-bar.tb-v2 .trust-item + .trust-item { border-left: 1px solid #ECE8DF; }
 }
 
 /* Brand promise line under the hero paragraph (both variants). */
@@ -2077,3 +2083,240 @@ html:not([data-hero="B"]) .hv-b { display: none !important; }
 .isf-town-suggestions button { min-height: 44px; padding: 4px 10px; font: inherit; color: inherit; background: white; border: 1px solid #ccc; border-radius: 6px; }
 .isf-spinner { display: inline-block; width: 1em; height: 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: isf-spin .8s linear infinite; }
 @keyframes isf-spin { to { transform: rotate(360deg); } }
+
+/* ─── HOMEPAGE STORY, HAIRLINE STATS, IMPACT BAR, GALLERY & PRINCESS CARD (Dec 2026 polish) ─── */
+.home-story-grid { align-items: start; gap: 48px; }
+.home-story-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.home-story-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ECE8DF;
+}
+.story-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 20px;
+  padding: 18px 0;
+  border-top: 1px solid #E5DFD2;
+  border-bottom: 1px solid #E5DFD2;
+  font-variant-numeric: tabular-nums;
+}
+.story-stat {
+  padding: 0 12px;
+  text-align: center;
+}
+.story-stat + .story-stat {
+  border-left: 1px solid #E5DFD2;
+}
+.story-stat-num {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.1;
+  color: #1A1A2E;
+}
+.story-stat-label {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.3;
+  color: #4A4F63;
+}
+.home-impact-bar {
+  margin-top: 44px;
+  padding: 28px 32px;
+  background: #FDF8F2;
+  border: 1px solid #ECE5D3;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.home-impact-copy { max-width: 680px; }
+.home-impact-copy h2 {
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #1A1A2E;
+}
+.home-impact-copy p {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4A4F63;
+}
+.home-impact-copy p strong { color: #1A1A2E; }
+.home-impact-copy p a { color: #1A1A2E; text-decoration: underline; text-underline-offset: 3px; }
+.home-impact-bar .home-impact-link {
+  margin-top: 12px;
+  color: #8A6400;
+  font-size: 15px;
+}
+.home-impact-bar .home-impact-partners {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.home-impact-bar .home-impact-partners img {
+  max-height: 54px;
+  width: auto;
+  object-fit: contain;
+}
+.home-impact-bar .impact-dark-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  border-radius: 10px;
+  padding: 6px;
+}
+
+/* Unique fleet & crew photo strip + subtle Instagram link */
+.home-gallery {
+  background: #FAFAF8;
+  border-top: 1px solid #ECE8DF;
+  border-bottom: 1px solid #ECE8DF;
+}
+.home-gallery-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+}
+.home-gallery-tile {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #E5E7EB;
+}
+.home-gallery-ig {
+  text-align: center;
+  padding: 16px 20px;
+}
+.home-gallery-ig a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #1A1A2E;
+  text-decoration: underline;
+  text-decoration-color: #FFC003;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Princess Packing showcase card */
+.princess-band {
+  background: #FFFFFF;
+}
+.princess-card {
+  background: #111217;
+  color: #fff;
+  border-radius: 20px;
+  padding: clamp(28px, 4vw, 52px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 40px;
+  align-items: center;
+}
+.princess-title {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(32px, 4vw, 44px);
+  line-height: 1.05;
+  color: #fff;
+  margin-bottom: 14px;
+}
+.princess-desc {
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 24px;
+  max-width: 52ch;
+}
+.princess-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  margin-bottom: 26px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.princess-price {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.1;
+  color: #FF4D9D;
+}
+.princess-tier-label {
+  margin-top: 4px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
+}
+.princess-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #F72585;
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 13px 26px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.18s ease;
+}
+.princess-btn:hover {
+  background: #FF4D9D;
+  color: #fff;
+}
+.princess-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 900px) {
+  .home-impact-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 20px;
+    gap: 20px;
+  }
+  .princess-card {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+@media (max-width: 768px) {
+  .story-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 0;
+  }
+  .story-stat:nth-child(3) {
+    border-left: none;
+  }
+  .home-gallery-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .princess-tiers {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
