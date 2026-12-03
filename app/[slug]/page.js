@@ -77,7 +77,7 @@ export default function CityPage({ params }) {
         name: `How much do movers cost in ${city.town}, ${city.state}?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `The cost of movers in ${city.town} varies by job size and distance. Castle Express Moving & Storage offers accurate, transparent estimates at no charge. Most local moves in ${city.town} range from $400 to $1,200 depending on home size. Call us at ${COMPANY.phone} for a free estimate.`,
+          text: city.costFaq || `The cost of movers in ${city.town} varies by job size and distance. Castle Express Moving & Storage offers accurate, transparent estimates at no charge. Most local moves in ${city.town} range from $400 to $1,200 depending on home size. Call us at ${COMPANY.phone} for a free estimate.`,
         },
       },
       {
@@ -104,6 +104,12 @@ export default function CityPage({ params }) {
           text: `Yes. We offer full and partial packing services in ${city.town}, including our Princess Packing™ white-glove service. Our team handles all materials, packing, wrapping, and loading. Ask about our packing add-on when you request your free estimate.`,
         },
       },
+      // Town-specific questions (cityData localFaqs), shown on the page below too
+      ...(city.localFaqs || []).map(f => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
     ],
   };
 
@@ -173,6 +179,26 @@ export default function CityPage({ params }) {
               </p>
             ))}
             <div style={{ marginBottom: 12 }} />
+
+            {/* LOCAL GUIDE: town-specific sections (cityData localGuide) */}
+            {city.localGuide && city.localGuide.map((sec, i) => (
+              <div key={i} style={{ marginBottom: 12 }}>
+                <h2 className="heading-2" style={{ marginBottom: 16 }}>{sec.h}</h2>
+                {(sec.p || []).map((para, j) => (
+                  <p key={j} className="body-md" style={{ color: "#1A1A2E", marginBottom: 20 }}>{parseInline(para)}</p>
+                ))}
+                {sec.list && (
+                  <ul className="body-md" style={{ color: "#1A1A2E", margin: "0 0 20px", paddingLeft: 22, lineHeight: 1.7 }}>
+                    {sec.list.map((item, j) => (
+                      <li key={j} style={{ marginBottom: 8 }}>{parseInline(item)}</li>
+                    ))}
+                  </ul>
+                )}
+                {(sec.p2 || []).map((para, j) => (
+                  <p key={j} className="body-md" style={{ color: "#1A1A2E", marginBottom: 20 }}>{parseInline(para)}</p>
+                ))}
+              </div>
+            ))}
 
             {/* LOCAL MOVING */}
             <div className="section-label"><span>{city.h2_local}</span></div>
@@ -274,7 +300,9 @@ export default function CityPage({ params }) {
             <div style={{ marginBottom: 32 }}>
               <details className="ip-faq" style={{ marginBottom: 12, padding: "14px 18px", background: "#F9FAFB", borderRadius: 8, border: "1px solid #E5E7EB" }}>
                 <summary style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 15, color: "#1A1A2E", cursor: "pointer" }}>How much do movers cost in {city.town}, {city.state}?</summary>
-                <p className="body-sm" style={{ color: "#6B7280", marginTop: 8, lineHeight: 1.6 }}>The cost varies by home size and distance. Most local moves in {city.town} range from $400 to $1,200. We offer free accurate estimates  -  call <a href={COMPANY.phoneLink} style={linkStyle}>{COMPANY.phone}</a> or fill out the form.</p>
+                {city.costFaq
+                  ? <p className="body-sm" style={{ color: "#6B7280", marginTop: 8, lineHeight: 1.6 }}>{city.costFaq} Call <a href={COMPANY.phoneLink} style={linkStyle}>{COMPANY.phone}</a> or fill out the form.</p>
+                  : <p className="body-sm" style={{ color: "#6B7280", marginTop: 8, lineHeight: 1.6 }}>The cost varies by home size and distance. Most local moves in {city.town} range from $400 to $1,200. We offer free accurate estimates  -  call <a href={COMPANY.phoneLink} style={linkStyle}>{COMPANY.phone}</a> or fill out the form.</p>}
               </details>
               <details className="ip-faq" style={{ marginBottom: 12, padding: "14px 18px", background: "#F9FAFB", borderRadius: 8, border: "1px solid #E5E7EB" }}>
                 <summary style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 15, color: "#1A1A2E", cursor: "pointer" }}>Is Castle Express licensed and insured in {city.state}?</summary>
@@ -288,6 +316,12 @@ export default function CityPage({ params }) {
                 <summary style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 15, color: "#1A1A2E", cursor: "pointer" }}>Do you offer packing services in {city.town}?</summary>
                 <p className="body-sm" style={{ color: "#6B7280", marginTop: 8, lineHeight: 1.6 }}>Yes  -  full packing, partial packing, and our Princess Packing™ white-glove option. We bring all materials. Ask when you call.</p>
               </details>
+              {(city.localFaqs || []).map((f, i) => (
+                <details key={i} className="ip-faq" style={{ marginBottom: 12, padding: "14px 18px", background: "#F9FAFB", borderRadius: 8, border: "1px solid #E5E7EB" }}>
+                  <summary style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 15, color: "#1A1A2E", cursor: "pointer" }}>{f.q}</summary>
+                  <p className="body-sm" style={{ color: "#6B7280", marginTop: 8, lineHeight: 1.6 }}>{f.a}</p>
+                </details>
+              ))}
             </div>
 
             {/* Nearby Cities */}
