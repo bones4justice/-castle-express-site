@@ -426,6 +426,13 @@ const nextConfig = {
       { source: '/how-to-choose-the-right-moving-company-in-massachusetts/', destination: '/movers-springfield-ma/', permanent: true },
       { source: '/finding-the-perfect-moving-company-in-massachusetts', destination: '/movers-springfield-ma/', permanent: true },
       { source: '/finding-the-perfect-moving-company-in-massachusetts/', destination: '/movers-springfield-ma/', permanent: true },
+      // Dec 2026: town-named blog posts folded into their town pages
+      { source: '/blog/movers-granby-ct', destination: '/movers-granby-ct/', permanent: true },
+      { source: '/blog/movers-granby-ct/', destination: '/movers-granby-ct/', permanent: true },
+      { source: '/blog/movers-longmeadow-ma', destination: '/movers-longmeadow-ma/', permanent: true },
+      { source: '/blog/movers-longmeadow-ma/', destination: '/movers-longmeadow-ma/', permanent: true },
+      { source: '/blog/movers-cost-longmeadow-ma', destination: '/movers-longmeadow-ma/', permanent: true },
+      { source: '/blog/movers-cost-longmeadow-ma/', destination: '/movers-longmeadow-ma/', permanent: true },
       { source: '/downsizing-before-a-senior-move-practical-steps-tips', destination: '/senior-moving/', permanent: true },
       { source: '/downsizing-before-a-senior-move-practical-steps-tips/', destination: '/senior-moving/', permanent: true },
       { source: '/how-to-plan-an-office-move-without-disrupting-business-operations', destination: '/services/commercial-moving/', permanent: true },
