@@ -113,12 +113,6 @@ const SERVICE_SCHEMA = {
     { "@type": "State", "name": "South Carolina" },
     { "@type": "State", "name": "Florida" },
   ],
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "223",
-    "bestRating": "5",
-  },
 };
 
 export default function LongDistanceMovingPage() {
