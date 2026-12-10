@@ -519,6 +519,22 @@
   "w": 1344,
   "h": 756
  },
+ "/images/svc-icon-commercial.webp": {
+  "w": 240,
+  "h": 240
+ },
+ "/images/svc-icon-local.webp": {
+  "w": 240,
+  "h": 240
+ },
+ "/images/svc-icon-long-distance.webp": {
+  "w": 240,
+  "h": 240
+ },
+ "/images/svc-icon-storage.webp": {
+  "w": 240,
+  "h": 240
+ },
  "/images/truck-aframe-blog.webp": {
   "w": 960,
   "h": 720

@@ -1263,6 +1263,29 @@ html:not([data-hero="B"]) .hv-b { display: none !important; }
   background: linear-gradient(135deg, rgba(255, 192, 3, 0.34), rgba(255, 192, 3, 0.14));
   color: #6B4A00;
 }
+
+.isf-opt-icon.isf-opt-icon-3d {
+  width: 68px;
+  height: 68px;
+  border-radius: 0;
+  background: transparent;
+}
+.isf-opt:hover .isf-opt-icon.isf-opt-icon-3d,
+.isf-opt.picked .isf-opt-icon.isf-opt-icon-3d {
+  background: transparent;
+  transform: scale(1.08);
+}
+.isf-opt-img {
+  width: 66px;
+  height: 66px;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+.isf-nudge .isf-opt .isf-opt-icon.isf-opt-icon-3d {
+  animation: isf-icon-breathe 3.4s cubic-bezier(0.34, 1.36, 0.64, 1) 4;
+}
+
 .isf-opt-label {
   font-size: 13.5px;
   font-weight: 700;
