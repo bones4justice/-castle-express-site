@@ -3,6 +3,7 @@
 // big content.js data no longer has to download and run on phones.
 import Link from "next/link";
 import Image from "next/image";
+import { FamilyOwnedBadge, LicensedInsuredBadge } from "@/components/BrandBadges";
 import { COMPANY, SERVICES, FAQ, FEATURED_REVIEW } from "@/content";
 import { Star, Check, ArrowRight, ChevronRight, Phone, MapPin } from "@/components/Icons";
 import BrandSetIcon from "@/components/BrandSetIcon";
@@ -238,8 +239,8 @@ export default function HomePage() {
               </div>
 
               <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 24, marginTop: 18, flexWrap: "wrap" }}>
-                <Image src="/images/badge-family-owned.webp" alt="Castle Express Family-Owned Since 2011 in Enfield CT" width={92} height={92} />
-                <Image src="/images/badge-licensed-insured.webp" alt="Licensed and Insured Mover USDOT 2307446 CT Permit C-1768" width={92} height={92} />
+                <FamilyOwnedBadge size={92} />
+                <LicensedInsuredBadge size={92} />
               </div>
             </div>
           </div>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FamilyOwnedBadge, LicensedInsuredBadge } from "@/components/BrandBadges";
 import { COMPANY } from "@/content";
 import { Phone, Check } from "@/components/Icons";
 import PostcardForm from "./PostcardForm";
@@ -20,7 +21,7 @@ export default function PostcardsPage() {
         {/* Background photo — sits at zIndex 1, behind the text card */}
         <div style={{ position: "absolute", inset: 0, backgroundImage: "url(/images/truck-aframe.webp)", backgroundSize: "cover", backgroundPosition: "center", pointerEvents: "none", zIndex: 1 }} />
         {/* Yellow triangle accent bottom left */}
-        <svg style={{ position: "absolute", bottom: 0, left: 0, width: 200, height: 200, pointerEvents: "none", zIndex: 1 }} viewBox="0 0 200 200"><polygon points="0,200 200,200 0,0" fill="#FBCB0B" opacity="0.08" /></svg>
+        <svg style={{ position: "absolute", bottom: 0, left: 0, width: 200, height: 200, pointerEvents: "none", zIndex: 1 }} viewBox="0 0 200 200"><polygon points="0,200 200,200 0,0" fill="#F2B705" opacity="0.08" /></svg>
 
         <div style={{ position: "relative", maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "45% 55%", alignItems: "end", zIndex: 2 }} className="postcard-hero-grid">
           {/* Left column — solid scrim inline so nothing can override */}
@@ -32,9 +33,9 @@ export default function PostcardsPage() {
             position: "relative",
             zIndex: 2,
           }}>
-            <div className="section-label" style={{ marginBottom: 16 }}><span style={{ color: "#FBCB0B" }}>Thanks for Scanning!</span></div>
+            <div className="section-label" style={{ marginBottom: 16 }}><span style={{ color: "#F2B705" }}>Thanks for Scanning!</span></div>
             <h1 style={{ fontFamily: "Merriweather, serif", fontWeight: 900, fontStyle: "normal", fontSize: "clamp(32px, 4.5vw, 46px)", color: "#fff", marginBottom: 16, lineHeight: 1.1 }}>
-              You Found the <span style={{ color: "#FBCB0B" }}>Perfect Mover</span>.
+              You Found the <span style={{ color: "#F2B705" }}>Perfect Mover</span>.
             </h1>
             <p style={{ fontFamily: "var(--font-body)", fontSize: 16, color: "rgba(255,255,255,0.8)", lineHeight: 1.7, marginBottom: 24, maxWidth: 500 }}>
               Hi, I'm Joe, owner of Castle Express since 2011. You picked up our postcard and we appreciate that. As a thank-you, here are three exclusive offers just for you.
@@ -42,14 +43,14 @@ export default function PostcardsPage() {
             <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 28 }}>
               {["Licensed & Insured", "Accurate Flat-Rate Estimates", `${COMPANY.reviewCount} 5-Star Reviews`].map(item => (
                 <div key={item} style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FBCB0B" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2B705" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                   <span style={{ fontFamily: "Merriweather, serif", fontWeight: 600, fontSize: 14, color: "rgba(255,255,255,0.9)" }}>{item}</span>
                 </div>
               ))}
             </div>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <a href={COMPANY.phoneLink} style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "14px 28px", background: "#FBCB0B", color: "#000", fontFamily: "Merriweather, serif", fontWeight: 700, fontSize: 15, borderRadius: 8, textDecoration: "none" }}><Phone size={18} /> {COMPANY.phone}</a>
-              <a href="#offers" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 26px", background: "transparent", color: "#FBCB0B", fontFamily: "Merriweather, serif", fontWeight: 700, fontSize: 15, borderRadius: 8, textDecoration: "none", border: "2px solid #FBCB0B" }}>Claim Your Offer Below ↓</a>
+              <a href={COMPANY.phoneLink} style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "14px 28px", background: "#F2B705", color: "#000", fontFamily: "Merriweather, serif", fontWeight: 700, fontSize: 15, borderRadius: 8, textDecoration: "none" }}><Phone size={18} /> {COMPANY.phone}</a>
+              <a href="#offers" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 26px", background: "transparent", color: "#F2B705", fontFamily: "Merriweather, serif", fontWeight: 700, fontSize: 15, borderRadius: 8, textDecoration: "none", border: "2px solid #F2B705" }}>Claim Your Offer Below ↓</a>
             </div>
           </div>
 
@@ -87,7 +88,7 @@ export default function PostcardsPage() {
             Offers valid for 30 days from postcard delivery. Lock in yours today.
           </p>
 
-          <div style={{ background: "#FBCB0B", borderRadius: 8, padding: "14px 20px", textAlign: "center" }}>
+          <div style={{ background: "#F2B705", borderRadius: 8, padding: "14px 20px", textAlign: "center" }}>
             <p style={{ fontFamily: "Merriweather, serif", fontWeight: 700, fontSize: 14, color: "#000", margin: 0 }}>
               You're in. Just mention your postcard when you call or submit the form.
             </p>
@@ -121,8 +122,8 @@ export default function PostcardsPage() {
           </h2>
 
           <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 24, flexWrap: "wrap", marginBottom: 24 }}>
-            <Image src="/images/badge-family-owned.webp" alt="Castle Express Family-Owned Since 2011 in Enfield CT" width={96} height={96} />
-            <Image src="/images/badge-licensed-insured.webp" alt="Licensed and Insured Mover USDOT 2307446 CT Permit C-1768" width={96} height={96} />
+            <FamilyOwnedBadge size={96} />
+            <LicensedInsuredBadge size={96} />
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 16, marginBottom: 36 }}>
@@ -139,7 +140,7 @@ export default function PostcardsPage() {
             ))}
           </div>
 
-          <div style={{ background: "#fafafa", borderRadius: 12, padding: "28px 32px", borderLeft: "4px solid #FBCB0B" }}>
+          <div style={{ background: "#fafafa", borderRadius: 12, padding: "28px 32px", borderLeft: "4px solid #F2B705" }}>
             <p style={{ fontFamily: "var(--font-body)", fontSize: 16, color: "#333", fontStyle: "italic", lineHeight: 1.7, marginBottom: 12 }}>
               "Castle Express did a fantastic job. They were on time, hard working, courteous and most helpful. I would highly recommend using this company."
             </p>
@@ -168,7 +169,7 @@ export default function PostcardsPage() {
         <p style={{ fontFamily: "var(--font-body)", fontSize: 16, color: "rgba(255,255,255,0.7)", marginBottom: 16 }}>
           Prefer to call? We'd love to hear from you.
         </p>
-        <a href={COMPANY.phoneLink} style={{ fontFamily: "Merriweather, serif", fontWeight: 900, fontSize: "clamp(28px, 4vw, 40px)", color: "#FBCB0B", textDecoration: "none", display: "block", marginBottom: 8 }}>
+        <a href={COMPANY.phoneLink} style={{ fontFamily: "Merriweather, serif", fontWeight: 900, fontSize: "clamp(28px, 4vw, 40px)", color: "#F2B705", textDecoration: "none", display: "block", marginBottom: 8 }}>
           {COMPANY.phone}
         </a>
         <p style={{ fontFamily: "var(--font-body)", fontSize: 13, color: "rgba(255,255,255,0.4)" }}>

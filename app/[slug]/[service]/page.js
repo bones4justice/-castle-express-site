@@ -120,7 +120,7 @@ export default function ServiceSubpage({ params }) {
           { icon: <Star />, label: `${COMPANY.reviewAvg}\u2605 Google (${COMPANY.reviewCount} Reviews)` },
           { icon: <MapPin size={18} />, label: `Serving ${city.town}, ${city.state}` },
         ].map((item, i) => (
-          <div key={i} className="trust-item"><span style={{ color: "#D4A017" }}>{item.icon}</span> {item.label}</div>
+          <div key={i} className="trust-item"><span style={{ color: "#7A5600" }}>{item.icon}</span> {item.label}</div>
         ))}
       </section>
 

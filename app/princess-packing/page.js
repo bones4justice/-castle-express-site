@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import PrincessPackingGuide from "@/components/PrincessPackingGuide";
 import { Phone } from "@/components/Icons";
 import PackingEstimateForm from "./PackingEstimateForm";
 import EstimateScrollButton from "@/components/EstimateScrollButton";
@@ -193,18 +194,7 @@ export default function PrincessPackingPage() {
       </section>
 
       {/* ─── ROOM-BY-ROOM VISUAL GUIDE ─── */}
-      <section style={{ background: "#FAFAF8", padding: "56px 24px", borderTop: "1px solid #ECE8DF", borderBottom: "1px solid #ECE8DF" }}>
-        <div style={{ maxWidth: 1060, margin: "0 auto", borderRadius: 14, overflow: "hidden", border: "1px solid rgba(212,160,23,0.3)", boxShadow: "0 10px 30px rgba(26,26,46,0.06)" }}>
-          <Image
-            src="/images/princess-packing-guide.webp"
-            alt="Princess Packing room-by-room guide: Kitchen and China, Living Room and Art, Bedrooms and Closets, and Room-by-Room Labeling"
-            width={1344}
-            height={756}
-            sizes="(max-width: 768px) 100vw, 1060px"
-            style={{ width: "100%", height: "auto", display: "block" }}
-          />
-        </div>
-      </section>
+      <PrincessPackingGuide />
 
       {/* ─── PROCESS ─── */}
       <section style={{ background: "#0d0d0d", padding: "80px 24px" }}>
@@ -320,7 +310,7 @@ export default function PrincessPackingPage() {
             ))}
           </div>
           <p style={{ fontFamily: "var(--font-body)", fontSize: 15, color: "#6b6b6b", lineHeight: 1.7, marginTop: 32 }}>
-            Looking for standard packing help on move day instead? See our full <Link href="/services/packing-services/" style={{ color: "#D4A017", fontWeight: 700 }}>packing services</Link>.
+            Looking for standard packing help on move day instead? See our full <Link href="/services/packing-services/" style={{ color: "#7A5600", fontWeight: 700 }}>packing services</Link>.
           </p>
         </div>
       </section>

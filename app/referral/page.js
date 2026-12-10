@@ -81,7 +81,7 @@ export default function ReferralPage() {
               <div key={s.num} className="card" style={{ textAlign: "center", position: "relative" }}>
                 <div style={{
                   position: "absolute", top: -12, left: "50%", transform: "translateX(-50%)",
-                  width: 28, height: 28, borderRadius: "50%", background: "#D4A017",
+                  width: 28, height: 28, borderRadius: "50%", background: "#F2B705",
                   display: "flex", alignItems: "center", justifyContent: "center",
                   color: "#fff", fontFamily: "var(--font-heading)", fontWeight: 900, fontSize: 14,
                 }}>{s.num}</div>

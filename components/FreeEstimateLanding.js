@@ -4,7 +4,7 @@ import { COMPANY, REVIEWS } from "@/content";
 import { Phone, Star, Check } from "@/components/Icons";
 import LandingEstimateForm from "@/components/LandingEstimateForm";
 
-const GOLD = "#FBCB0B";
+const GOLD = "#F2B705";
 const GRAY = "#969a9d";
 const LIGHT = "#ebeced";
 

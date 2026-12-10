@@ -80,7 +80,7 @@ export default function SeniorMovingPage() {
           { icon: <Star />, label: `${COMPANY.reviewAvg}★ Google (${COMPANY.reviewCount} Reviews)` },
           { icon: <MapPin size={18} />, label: "Hartford County CT & Western MA" },
         ].map((item, i) => (
-          <div key={i} className="trust-item"><span style={{ color: "#D4A017" }}>{item.icon}</span> {item.label}</div>
+          <div key={i} className="trust-item"><span style={{ color: "#7A5600" }}>{item.icon}</span> {item.label}</div>
         ))}
       </section>
 
@@ -136,7 +136,7 @@ export default function SeniorMovingPage() {
                 { n: "5", title: "Unpacking assistance", desc: "We can unpack boxes and set up the new space so it feels like home on day one." },
               ].map((step, i) => (
                 <div key={i} style={{ display: "flex", gap: 16, marginBottom: 16 }}>
-                  <div style={{ width: 32, height: 32, borderRadius: "50%", background: "#D4A017", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontFamily: "var(--font-heading)", fontWeight: 800, fontSize: 14 }}>
+                  <div style={{ width: 32, height: 32, borderRadius: "50%", background: "#F2B705", color: "#1A1A2E", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontFamily: "var(--font-heading)", fontWeight: 800, fontSize: 14 }}>
                     {step.n}
                   </div>
                   <div>
@@ -150,7 +150,7 @@ export default function SeniorMovingPage() {
             {/* Callout */}
             <div style={{ background: "#FFF9EC", border: "1px solid rgba(212,160,23,0.2)", borderRadius: 12, padding: "24px 28px", marginBottom: 36 }}>
               <p style={{ fontFamily: "var(--font-body)", fontSize: 15, color: "#1A1A2E", lineHeight: 1.7 }}>
-                Senior moves are some of the most important moves we do. When a family trusts us with their parent or grandparent's move, we take that seriously. Learn more about our <Link href="/princess-packing/" style={{ color: "#D4A017", fontWeight: 700 }}>Princess Packing™</Link> service and our full <Link href="/services/residential-moving/" style={{ color: "#D4A017", fontWeight: 700 }}>residential moving</Link> options.
+                Senior moves are some of the most important moves we do. When a family trusts us with their parent or grandparent's move, we take that seriously. Learn more about our <Link href="/princess-packing/" style={{ color: "#7A5600", fontWeight: 700 }}>Princess Packing™</Link> service and our full <Link href="/services/residential-moving/" style={{ color: "#7A5600", fontWeight: 700 }}>residential moving</Link> options.
               </p>
             </div>
 

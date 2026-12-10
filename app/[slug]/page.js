@@ -128,7 +128,7 @@ export default function CityPage({ params }) {
     ? city.nearby.map(slug => CITY_DATA.find(c => c.slug === slug)).filter(Boolean)
     : CITY_DATA.filter(c => c.slug !== city.slug && c.state === city.state).slice(0, 6);
 
-  const linkStyle = { color: "#D4A017", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 2 };
+  const linkStyle = { color: "#7A5600", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 2 };
 
   return (
     <div className="ip">
@@ -157,7 +157,7 @@ export default function CityPage({ params }) {
           { icon: <Star />, label: `${COMPANY.reviewAvg}★ Google (${COMPANY.reviewCount} Reviews)` },
           { icon: <MapPin size={18} />, label: `Serving ${city.town}, ${city.state}` },
         ].map((item, i) => (
-          <div key={i} className="trust-item"><span style={{ color: "#D4A017" }}>{item.icon}</span> {item.label}</div>
+          <div key={i} className="trust-item"><span style={{ color: "#7A5600" }}>{item.icon}</span> {item.label}</div>
         ))}
       </section>
 
@@ -281,7 +281,7 @@ export default function CityPage({ params }) {
                 { title: "Long Distance Moving", href: "/services/long-distance-moving/" },
               ].map(svc => (
                 <Link key={svc.href} href={svc.href} className="ip-pill" style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", background: "#F9FAFB", borderRadius: 8, textDecoration: "none", border: "1px solid #E5E7EB", transition: "border-color 0.2s" }}>
-                  <span style={{ color: "#D4A017", fontSize: 14 }}>→</span>
+                  <span style={{ color: "#7A5600", fontSize: 14 }}>→</span>
                   <span style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 13, color: "#1A1A2E" }}>{svc.title}</span>
                 </Link>
               ))}

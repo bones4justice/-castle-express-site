@@ -162,8 +162,8 @@ export default function ReferralForm() {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32 }}>
         {/* LEFT COLUMN - Your Info */}
         <div className="referral-col">
-          <div style={{ borderLeft: "3px solid #D4A017", paddingLeft: 12, marginBottom: 20 }}>
-            <span style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 13, color: "#D4A017", textTransform: "uppercase", letterSpacing: "0.05em" }}>Your Information</span>
+          <div style={{ borderLeft: "3px solid #F2B705", paddingLeft: 12, marginBottom: 20 }}>
+            <span style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 13, color: "#7A5600", textTransform: "uppercase", letterSpacing: "0.05em" }}>Your Information</span>
           </div>
 
           <div style={{ marginBottom: 14 }}>
@@ -197,8 +197,8 @@ export default function ReferralForm() {
 
         {/* RIGHT COLUMN - Referred Person */}
         <div className="referral-col">
-          <div style={{ borderLeft: "3px solid #D4A017", paddingLeft: 12, marginBottom: 20 }}>
-            <span style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 13, color: "#D4A017", textTransform: "uppercase", letterSpacing: "0.05em" }}>Person You&apos;re Referring</span>
+          <div style={{ borderLeft: "3px solid #F2B705", paddingLeft: 12, marginBottom: 20 }}>
+            <span style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 13, color: "#7A5600", textTransform: "uppercase", letterSpacing: "0.05em" }}>Person You&apos;re Referring</span>
           </div>
 
           <div style={{ marginBottom: 14 }}>

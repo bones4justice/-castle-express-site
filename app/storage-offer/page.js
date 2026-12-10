@@ -4,6 +4,8 @@ import Image from "next/image";
 import { getSmartMovingAttribution, getAttribution } from "@/lib/utm";
 import { sendGenerateLead } from "@/lib/leadEvents";
 import { Check, Phone, Shield, Star, Clock, Box, Home, DollarSign } from "@/components/Icons";
+import { FirstMonthFreeBadge } from "@/components/BrandBadges";
+import StorageComparison from "@/components/StorageComparison";
 
 /* ─── VALUE STACK DATA ─── */
 const VALUE_ITEMS = [
@@ -65,7 +67,7 @@ const s = {
   sectionAlt: { padding: "80px 24px", background: "#0A0A0A" },
   container: { maxWidth: "800px", margin: "0 auto" },
   containerWide: { maxWidth: "1000px", margin: "0 auto" },
-  gold: { color: "#FBCB0B" },
+  gold: { color: "#F2B705" },
   gray: { color: "#969a9d" },
   h1: {
     fontFamily: "var(--font-heading), 'Merriweather', serif",
@@ -97,7 +99,7 @@ const s = {
   },
   btn: {
     display: "inline-block",
-    background: "#FBCB0B",
+    background: "#F2B705",
     color: "#000000",
     fontFamily: "var(--font-heading), 'Merriweather', serif",
     fontWeight: 700,
@@ -112,7 +114,7 @@ const s = {
   btnFull: {
     display: "block",
     width: "100%",
-    background: "#FBCB0B",
+    background: "#F2B705",
     color: "#000000",
     fontFamily: "var(--font-heading), 'Merriweather', serif",
     fontWeight: 700,
@@ -258,7 +260,7 @@ export default function StorageOfferPage() {
         </div>
         <div style={{ ...s.container, position: "relative" }}>
           <div style={{ display: "flex", justifyContent: "center", marginBottom: "16px" }}>
-            <Image src="/images/badge-first-month-free.webp" alt="First Month Free Climate-Controlled Storage - No Rate Hikes Ever" width={116} height={116} priority />
+            <FirstMonthFreeBadge size={112} />
           </div>
           <div style={{ textAlign: "center", marginBottom: "12px" }}>
             <span style={{ ...s.gray, fontFamily: "var(--font-body), 'Merriweather', serif", fontSize: "13px", letterSpacing: "0.08em", textTransform: "uppercase" }}>Limited Time Offer</span>
@@ -269,7 +271,7 @@ export default function StorageOfferPage() {
           <p style={{ ...s.bodyCenter, maxWidth: "600px", margin: "0 auto 20px" }}>
             When you book a move with Castle Express, your first month of climate-controlled storage is on us. No hidden fees. No long-term commitment.
           </p>
-          <p style={{ ...s.bodyCenter, fontWeight: 700, color: "#FBCB0B", marginBottom: "16px" }}>
+          <p style={{ ...s.bodyCenter, fontWeight: 700, color: "#F2B705", marginBottom: "16px" }}>
             We never raise your storage price. Ever.
           </p>
           <p style={{ ...s.bodyCenter, fontSize: "14px", color: "#969a9d", marginBottom: "36px" }}>
@@ -298,18 +300,9 @@ export default function StorageOfferPage() {
         </div>
       </section>
 
-      {/* ─── COMPARISON GRAPHIC ─── */}
-      <section style={{ padding: "40px 24px" }}>
-        <div style={{ maxWidth: "1000px", margin: "0 auto", borderRadius: "12px", overflow: "hidden", border: "1px solid #222" }}>
-          <Image
-            src="/images/storage-vs-self-storage.webp"
-            alt="Vaulted climate-controlled storage with Castle Express compared to typical self-storage units"
-            width={1344}
-            height={756}
-            sizes="(max-width: 768px) 100vw, 1000px"
-            style={{ width: "100%", height: "auto", display: "block" }}
-          />
-        </div>
+      {/* ─── COMPARISON ─── */}
+      <section style={{ padding: "64px 24px", background: "#06060A", borderTop: "1px solid #1C1C26", borderBottom: "1px solid #1C1C26" }}>
+        <StorageComparison />
       </section>
 
       {/* ─── VALUE STACK ─── */}
@@ -343,7 +336,7 @@ export default function StorageOfferPage() {
             {/* Your price */}
             <div style={{ padding: "28px 24px", background: "rgba(251, 203, 11, 0.08)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span style={{ fontFamily: "var(--font-heading), 'Merriweather', serif", fontSize: "18px", fontWeight: 700, color: "#FFFFFF" }}>Your Price Today</span>
-              <span style={{ fontFamily: "var(--font-heading), 'Merriweather', serif", fontSize: "clamp(28px, 5vw, 36px)", fontWeight: 900, color: "#FBCB0B" }}>$0</span>
+              <span style={{ fontFamily: "var(--font-heading), 'Merriweather', serif", fontSize: "clamp(28px, 5vw, 36px)", fontWeight: 900, color: "#F2B705" }}>$0</span>
             </div>
           </div>
           <p style={{ textAlign: "center", color: "#969a9d", fontSize: "13px", marginTop: "12px" }}>for your first month of storage</p>
@@ -361,7 +354,7 @@ export default function StorageOfferPage() {
               { step: "3", title: "First Month Free", desc: "Your first month of storage is completely free. After that, simple monthly billing with no surprises." },
             ].map((item) => (
               <div key={item.step} style={{ textAlign: "center" }}>
-                <div style={{ width: "52px", height: "52px", borderRadius: "50%", background: "#FBCB0B", color: "#000", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-heading), 'Merriweather', serif", fontWeight: 900, fontSize: "22px", margin: "0 auto 16px" }}>
+                <div style={{ width: "52px", height: "52px", borderRadius: "50%", background: "#F2B705", color: "#000", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-heading), 'Merriweather', serif", fontWeight: 900, fontSize: "22px", margin: "0 auto 16px" }}>
                   {item.step}
                 </div>
                 <h3 style={{ fontFamily: "var(--font-heading), 'Merriweather', serif", fontWeight: 700, fontSize: "18px", color: "#FFFFFF", marginBottom: "8px" }}>
@@ -408,7 +401,7 @@ export default function StorageOfferPage() {
           <p style={{ ...s.bodyCenter, marginBottom: "20px" }}>
             No long-term contracts. No cancellation fees. No hidden charges. If you are not happy with our storage for any reason, you are free to move out anytime. We even help you move your items out. You literally have nothing to lose.
           </p>
-          <p style={{ ...s.bodyCenter, fontWeight: 700, color: "#FBCB0B" }}>
+          <p style={{ ...s.bodyCenter, fontWeight: 700, color: "#F2B705" }}>
             And one more thing: we never raise your storage price. The rate you start with is the rate you keep. Period.
           </p>
         </div>
@@ -441,7 +434,7 @@ export default function StorageOfferPage() {
                   }}
                 >
                   <span>{faq.q}</span>
-                  <span style={{ fontSize: "20px", color: "#FBCB0B", flexShrink: 0, transition: "transform 0.2s", transform: openFaq === i ? "rotate(45deg)" : "none" }}>+</span>
+                  <span style={{ fontSize: "20px", color: "#F2B705", flexShrink: 0, transition: "transform 0.2s", transform: openFaq === i ? "rotate(45deg)" : "none" }}>+</span>
                 </button>
                 {openFaq === i && (
                   <p style={{ ...s.body, fontSize: "14px", paddingBottom: "20px" }}>{faq.a}</p>
@@ -512,7 +505,7 @@ export default function StorageOfferPage() {
                     required
                     checked={form.hasMove}
                     onChange={update("hasMove")}
-                    style={{ width: "18px", height: "18px", minHeight: "18px", minWidth: "18px", accentColor: "#FBCB0B" }}
+                    style={{ width: "18px", height: "18px", minHeight: "18px", minWidth: "18px", accentColor: "#F2B705" }}
                   />
                   <span style={{ fontFamily: "var(--font-body), 'Merriweather', serif", fontSize: "14px", color: "#ebeced" }}>
                     I have a move to book with Castle Express

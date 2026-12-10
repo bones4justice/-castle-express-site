@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import EastCoastRouteMap from "@/components/EastCoastRouteMap";
 import { COMPANY } from "@/content";
 import { Check, Phone, Star, Shield, ArrowRight, ChevronRight } from "@/components/Icons";
 import EstimateForm from "@/components/EstimateForm";
@@ -149,7 +150,7 @@ export default function LongDistanceMovingPage() {
           { icon: <Check size={18} />, label: `Serving CT & MA Since ${COMPANY.founded}` },
         ].map((item, i) => (
           <div key={i} className="trust-item">
-            <span style={{ display: "inline-flex", verticalAlign: "middle", color: "#D4A017" }}>{item.icon}</span> {item.label}
+            <span style={{ display: "inline-flex", verticalAlign: "middle", color: "#7A5600" }}>{item.icon}</span> {item.label}
           </div>
         ))}
       </section>
@@ -192,7 +193,7 @@ export default function LongDistanceMovingPage() {
               },
             ].map((card, i) => (
               <div key={i} className="card" style={{ padding: "28px 24px", position: "relative" }}>
-                <div style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 32, color: "rgba(212,160,23,0.15)", position: "absolute", top: 16, right: 20 }}>{card.num}</div>
+                <div style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 32, color: "rgba(242,183,5,0.22)", position: "absolute", top: 16, right: 20 }}>{card.num}</div>
                 <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 17, color: "#1A1A2E", marginBottom: 10 }}>{card.title}</h3>
                 <p className="body-sm text-gray" style={{ lineHeight: 1.7 }}>{card.text}</p>
               </div>
@@ -218,20 +219,11 @@ export default function LongDistanceMovingPage() {
             </p>
           </div>
 
-          <div style={{ maxWidth: 1000, margin: "0 auto 40px", borderRadius: 16, overflow: "hidden", boxShadow: "0 12px 32px rgba(26,26,46,0.14)" }}>
-            <Image
-              src="/images/long-distance-corridor-map.webp"
-              alt="Castle Express direct East Coast long-distance moving corridors from Enfield CT to New England, NYC and New Jersey, Washington DC and Virginia, the Carolinas, and Florida"
-              width={1344}
-              height={756}
-              sizes="(max-width: 768px) 100vw, 1000px"
-              style={{ width: "100%", height: "auto", display: "block" }}
-            />
-          </div>
+          <EastCoastRouteMap />
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 24, marginBottom: 40 }}>
             <div className="card" style={{ padding: "24px" }}>
-              <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 16, color: "#D4A017", marginBottom: 4 }}>Southeast</h3>
+              <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 16, color: "#7A5600", marginBottom: 4 }}>Southeast</h3>
               <p style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 13, color: "#1A1A2E", marginBottom: 12 }}>South Carolina &amp; Florida</p>
               <p className="body-sm text-gray" style={{ lineHeight: 1.8 }}>
                 Bluffton (Hilton Head area), Simpsonville, Lexington, Laurens. Clermont (Orlando metro).
@@ -239,7 +231,7 @@ export default function LongDistanceMovingPage() {
             </div>
 
             <div className="card" style={{ padding: "24px" }}>
-              <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 16, color: "#D4A017", marginBottom: 4 }}>Northern New England</h3>
+              <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 16, color: "#7A5600", marginBottom: 4 }}>Northern New England</h3>
               <p style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 13, color: "#1A1A2E", marginBottom: 12 }}>New Hampshire, Vermont &amp; Maine</p>
               <p className="body-sm text-gray" style={{ lineHeight: 1.8 }}>
                 Portsmouth, Bedford, Londonderry, Merrimack, Hopkinton, Henniker, Jaffrey, Meredith (Lakes Region), Barrington. Manchester Center, Brandon, Putney. Portland area (Westbrook, Gorham), Kennebunk.
@@ -247,7 +239,7 @@ export default function LongDistanceMovingPage() {
             </div>
 
             <div className="card" style={{ padding: "24px" }}>
-              <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 16, color: "#D4A017", marginBottom: 4 }}>Southern New England</h3>
+              <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 16, color: "#7A5600", marginBottom: 4 }}>Southern New England</h3>
               <p style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 13, color: "#1A1A2E", marginBottom: 12 }}>Massachusetts &amp; Rhode Island</p>
               <p className="body-sm text-gray" style={{ lineHeight: 1.8 }}>
                 Cambridge, Boston (Fenway, Jamaica Plain, South End), Brookline, Wellesley Hills, Needham, Malden, Danvers, Harwich, Eastham, Brewster, Shrewsbury. Newport, Jamestown, Charlestown.
@@ -255,7 +247,7 @@ export default function LongDistanceMovingPage() {
             </div>
 
             <div className="card" style={{ padding: "24px" }}>
-              <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 16, color: "#D4A017", marginBottom: 4 }}>Mid-Atlantic &amp; Hudson Valley</h3>
+              <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 16, color: "#7A5600", marginBottom: 4 }}>Mid-Atlantic &amp; Hudson Valley</h3>
               <p style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 13, color: "#1A1A2E", marginBottom: 12 }}>New York, New Jersey &amp; Pennsylvania</p>
               <p className="body-sm text-gray" style={{ lineHeight: 1.8 }}>
                 Albany area (Clifton Park, Troy), Hudson Valley (High Falls, Athens), South Salem. Lebanon, Neshanic Station. Reading.
@@ -263,7 +255,7 @@ export default function LongDistanceMovingPage() {
             </div>
           </div>
 
-          <div style={{ background: "#FFF9EC", borderRadius: 12, padding: "24px 28px", textAlign: "center" }}>
+          <div style={{ background: "#FFF9E6", borderRadius: 12, padding: "24px 28px", textAlign: "center" }}>
             <p style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 15, color: "#1A1A2E", marginBottom: 8 }}>
               Moving from Connecticut or Western Massachusetts?
             </p>
@@ -380,7 +372,7 @@ export default function LongDistanceMovingPage() {
                 <p className="body-sm" style={{ color: "#1A1A2E", lineHeight: 1.7, marginBottom: 16 }}>
                   &ldquo;{review.text}&rdquo;
                 </p>
-                <div style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 14, color: "#D4A017" }}>
+                <div style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 14, color: "#7A5600" }}>
                   {review.name}
                 </div>
                 <div style={{ fontFamily: "var(--font-body)", fontSize: 12, color: "#6B7280", marginTop: 2 }}>
@@ -420,7 +412,7 @@ export default function LongDistanceMovingPage() {
                   </div>
                 ))}
               </div>
-              <div style={{ marginTop: 24, padding: "16px 20px", background: "#FFF9EC", borderRadius: 8, border: "1px solid rgba(212,160,23,0.2)" }}>
+              <div style={{ marginTop: 24, padding: "16px 20px", background: "#FFF9E6", borderRadius: 8, border: "1px solid rgba(212,160,23,0.2)" }}>
                 <p className="body-sm" style={{ color: "#1A1A2E", lineHeight: 1.6 }}>
                   <strong>Optional add-ons:</strong> Full packing service, unpacking at destination, climate-controlled storage between moves, Castle Care valuation coverage.
                 </p>
@@ -437,7 +429,7 @@ export default function LongDistanceMovingPage() {
       <section className="section" aria-label="Licensed interstate carrier">
         <div style={{ maxWidth: 800, margin: "0 auto", padding: "0 24px", textAlign: "center" }}>
           <div style={{
-            width: 56, height: 56, borderRadius: "50%", background: "#FFF9EC",
+            width: 56, height: 56, borderRadius: "50%", background: "#FFF9E6",
             display: "flex", alignItems: "center", justifyContent: "center",
             margin: "0 auto 20px",
           }}>
@@ -447,7 +439,7 @@ export default function LongDistanceMovingPage() {
             Long Distance Moving Companies Connecticut Families Trust
           </h2>
           <p className="body-md text-gray" style={{ lineHeight: 1.8, marginBottom: 24, maxWidth: 640, margin: "0 auto 24px" }}>
-            When you compare long distance moving companies in Connecticut, check the license first. Castle Express Moving &amp; Storage is a licensed interstate carrier, family-owned and operated in Enfield, Connecticut since 2011. We started with one truck; today we run a fleet of five from our 5,000 sq ft facility. <Link href="/about/" style={{ color: "#D4A017", fontWeight: 600 }}>Read our story</Link>.
+            When you compare long distance moving companies in Connecticut, check the license first. Castle Express Moving &amp; Storage is a licensed interstate carrier, family-owned and operated in Enfield, Connecticut since 2011. We started with one truck; today we run a fleet of five from our 5,000 sq ft facility. <Link href="/about/" style={{ color: "#7A5600", fontWeight: 600 }}>Read our story</Link>.
           </p>
           <div style={{ display: "flex", justifyContent: "center", gap: 24, flexWrap: "wrap", marginBottom: 24 }}>
             {[
@@ -456,7 +448,7 @@ export default function LongDistanceMovingPage() {
               { label: "CT Permit", value: COMPANY.ctPermit },
             ].map((cred, i) => (
               <div key={i} style={{
-                background: "#FFF9EC", borderRadius: 8, padding: "12px 20px",
+                background: "#FFF9E6", borderRadius: 8, padding: "12px 20px",
                 display: "flex", alignItems: "center", gap: 8,
               }}>
                 <span style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 12, color: "#6B7280", textTransform: "uppercase", letterSpacing: "0.05em" }}>{cred.label}</span>
@@ -466,7 +458,7 @@ export default function LongDistanceMovingPage() {
           </div>
           <p className="body-sm text-gray">
             Verify our license anytime on the{" "}
-            <a href={COMPANY.fmcsaUrl} target="_blank" rel="noopener noreferrer" style={{ color: "#D4A017", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 2 }}>
+            <a href={COMPANY.fmcsaUrl} target="_blank" rel="noopener noreferrer" style={{ color: "#7A5600", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 2 }}>
               FMCSA website
             </a>.
           </p>

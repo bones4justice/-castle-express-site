@@ -40,7 +40,7 @@ export default function AboutPage() {
               { num: `${COMPANY.reviewAvg}★`, label: `${COMPANY.reviewCount} Google Reviews` },
             ].map((s, i) => (
               <div key={i} className="card-gold" style={{ textAlign: "center" }}>
-                <div className="ip-stat-num" style={{ fontFamily: "var(--font-heading)", fontWeight: 900, fontSize: 28, color: "#D4A017" }}>{s.num}</div>
+                <div className="ip-stat-num" style={{ fontFamily: "var(--font-heading)", fontWeight: 900, fontSize: 28, color: "#7A5600" }}>{s.num}</div>
                 <div style={{ fontFamily: "var(--font-body)", fontSize: 12, color: "#6B7280" }}>{s.label}</div>
               </div>
             ))}

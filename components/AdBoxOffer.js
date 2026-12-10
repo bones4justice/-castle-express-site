@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { COMPANY } from "@/content";
 import { isGoogleAdsVisitor } from "@/lib/utm";
+import { FreeBoxesBadge } from "@/components/BrandBadges";
 
 // Free boxes offer, shown in the homepage hero ONLY to Google Ads visitors
 // (gclid / gbraid / wbraid or google + cpc tags, on the URL or captured earlier
@@ -56,12 +57,11 @@ export default function AdBoxOffer() {
   return (
     <>
       <div className="abo-full" style={{
-        borderLeft: "4px solid #D4A017", background: "rgba(212,160,23,0.12)",
+        borderLeft: "4px solid #F2B705", background: "rgba(242,183,5,0.14)",
         borderRadius: 8, padding: "12px 16px", marginBottom: 24, maxWidth: 520,
         display: "flex", alignItems: "center", gap: 14,
       }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/badge-20-free-boxes.webp" alt="20 Free Moving Boxes With Your Move" width={64} height={64} style={{ flexShrink: 0, width: 64, height: 64, display: "block" }} />
+        <FreeBoxesBadge size={68} />
         <div>
           <p style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 17, lineHeight: 1.4, color: "#fff", margin: 0 }}>
             {BOX_OFFER}

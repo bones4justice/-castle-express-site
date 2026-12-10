@@ -25,7 +25,7 @@ const SIZES = [
   "Office / Commercial",
 ];
 
-const GOLD = "#FBCB0B";
+const GOLD = "#F2B705";
 const BORDER = "#969a9d";
 
 export default function LandingEstimateForm({ idPrefix = "le", version = "", eventLabel = "free_estimate_landing" }) {

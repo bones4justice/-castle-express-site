@@ -21,13 +21,13 @@ function renderWithLinks(text) {
     const [, label, href] = match;
     if (href.startsWith("/")) {
       parts.push(
-        <Link key={`l${key++}`} href={href} style={{ color: "#D4A017", fontWeight: 600 }}>
+        <Link key={`l${key++}`} href={href} style={{ color: "#7A5600", fontWeight: 600 }}>
           {label}
         </Link>
       );
     } else {
       parts.push(
-        <a key={`a${key++}`} href={href} style={{ color: "#D4A017", fontWeight: 600 }}>
+        <a key={`a${key++}`} href={href} style={{ color: "#7A5600", fontWeight: 600 }}>
           {label}
         </a>
       );
@@ -135,7 +135,7 @@ export default function ServiceDetailPage({ params }) {
           { icon: <Star />, label: `${COMPANY.reviewAvg}★ Google (${COMPANY.reviewCount} Reviews)` },
           { icon: <MapPin size={18} />, label: "Hartford County CT & Western MA" },
         ].map((item, i) => (
-          <div key={i} className="trust-item"><span style={{ color: "#D4A017" }}>{item.icon}</span> {item.label}</div>
+          <div key={i} className="trust-item"><span style={{ color: "#7A5600" }}>{item.icon}</span> {item.label}</div>
         ))}
       </section>
 
@@ -156,7 +156,7 @@ export default function ServiceDetailPage({ params }) {
                   <div key={j} style={{ display: "flex", gap: 12, marginBottom: 12 }}>
                     <div className="ip-check" style={{ width: 24, height: 24, borderRadius: "50%", background: "#FFF9EC", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: 2 }}>
                       {section.ordered ? (
-                        <span style={{ fontFamily: "var(--font-heading)", fontWeight: 800, fontSize: 12, color: "#D4A017" }}>{j + 1}</span>
+                        <span style={{ fontFamily: "var(--font-heading)", fontWeight: 800, fontSize: 12, color: "#7A5600" }}>{j + 1}</span>
                       ) : (
                         <Check />
                       )}
@@ -234,7 +234,7 @@ export default function ServiceDetailPage({ params }) {
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                   {related.map(r => (
                     <Link key={r.slug} href={`/services/${r.slug}/`} className="ip-pill" style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "10px 16px", background: "#F9FAFB", border: "1px solid #E5E7EB", borderRadius: 8, textDecoration: "none", fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 13, color: "#1A1A2E", transition: "border-color 0.2s" }}>
-                      <span style={{ color: "#D4A017" }}>→</span> {r.title}
+                      <span style={{ color: "#7A5600" }}>→</span> {r.title}
                     </Link>
                   ))}
                 </div>
@@ -264,7 +264,7 @@ export default function ServiceDetailPage({ params }) {
                 {related.map(post => (
                   <Link key={post.slug} href={`/blog/${post.slug}/`} className="ip-cardlink" style={{ textDecoration: "none" }}>
                     <div className="card" style={{ padding: 20, height: "100%" }}>
-                      <span style={{ fontSize: 12, fontWeight: 700, color: "#D4A017", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8, display: "block" }}>{post.category}</span>
+                      <span style={{ fontSize: 12, fontWeight: 700, color: "#7A5600", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8, display: "block" }}>{post.category}</span>
                       <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 16, color: "#1A1A2E", marginBottom: 8, lineHeight: 1.4 }}>{post.title}</h3>
                       <p className="body-sm text-gray" style={{ lineHeight: 1.5 }}>{post.excerpt}</p>
                     </div>
