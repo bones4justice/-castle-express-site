@@ -519,7 +519,19 @@
   "w": 1344,
   "h": 756
  },
+ "/images/svc-icon-apartment.webp": {
+  "w": 240,
+  "h": 240
+ },
+ "/images/svc-icon-bedroom.webp": {
+  "w": 240,
+  "h": 240
+ },
  "/images/svc-icon-commercial.webp": {
+  "w": 240,
+  "h": 240
+ },
+ "/images/svc-icon-free-month.webp": {
   "w": 240,
   "h": 240
  },
@@ -531,7 +543,43 @@
   "w": 240,
   "h": 240
  },
+ "/images/svc-icon-office.webp": {
+  "w": 240,
+  "h": 240
+ },
+ "/images/svc-icon-packing.webp": {
+  "w": 240,
+  "h": 240
+ },
+ "/images/svc-icon-princess.webp": {
+  "w": 240,
+  "h": 240
+ },
+ "/images/svc-icon-residential.webp": {
+  "w": 240,
+  "h": 240
+ },
+ "/images/svc-icon-senior.webp": {
+  "w": 240,
+  "h": 240
+ },
+ "/images/svc-icon-specialty.webp": {
+  "w": 240,
+  "h": 240
+ },
  "/images/svc-icon-storage.webp": {
+  "w": 240,
+  "h": 240
+ },
+ "/images/svc-icon-team.webp": {
+  "w": 240,
+  "h": 240
+ },
+ "/images/svc-icon-townhouse.webp": {
+  "w": 240,
+  "h": 240
+ },
+ "/images/svc-icon-truck-storage.webp": {
   "w": 240,
   "h": 240
  },

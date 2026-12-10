@@ -3,9 +3,9 @@ import { OFFERS } from "./offers";
 import BrandSetIcon from "@/components/BrandSetIcon";
 
 const CARDS = [
-  { icon: <BrandSetIcon name="truck-storage" size={60} />, title: "Free Night of Truck Storage", desc: "Moving with a double closing? We'll store your belongings in our truck overnight at no charge so your move stays on schedule.", slug: OFFERS[0].slug, label: OFFERS[0].label },
-  { icon: <BrandSetIcon name="free-storage-month" size={60} />, title: "Free First Month of Storage", desc: "Need a little extra time before moving in? Get your first month of climate-controlled storage completely free when you book your move with us.", slug: OFFERS[1].slug, label: OFFERS[1].label },
-  { icon: <BrandSetIcon name="full-service-packing" size={60} />, title: "20 Free Boxes + Roll of Tape", desc: "Schedule a free walk-through estimate and we'll bring you 20 boxes and a roll of tape, on us. No obligation, no pressure.", slug: OFFERS[2].slug, label: OFFERS[2].label },
+  { icon: <BrandSetIcon name="truck-storage" size={76} />, title: "Free Night of Truck Storage", desc: "Moving with a double closing? We'll store your belongings in our truck overnight at no charge so your move stays on schedule.", slug: OFFERS[0].slug, label: OFFERS[0].label },
+  { icon: <BrandSetIcon name="free-storage-month" size={76} />, title: "Free First Month of Storage", desc: "Need a little extra time before moving in? Get your first month of climate-controlled storage completely free when you book your move with us.", slug: OFFERS[1].slug, label: OFFERS[1].label },
+  { icon: <BrandSetIcon name="full-service-packing" size={76} />, title: "20 Free Boxes + Roll of Tape", desc: "Schedule a free walk-through estimate and we'll bring you 20 boxes and a roll of tape, on us. No obligation, no pressure.", slug: OFFERS[2].slug, label: OFFERS[2].label },
 ];
 
 export default function OfferCards() {

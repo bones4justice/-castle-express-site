@@ -165,7 +165,7 @@ export default function HomePage() {
           <div className="svc-v2-grid">
             {SERVICES.slice(0, 4).map((svc, i) => (
               <Link key={svc.id} href={`/services/${svc.slug}/`} className="svc-v2-card">
-                <span className="svc-v2-icon"><BrandSetIcon name={serviceIconNames[i]} size={60} /></span>
+                <span className="svc-v2-icon"><BrandSetIcon name={serviceIconNames[i]} size={74} /></span>
                 <span className="svc-v2-body">
                   <span className="svc-v2-name">
                     <h3>{svc.title}</h3>

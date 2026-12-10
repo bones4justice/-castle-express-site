@@ -13,12 +13,12 @@ export const metadata = {
 };
 
 const ICONS = {
-  residential: <BrandSetIcon name="residential-moving" size={44} />,
-  commercial: <BrandSetIcon name="commercial-moving" size={44} />,
-  packing: <BrandSetIcon name="full-service-packing" size={44} />,
-  storage: <BrandSetIcon name="climate-controlled-storage" size={44} />,
-  specialty: <BrandSetIcon name="specialty-moving" size={44} />,
-  longdistance: <BrandSetIcon name="long-distance-moving" size={44} />,
+  residential: <BrandSetIcon name="residential-moving" size={68} />,
+  commercial: <BrandSetIcon name="commercial-moving" size={68} />,
+  packing: <BrandSetIcon name="full-service-packing" size={68} />,
+  storage: <BrandSetIcon name="climate-controlled-storage" size={68} />,
+  specialty: <BrandSetIcon name="specialty-moving" size={68} />,
+  longdistance: <BrandSetIcon name="long-distance-moving" size={68} />,
 };
 
 export default function ServicesPage() {
