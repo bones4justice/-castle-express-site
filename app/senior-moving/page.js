@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BrandSetIcon from "@/components/BrandSetIcon";
 import Image from "next/image";
 import { COMPANY } from "@/content";
 import { Check, Phone, Star, Shield, ArrowRight, MapPin } from "@/components/Icons";
@@ -76,8 +77,8 @@ export default function SeniorMovingPage() {
       {/* ─── TRUST BAR ─── */}
       <section className="trust-bar tb-v2">
         {[
-          { icon: <Shield size={18} />, label: "Licensed & Insured" },
-          { icon: <Star />, label: `${COMPANY.reviewAvg}★ Google (${COMPANY.reviewCount} Reviews)` },
+          { icon: <BrandSetIcon name="licensed-insured" size={28} />, label: "Licensed & Insured" },
+          { icon: <BrandSetIcon name="google-rating" size={28} />, label: `${COMPANY.reviewAvg}★ Google (${COMPANY.reviewCount} Reviews)` },
           { icon: <MapPin size={18} />, label: "Hartford County CT & Western MA" },
         ].map((item, i) => (
           <div key={i} className="trust-item"><span style={{ color: "#8A6112" }}>{item.icon}</span> {item.label}</div>

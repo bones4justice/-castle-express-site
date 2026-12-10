@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BrandSetIcon from "@/components/BrandSetIcon";
 import Image from "next/image";
 import { COMPANY } from "@/content";
 import { Check, Phone, Star, Shield, ArrowRight, ChevronRight } from "@/components/Icons";
@@ -143,7 +144,7 @@ export default function LongDistanceMovingPage() {
       {/* ─── TRUST BAR ─── */}
       <section className="trust-bar tb-v2" aria-label="Trust indicators">
         {[
-          { icon: <Shield size={18} />, label: "A+ BBB Rating" },
+          { icon: <BrandSetIcon name="bbb-rating" size={28} />, label: "A+ BBB Rating" },
           { icon: <Star size={18} />, label: `${COMPANY.reviewAvg}★ on Google` },
           { icon: <Check size={18} />, label: "Licensed Interstate Carrier" },
           { icon: <Check size={18} />, label: `Serving CT & MA Since ${COMPANY.founded}` },

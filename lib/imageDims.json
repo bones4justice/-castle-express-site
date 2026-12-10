@@ -599,6 +599,22 @@
   "w": 1200,
   "h": 900
  },
+ "/images/trust-icon-bbb.webp": {
+  "w": 192,
+  "h": 192
+ },
+ "/images/trust-icon-family.webp": {
+  "w": 192,
+  "h": 192
+ },
+ "/images/trust-icon-google.webp": {
+  "w": 192,
+  "h": 192
+ },
+ "/images/trust-icon-usdot.webp": {
+  "w": 192,
+  "h": 192
+ },
  "/images/wreaths-across-america-logo.png": {
   "w": 350,
   "h": 85

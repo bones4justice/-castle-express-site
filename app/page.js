@@ -117,10 +117,10 @@ export default function HomePage() {
       {/* ─── TRUST BAR ─── */}
       <section className="trust-bar tb-v2" aria-label="Trust indicators">
         {[
-          { icon: <BrandSetIcon name="bbb-rating" size={28} />, label: "A+ BBB Rating" },
-          { icon: <BrandSetIcon name="google-rating" size={28} />, label: `${COMPANY.reviewAvg}★ on Google (${COMPANY.reviewCount})`, href: "/reviews/" },
-          { icon: <BrandSetIcon name="licensed-insured" size={28} />, label: `Licensed & Insured · USDOT ${COMPANY.usdot}` },
-          { icon: <BrandSetIcon name="family-owned" size={28} />, label: `Family-Owned Since ${COMPANY.founded}` },
+          { icon: <BrandSetIcon name="bbb-rating" size={34} />, label: "A+ BBB Rating" },
+          { icon: <BrandSetIcon name="google-rating" size={34} />, label: `${COMPANY.reviewAvg}★ on Google (${COMPANY.reviewCount})`, href: "/reviews/" },
+          { icon: <BrandSetIcon name="licensed-insured" size={34} />, label: `Licensed & Insured · USDOT ${COMPANY.usdot}` },
+          { icon: <BrandSetIcon name="family-owned" size={34} />, label: `Family-Owned Since ${COMPANY.founded}` },
         ].map((item, i) => item.href ? (
           <Link key={i} href={item.href} className="trust-item" style={{ textDecoration: "none", color: "inherit" }}>
             <span style={{ display: "inline-flex", verticalAlign: "middle" }}>{item.icon}</span>
@@ -141,7 +141,7 @@ export default function HomePage() {
             <span className="home-quote-stars" role="img" aria-label={`${FEATURED_REVIEW.rating} out of 5 stars`}>
               {[1, 2, 3, 4, 5].map(i => <Star key={i} size={18} />)}
             </span>
-            <span className="home-quote-source"><BrandSetIcon name="google-rating" size={20} /> Google review</span>
+            <span className="home-quote-source"><BrandSetIcon name="google-rating" size={24} /> Google review</span>
           </div>
           <blockquote>{FEATURED_REVIEW.text}</blockquote>
           <figcaption>

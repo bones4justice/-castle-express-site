@@ -1,9 +1,40 @@
 import { BRAND_ICON_SET } from "@/lib/brandIconSet";
 
+const TRUST_3D_ICONS = {
+  "bbb-rating": "/images/trust-icon-bbb.webp",
+  "google-rating": "/images/trust-icon-google.webp",
+  "licensed-insured": "/images/trust-icon-usdot.webp",
+  "family-owned": "/images/trust-icon-family.webp",
+};
+
 // One official icon per service (lib/brandIconSet.js). Decorative by default:
-// the label beside it names the thing. Pass dark on navy backgrounds for the
-// white-outline version.
+// the label beside it names the thing. Trust icons render photorealistic 3D
+// enamel/metal emblems (BBB, Google, USDOT, Family-Owned); other icons render
+// the official SVG outline set.
 export default function BrandSetIcon({ name, size = 48, dark = false, ...p }) {
+  const imgSrc = TRUST_3D_ICONS[name];
+  if (imgSrc) {
+    return (
+      /* eslint-disable-next-line @next/next/no-img-element */
+      <img
+        src={imgSrc}
+        alt=""
+        width={size}
+        height={size}
+        aria-hidden="true"
+        style={{
+          width: size,
+          height: size,
+          objectFit: "contain",
+          display: "block",
+          flexShrink: 0,
+          pointerEvents: "none",
+        }}
+        {...p}
+      />
+    );
+  }
+
   return (
     <svg
       width={size}

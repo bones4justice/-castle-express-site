@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BrandSetIcon from "@/components/BrandSetIcon";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { CITY_DATA, getCityBySlug } from "@/lib/cityData";
@@ -116,7 +117,7 @@ export default function ServiceSubpage({ params }) {
       {/* TRUST BAR */}
       <section className="trust-bar tb-v2">
         {[
-          { icon: <Shield size={18} />, label: "A+ BBB Rating" },
+          { icon: <BrandSetIcon name="bbb-rating" size={28} />, label: "A+ BBB Rating" },
           { icon: <Star />, label: `${COMPANY.reviewAvg}\u2605 Google (${COMPANY.reviewCount} Reviews)` },
           { icon: <MapPin size={18} />, label: `Serving ${city.town}, ${city.state}` },
         ].map((item, i) => (
