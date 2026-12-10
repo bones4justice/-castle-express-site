@@ -184,7 +184,7 @@ export default function SeniorMovingPage() {
                 <Image src="/images/crew-furniture.jpg" alt="Castle Express crew moving furniture" fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: "cover" }} />
               </div>
               <div style={{ position: "relative", height: 200, borderRadius: 10, overflow: "hidden" }}>
-                <Image src="/images/joe-with-customers.jpg" alt="Joe Caronna with Castle Express customers" fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: "cover", objectPosition: "15% 25%" }} />
+                <Image src="/images/joe-with-customers-wide.webp" alt="Joe Caronna with Castle Express customers" fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: "cover", objectPosition: "center 25%" }} />
               </div>
             </div>
 

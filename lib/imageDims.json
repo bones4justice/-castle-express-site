@@ -15,6 +15,22 @@
   "w": 1280,
   "h": 960
  },
+ "/images/badge-20-free-boxes.webp": {
+  "w": 400,
+  "h": 400
+ },
+ "/images/badge-family-owned.webp": {
+  "w": 400,
+  "h": 400
+ },
+ "/images/badge-first-month-free.webp": {
+  "w": 400,
+  "h": 400
+ },
+ "/images/badge-licensed-insured.webp": {
+  "w": 400,
+  "h": 400
+ },
  "/images/blog-7-common-moving-mistakes-to-avoid.webp": {
   "w": 1200,
   "h": 675
@@ -38,6 +54,10 @@
  "/images/blog-cost-to-hire-hartford-moving-company.webp": {
   "w": 800,
   "h": 450
+ },
+ "/images/blog-ct-moving-checklist-infographic.webp": {
+  "w": 864,
+  "h": 1152
  },
  "/images/blog-downsizing-for-retirement-house-to-apartment-ct.webp": {
   "w": 900,
@@ -295,9 +315,73 @@
   "w": 97,
   "h": 99
  },
+ "/images/enfield-truck-home.webp": {
+  "w": 1420,
+  "h": 1065
+ },
  "/images/feeding-america-logo.png": {
   "w": 744,
   "h": 495
+ },
+ "/images/ge-hero-street.webp": {
+  "w": 1000,
+  "h": 254
+ },
+ "/images/ge-loader-truck.webp": {
+  "w": 600,
+  "h": 261
+ },
+ "/images/hero-a-desktop.webp": {
+  "w": 1280,
+  "h": 960
+ },
+ "/images/hero-a-mobile.webp": {
+  "w": 480,
+  "h": 720
+ },
+ "/images/hero-b-desktop.webp": {
+  "w": 1280,
+  "h": 960
+ },
+ "/images/hero-b-mobile.webp": {
+  "w": 480,
+  "h": 720
+ },
+ "/images/hero-drive-phone-640.webp": {
+  "w": 640,
+  "h": 402
+ },
+ "/images/hero-drive-phone-800.webp": {
+  "w": 800,
+  "h": 502
+ },
+ "/images/hero-drive-phone-956.webp": {
+  "w": 956,
+  "h": 600
+ },
+ "/images/hero-drive-wide-1346.webp": {
+  "w": 1346,
+  "h": 757
+ },
+ "/images/hero-drive-wide-800.webp": {
+  "w": 800,
+  "h": 450
+ },
+ "/images/hero-real-tight-640.webp": {
+  "w": 640,
+  "h": 402
+ },
+ "/images/hero-real-tight-956.webp": {
+  "w": 956,
+  "h": 600
+ },
+ "/images/hero-real-wide-1346.webp": {
+  "w": 1346,
+  "h": 757
+ },
+ "/images/hero-real-wide-800.webp": {
+  "w": 800,
+  "h": 450
  },
  "/images/hero-white-truck.jpg": {
   "w": 1920,
@@ -319,9 +403,21 @@
   "w": 768,
   "h": 1024
  },
+ "/images/joe-with-customers-wide.webp": {
+  "w": 1344,
+  "h": 756
+ },
  "/images/joe-with-customers.jpg": {
   "w": 768,
   "h": 1024
+ },
+ "/images/logo-header-120.webp": {
+  "w": 251,
+  "h": 120
+ },
+ "/images/logo-header-180.webp": {
+  "w": 377,
+  "h": 180
  },
  "/images/logo-wordmark.png": {
   "w": 1920,
@@ -335,7 +431,15 @@
   "w": 2000,
   "h": 1227
  },
+ "/images/long-distance-corridor-map.webp": {
+  "w": 1344,
+  "h": 756
+ },
  "/images/og-default.jpg": {
+  "w": 1200,
+  "h": 630
+ },
+ "/images/og-default.jpg.bak-20261209": {
   "w": 1200,
   "h": 630
  },
@@ -351,6 +455,10 @@
   "w": 900,
   "h": 1200
  },
+ "/images/piano-protection-diagram.webp": {
+  "w": 1344,
+  "h": 756
+ },
  "/images/princess-packing-crew-blog.webp": {
   "w": 600,
   "h": 900
@@ -358,6 +466,10 @@
  "/images/princess-packing-crew.jpg": {
   "w": 600,
   "h": 900
+ },
+ "/images/princess-packing-guide.webp": {
+  "w": 1344,
+  "h": 756
  },
  "/images/right-time-to-move-ct-blog.webp": {
   "w": 960,
@@ -382,6 +494,14 @@
  "/images/storage-crates.webp": {
   "w": 1049,
   "h": 1400
+ },
+ "/images/storage-vaults-polished.webp": {
+  "w": 1344,
+  "h": 756
+ },
+ "/images/storage-vs-self-storage.webp": {
+  "w": 1344,
+  "h": 756
  },
  "/images/truck-aframe-blog.webp": {
   "w": 960,

@@ -192,6 +192,20 @@ export default function PrincessPackingPage() {
         </div>
       </section>
 
+      {/* ─── ROOM-BY-ROOM VISUAL GUIDE ─── */}
+      <section style={{ background: "#FAFAF8", padding: "56px 24px", borderTop: "1px solid #ECE8DF", borderBottom: "1px solid #ECE8DF" }}>
+        <div style={{ maxWidth: 1060, margin: "0 auto", borderRadius: 14, overflow: "hidden", border: "1px solid rgba(212,160,23,0.3)", boxShadow: "0 10px 30px rgba(26,26,46,0.06)" }}>
+          <Image
+            src="/images/princess-packing-guide.webp"
+            alt="Princess Packing room-by-room guide: Kitchen and China, Living Room and Art, Bedrooms and Closets, and Room-by-Room Labeling"
+            width={1344}
+            height={756}
+            sizes="(max-width: 768px) 100vw, 1060px"
+            style={{ width: "100%", height: "auto", display: "block" }}
+          />
+        </div>
+      </section>
+
       {/* ─── PROCESS ─── */}
       <section style={{ background: "#0d0d0d", padding: "80px 24px" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>

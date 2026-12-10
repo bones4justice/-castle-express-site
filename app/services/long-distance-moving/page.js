@@ -214,8 +214,19 @@ export default function LongDistanceMovingPage() {
               Where Our Long Distance Movers Have Delivered
             </h2>
             <p className="body-md text-gray" style={{ maxWidth: 620, margin: "12px auto 0" }}>
-              Castle Express has delivered to every destination below in the last two years. This is not a coverage map. These are actual moves we completed for real families.
+              Every route below represents real moves our crews have completed for families in the last two years. Dedicated trucks from our Enfield, CT home base straight to your new front door.
             </p>
+          </div>
+
+          <div style={{ maxWidth: 1000, margin: "0 auto 40px", borderRadius: 16, overflow: "hidden", boxShadow: "0 12px 32px rgba(26,26,46,0.14)" }}>
+            <Image
+              src="/images/long-distance-corridor-map.webp"
+              alt="Castle Express direct East Coast long-distance moving corridors from Enfield CT to New England, NYC and New Jersey, Washington DC and Virginia, the Carolinas, and Florida"
+              width={1344}
+              height={756}
+              sizes="(max-width: 768px) 100vw, 1000px"
+              style={{ width: "100%", height: "auto", display: "block" }}
+            />
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 24, marginBottom: 40 }}>

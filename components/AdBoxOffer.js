@@ -58,13 +58,18 @@ export default function AdBoxOffer() {
       <div className="abo-full" style={{
         borderLeft: "4px solid #D4A017", background: "rgba(212,160,23,0.12)",
         borderRadius: 8, padding: "12px 16px", marginBottom: 24, maxWidth: 520,
+        display: "flex", alignItems: "center", gap: 14,
       }}>
-        <p style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 17, lineHeight: 1.4, color: "#fff", margin: 0 }}>
-          {BOX_OFFER}
-        </p>
-        <p style={{ fontFamily: "var(--font-body)", fontSize: 12.5, lineHeight: 1.5, color: "rgba(255,255,255,0.7)", margin: "6px 0 0" }}>
-          {BOX_OFFER_TERMS}
-        </p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/badge-20-free-boxes.webp" alt="20 Free Moving Boxes With Your Move" width={64} height={64} style={{ flexShrink: 0, width: 64, height: 64, display: "block" }} />
+        <div>
+          <p style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 17, lineHeight: 1.4, color: "#fff", margin: 0 }}>
+            {BOX_OFFER}
+          </p>
+          <p style={{ fontFamily: "var(--font-body)", fontSize: 12.5, lineHeight: 1.5, color: "rgba(255,255,255,0.7)", margin: "6px 0 0" }}>
+            {BOX_OFFER_TERMS}
+          </p>
+        </div>
       </div>
       <div className="abo-short">
         <div className="abo-line">

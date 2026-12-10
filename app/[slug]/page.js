@@ -28,7 +28,7 @@ export async function generateMetadata({ params }) {
       url: `https://www.castleexpressmoving.com/${city.slug}/`,
       siteName: "Castle Express Moving & Storage",
       type: "website",
-      images: [{ url: "/images/truck-residential.jpg", alt: `Castle Express movers serving ${city.town}, ${city.state}` }],
+      images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: `Castle Express movers serving ${city.town}, ${city.state}` }],
     },
   };
 }

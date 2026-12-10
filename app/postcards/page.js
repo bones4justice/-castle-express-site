@@ -101,7 +101,7 @@ export default function PostcardsPage() {
           {[
             { src: "/images/crew-furniture.jpg", alt: "Castle Express crew moving furniture", caption: "Specialty piece moves, handled like our own.", objectFit: "cover", objectPosition: "center top", bg: "transparent" },
             { src: "/images/truck-residential.jpg", alt: "Castle Express truck at customer home", caption: "Local moves across Hartford County.", objectFit: "cover", objectPosition: "center center", bg: "transparent" },
-            { src: "/images/joe-with-customers.jpg", alt: "Joe with happy customers", caption: "Senior moves with patience and care.", objectFit: "contain", objectPosition: "center", bg: "#f5f5f7" },
+            { src: "/images/joe-with-customers-wide.webp", alt: "Joe Caronna with happy Castle Express customers", caption: "Senior moves with patience and care.", objectFit: "cover", objectPosition: "center 20%", bg: "transparent" },
           ].map((p) => (
             <div key={p.src}>
               <div style={{ position: "relative", height: 260, borderRadius: 12, overflow: "hidden", background: p.bg }}>
@@ -119,6 +119,11 @@ export default function PostcardsPage() {
           <h2 style={{ fontFamily: "Merriweather, serif", fontWeight: 900, fontSize: 24, color: "#1A1A2E", textAlign: "center", marginBottom: 28 }}>
             Trusted by Families Across CT &amp; MA Since {COMPANY.founded}
           </h2>
+
+          <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 24, flexWrap: "wrap", marginBottom: 24 }}>
+            <Image src="/images/badge-family-owned.webp" alt="Castle Express Family-Owned Since 2011 in Enfield CT" width={96} height={96} />
+            <Image src="/images/badge-licensed-insured.webp" alt="Licensed and Insured Mover USDOT 2307446 CT Permit C-1768" width={96} height={96} />
+          </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 16, marginBottom: 36 }}>
             {[

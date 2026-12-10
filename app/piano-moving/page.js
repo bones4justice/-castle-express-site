@@ -13,7 +13,7 @@ export const metadata = {
     title: "Piano Movers in Connecticut | Castle Express Moving & Storage",
     description: "Professional piano moving in Hartford County and Western Massachusetts. Upright, baby grand, and grand pianos moved safely.",
     url: "/piano-moving/",
-    images: [{ url: "/images/truck-tobacco-barn.jpg", alt: "Piano Moving" }],
+    images: [{ url: "/images/piano-protection-diagram.webp", alt: "How Castle Express protects your piano with quilted pads, skid board, and straps" }],
   },
 };
 
@@ -66,8 +66,8 @@ export default function PianoMovingPage() {
       <InteriorHero
         crumbs={[{ label: "Services", href: "/services/" }, { label: "Piano Moving" }]}
         title="Piano Moving Services in Connecticut"
-        image="/images/truck-tobacco-barn.jpg"
-        imageAlt="Castle Express moving truck beside a Connecticut tobacco barn"
+        image="/images/packed-truck.webp"
+        imageAlt="Padded and secured furniture inside a Castle Express moving truck"
         actions={<HeroActions scrollToForm />}
       >
         <p>Upright, grand, baby grand - we move them all safely. Experienced piano movers serving Hartford County and Western Massachusetts since 2011.</p>
@@ -146,6 +146,18 @@ export default function PianoMovingPage() {
               ))}
             </div>
 
+            {/* Piano Protection Diagram */}
+            <div style={{ marginBottom: 36, borderRadius: 12, overflow: "hidden", border: "1px solid #E5E7EB", background: "#FAFAF8" }}>
+              <Image
+                src="/images/piano-protection-diagram.webp"
+                alt="How Castle Express protects your piano with quilted moving pads, padded piano skid board, heavy-duty ratchet straps, and hardwood floor protection"
+                width={1344}
+                height={756}
+                sizes="(max-width: 768px) 100vw, 680px"
+                style={{ width: "100%", height: "auto", display: "block" }}
+              />
+            </div>
+
             {/* Callout */}
             <div style={{ background: "#FFF9EC", border: "1px solid rgba(212,160,23,0.2)", borderRadius: 12, padding: "24px 28px", marginBottom: 36 }}>
               <p style={{ fontFamily: "var(--font-body)", fontSize: 15, color: "#1A1A2E", lineHeight: 1.7 }}>
@@ -180,7 +192,7 @@ export default function PianoMovingPage() {
             {/* Photos */}
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 36 }}>
               <div style={{ position: "relative", height: 200, borderRadius: 10, overflow: "hidden" }}>
-                <Image src="/images/truck-tobacco-barn.jpg" alt="Castle Express Moving truck" fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+                <Image src="/images/crew-furniture.jpg" alt="Castle Express crew carefully moving specialty furniture" fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: "cover", objectPosition: "center top" }} />
               </div>
               <div style={{ position: "relative", height: 200, borderRadius: 10, overflow: "hidden" }}>
                 <Image src="/images/truck-aframe.webp" alt="Castle Express Moving at a residential home" fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: "cover" }} />

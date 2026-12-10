@@ -219,7 +219,7 @@ export default function HomePage() {
                   <Image src="/images/truck-aframe.webp" alt="Castle Express truck at an A-frame home" fill sizes="(max-width: 768px) 50vw, 280px" style={{ objectFit: "cover", objectPosition: "center" }} />
                 </div>
                 <div className="home-story-photo">
-                  <Image src="/images/joe-with-customers.jpg" alt="Joe Caronna with happy Castle Express customers" fill sizes="(max-width: 768px) 50vw, 280px" style={{ objectFit: "cover", objectPosition: "center 20%" }} />
+                  <Image src="/images/joe-with-customers-wide.webp" alt="Joe Caronna with happy Castle Express customers" fill sizes="(max-width: 768px) 50vw, 280px" style={{ objectFit: "cover", objectPosition: "center 20%" }} />
                 </div>
               </div>
 
@@ -235,6 +235,11 @@ export default function HomePage() {
                     <div className="story-stat-label">{s.label}</div>
                   </div>
                 ))}
+              </div>
+
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 24, marginTop: 18, flexWrap: "wrap" }}>
+                <Image src="/images/badge-family-owned.webp" alt="Castle Express Family-Owned Since 2011 in Enfield CT" width={92} height={92} />
+                <Image src="/images/badge-licensed-insured.webp" alt="Licensed and Insured Mover USDOT 2307446 CT Permit C-1768" width={92} height={92} />
               </div>
             </div>
           </div>

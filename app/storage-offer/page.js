@@ -253,10 +253,13 @@ export default function StorageOfferPage() {
       {/* ─── HERO ─── */}
       <section style={{ ...s.section, paddingTop: "100px", paddingBottom: "60px", position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0 }}>
-          <Image src="/images/IMG_4734.webp" alt="Castle Express climate-controlled storage facility in Enfield CT with numbered storage vaults" fill sizes="100vw" style={{ objectFit: "cover", objectPosition: "center" }} priority />
-          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.82), rgba(0,0,0,0.92))" }} />
+          <Image src="/images/storage-vaults-polished.webp" alt="Castle Express climate-controlled storage facility in Enfield CT with numbered wooden storage vaults" fill sizes="100vw" style={{ objectFit: "cover", objectPosition: "center" }} priority />
+          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.78), rgba(0,0,0,0.90))" }} />
         </div>
         <div style={{ ...s.container, position: "relative" }}>
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: "16px" }}>
+            <Image src="/images/badge-first-month-free.webp" alt="First Month Free Climate-Controlled Storage - No Rate Hikes Ever" width={116} height={116} priority />
+          </div>
           <div style={{ textAlign: "center", marginBottom: "12px" }}>
             <span style={{ ...s.gray, fontFamily: "var(--font-body), 'Merriweather', serif", fontSize: "13px", letterSpacing: "0.08em", textTransform: "uppercase" }}>Limited Time Offer</span>
           </div>
@@ -295,12 +298,17 @@ export default function StorageOfferPage() {
         </div>
       </section>
 
-      {/* ─── IMAGE BREAK ─── */}
+      {/* ─── COMPARISON GRAPHIC ─── */}
       <section style={{ padding: "40px 24px" }}>
-        <div style={{ maxWidth: "1000px", margin: "0 auto", borderRadius: "12px", overflow: "hidden" }}>
-          <div style={{ position: "relative", height: "400px" }}>
-            <Image src="/images/IMG_4734.webp" alt="Castle Express climate-controlled storage facility in Enfield CT with numbered storage vaults" fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: "cover", objectPosition: "center" }} />
-          </div>
+        <div style={{ maxWidth: "1000px", margin: "0 auto", borderRadius: "12px", overflow: "hidden", border: "1px solid #222" }}>
+          <Image
+            src="/images/storage-vs-self-storage.webp"
+            alt="Vaulted climate-controlled storage with Castle Express compared to typical self-storage units"
+            width={1344}
+            height={756}
+            sizes="(max-width: 768px) 100vw, 1000px"
+            style={{ width: "100%", height: "auto", display: "block" }}
+          />
         </div>
       </section>
 

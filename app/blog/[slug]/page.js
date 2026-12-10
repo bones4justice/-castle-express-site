@@ -13,7 +13,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const post = getPostBySlug(params.slug);
   if (!post) return {};
-  const shareImage = post.image || "/images/truck-residential.jpg";
+  const shareImage = post.image || "/images/og-default.jpg";
   return {
     title: post.metaTitle,
     description: post.metaDescription,
@@ -132,7 +132,7 @@ export default function BlogPost({ params }) {
     },
     image: post.image
       ? `https://www.castleexpressmoving.com${post.image}`
-      : "https://www.castleexpressmoving.com/images/truck-residential.jpg",
+      : "https://www.castleexpressmoving.com/images/og-default.jpg",
   };
 
   const allPosts = getAllPosts();

@@ -9,7 +9,7 @@ export const metadata = {
   title: "About Us | Castle Express Moving & Storage",
   description: `Meet Joe Caronna and the Castle Express team. Family-owned moving company in Enfield, CT since 2011. ${COMPANY.reviewCount} five-star reviews. (888) 553-4503`,
   alternates: { canonical: "/about/" },
-  openGraph: { title: "About Us | Castle Express Moving & Storage", description: "Meet Joe Caronna and the Castle Express team. Family-owned since 2011.", url: "/about/", images: [{ url: "/images/truck-residential.jpg", alt: "Castle Express Moving & Storage" }] },
+  openGraph: { title: "About Us | Castle Express Moving & Storage", description: "Meet Joe Caronna and the Castle Express team. Family-owned since 2011.", url: "/about/", images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: "Castle Express Moving & Storage" }] },
 };
 
 export default function AboutPage() {
