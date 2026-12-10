@@ -3,74 +3,47 @@ const PINK = "#FF4D9D";
 const ROOMS = [
   {
     title: "Kitchen & China",
+    img: "/images/pp-icon-kitchen.webp",
+    imgAlt: "Porcelain plates, wrapped wine glass, and dish-pack box",
     items: [
       "Dish packs",
       "Individually wrapped glassware",
       "Pantry sorting",
       "Labeled by cabinet",
     ],
-    icon: (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#1A1A2E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="11" cy="14" r="7" fill="rgba(255,77,157,0.10)" />
-        <circle cx="11" cy="14" r="3.5" />
-        <path d="M22 7v8a4 4 0 0 1-4 4h0a4 4 0 0 1-4-4V7h8z" fill="#fff" />
-        <line x1="22" y1="19" x2="22" y2="26" />
-        <line x1="19" y1="26" x2="25" y2="26" />
-      </svg>
-    ),
   },
   {
     title: "Living Room & Art",
+    img: "/images/pp-icon-living.webp",
+    imgAlt: "Framed artwork, beveled mirror in mirror carton, and ceramic table lamp",
     items: [
       "Mirror cartons",
       "Picture frames",
       "Lamps and electronics",
       "Family heirlooms",
     ],
-    icon: (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#1A1A2E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="4" y="6" width="16" height="14" rx="1.5" fill="rgba(255,77,157,0.10)" />
-        <path d="M7 17l3.5-4 3 2.5 2-2 2.5 3.5" />
-        <path d="M24 12h4l-1.5 6h-1z" />
-        <line x1="26" y1="18" x2="26" y2="25" />
-        <line x1="23" y1="25" x2="29" y2="25" />
-      </svg>
-    ),
   },
   {
     title: "Bedrooms & Closets",
+    img: "/images/pp-icon-bedrooms.webp",
+    imgAlt: "Open wardrobe moving box with hanging clothes and folded linens",
     items: [
       "Wardrobe boxes for hanging clothes",
       "Linens and jewelry",
       "Kids' rooms",
       "Careful drawer sorting",
     ],
-    icon: (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#1A1A2E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="6" y="5" width="20" height="22" rx="2" fill="rgba(255,77,157,0.10)" />
-        <line x1="16" y1="5" x2="16" y2="27" />
-        <line x1="13" y1="15" x2="13" y2="17" />
-        <line x1="19" y1="15" x2="19" y2="17" />
-        <path d="M9 10h4M19 10h4" />
-      </svg>
-    ),
   },
   {
     title: "Room-by-Room Labeling",
+    img: "/images/pp-icon-labeling.webp",
+    imgAlt: "Sealed moving box with room label tag",
     items: [
       "Every box labeled by room",
       "Fragile and priority markings",
       "All materials included",
       "Move-day ready for movers",
     ],
-    icon: (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#1A1A2E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M5 11l11-5 11 5v11l-11 5-11-5V11z" fill="rgba(255,77,157,0.10)" />
-        <path d="M5 11l11 5 11-5" />
-        <line x1="16" y1="16" x2="16" y2="27" />
-        <path d="M10.5 8.5l11 5" />
-      </svg>
-    ),
   },
 ];
 
@@ -128,24 +101,29 @@ export default function PrincessPackingGuide() {
                 border: "1px solid #E5E7EB",
                 borderTop: `3px solid ${PINK}`,
                 borderRadius: 10,
-                padding: "26px 22px",
+                padding: "24px 22px 26px",
                 display: "flex",
                 flexDirection: "column",
               }}
             >
               <div
                 style={{
-                  width: 52,
-                  height: 52,
-                  borderRadius: 12,
-                  background: "rgba(255, 77, 157, 0.08)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  marginBottom: 16,
+                  height: 124,
+                  marginBottom: 14,
                 }}
               >
-                {room.icon}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={room.img}
+                  alt={room.imgAlt}
+                  width={120}
+                  height={120}
+                  loading="lazy"
+                  style={{ width: 120, height: 120, objectFit: "contain", display: "block" }}
+                />
               </div>
 
               <h3

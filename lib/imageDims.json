@@ -16,20 +16,20 @@
   "h": 960
  },
  "/images/badge-20-free-boxes.webp": {
-  "w": 400,
-  "h": 400
+  "w": 320,
+  "h": 320
  },
  "/images/badge-family-owned.webp": {
-  "w": 400,
-  "h": 400
+  "w": 320,
+  "h": 320
  },
  "/images/badge-first-month-free.webp": {
-  "w": 400,
-  "h": 400
+  "w": 320,
+  "h": 320
  },
  "/images/badge-licensed-insured.webp": {
-  "w": 400,
-  "h": 400
+  "w": 320,
+  "h": 320
  },
  "/images/blog-7-common-moving-mistakes-to-avoid.webp": {
   "w": 1200,
@@ -458,6 +458,22 @@
  "/images/piano-protection-diagram.webp": {
   "w": 1344,
   "h": 756
+ },
+ "/images/pp-icon-bedrooms.webp": {
+  "w": 320,
+  "h": 320
+ },
+ "/images/pp-icon-kitchen.webp": {
+  "w": 320,
+  "h": 320
+ },
+ "/images/pp-icon-labeling.webp": {
+  "w": 320,
+  "h": 320
+ },
+ "/images/pp-icon-living.webp": {
+  "w": 320,
+  "h": 320
  },
  "/images/princess-packing-crew-blog.webp": {
   "w": 600,
