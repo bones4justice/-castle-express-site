@@ -71,7 +71,7 @@ export default function Header() {
         {/* Mobile phone CTA - visible only below desktop nav breakpoint */}
         <a href={COMPANY.phoneLink} className="mobile-phone-cta" aria-label={`Call Castle Express at ${COMPANY.phone}`} style={{
           display: "none", alignItems: "center", gap: 6,
-          fontFamily: "var(--font-dm-sans), Arial, sans-serif", fontWeight: 700, fontSize: 15, color: GOLD_TEXT,
+          fontFamily: "var(--font-dm-sans), Arial, sans-serif", fontWeight: 800, fontSize: 15, color: "#1A1A2E",
           textDecoration: "none", padding: "8px 14px", background: "#FFFBF0", borderRadius: 8, marginLeft: "auto", marginRight: 8,
         }}>
           <Phone size={18} /> <span className="mpc-short">Call</span><span className="mpc-long">{COMPANY.phone}</span>
