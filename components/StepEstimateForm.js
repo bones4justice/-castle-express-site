@@ -750,7 +750,7 @@ const CSS = `
 .ge-brand{display:flex;flex-direction:column;line-height:1.05;min-width:0}
 .ge-brand b{font-weight:800;font-size:clamp(15px,4.2vw,18px);letter-spacing:.01em;text-transform:uppercase;color:#1A1A2E;white-space:nowrap}
 .ge-brand span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5F6472;margin-top:3px;white-space:nowrap}
-.ge-brand i{display:block;width:36px;height:4px;background:#F2B705;margin-top:5px;border-radius:2px}
+.ge-brand i{display:block;width:36px;height:4px;background:#F4C430;margin-top:5px;border-radius:2px}
 .ge-call{display:flex;flex-direction:column;align-items:flex-end;text-decoration:none;color:#1A1A2E;font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
 .ge-call strong{font-size:14.5px;font-weight:800;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ge-below{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:4px}

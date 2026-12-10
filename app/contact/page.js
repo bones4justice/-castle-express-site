@@ -55,7 +55,7 @@ export default function ContactPage() {
 
             <div className="card-gold">
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
-                <Shield size={20} style={{ color: "#D99B00" }} />
+                <Shield size={20} style={{ color: "#DFAA1E" }} />
                 <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 15, color: "#1A1A2E" }}>Licensed & Insured</h3>
               </div>
               <div style={{ fontFamily: "var(--font-body)", fontSize: 13, color: "#6B7280", lineHeight: 1.8 }}>

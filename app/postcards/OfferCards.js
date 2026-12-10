@@ -43,7 +43,7 @@ export default function OfferCards() {
           <div style={{ marginBottom: 16 }}>{c.icon}</div>
           <h3 style={{ fontFamily: "Merriweather, serif", fontWeight: 700, fontSize: 18, color: "#1A1A2E", marginBottom: 10 }}>{c.title}</h3>
           <p style={{ fontFamily: "var(--font-body)", fontSize: 14, color: "#666", lineHeight: 1.6, marginBottom: 16 }}>{c.desc}</p>
-          <span style={{ marginTop: "auto", display: "inline-flex", alignItems: "center", gap: 6, fontFamily: "Merriweather, serif", fontWeight: 700, fontSize: 13, color: "#1A1A2E", borderBottom: "2px solid #F2B705", paddingBottom: 2 }}>
+          <span style={{ marginTop: "auto", display: "inline-flex", alignItems: "center", gap: 6, fontFamily: "Merriweather, serif", fontWeight: 700, fontSize: 13, color: "#1A1A2E", borderBottom: "2px solid #F4C430", paddingBottom: 2 }}>
             Claim This Offer
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </span>
@@ -52,11 +52,11 @@ export default function OfferCards() {
       <style>{`
         .postcard-offer-card:hover {
           transform: translateY(-3px);
-          border-color: #F2B705 !important;
+          border-color: #F4C430 !important;
           box-shadow: 0 8px 24px rgba(26, 29, 46, 0.08);
         }
         .postcard-offer-card:focus-visible {
-          outline: 3px solid #F2B705;
+          outline: 3px solid #F4C430;
           outline-offset: 2px;
         }
       `}</style>

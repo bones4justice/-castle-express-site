@@ -28,7 +28,7 @@ export default function StorageComparison() {
           marginBottom: "32px",
         }}
       >
-        <span style={{ color: "#F2B705" }}>Vaulted</span> Climate-Controlled Storage vs. Self-Storage
+        <span style={{ color: "#F4C430" }}>Vaulted</span> Climate-Controlled Storage vs. Self-Storage
       </h2>
 
       <div className="ce-compare-grid">
@@ -37,7 +37,7 @@ export default function StorageComparison() {
           style={{
             background: "#131320",
             border: "1px solid rgba(242, 183, 5, 0.45)",
-            borderTop: "4px solid #F2B705",
+            borderTop: "4px solid #F4C430",
             borderRadius: "12px",
             padding: "28px 28px 24px",
           }}
@@ -80,7 +80,7 @@ export default function StorageComparison() {
                     height: "22px",
                     borderRadius: "50%",
                     background: "rgba(242, 183, 5, 0.16)",
-                    color: "#F2B705",
+                    color: "#F4C430",
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",

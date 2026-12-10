@@ -42,7 +42,7 @@
 .input:focus,
 .select:focus,
 .textarea:focus {
-  border-color: #F2B705;
+  border-color: #F4C430;
   box-shadow: 0 0 0 3px rgba(251, 203, 11, 0.2);
 }
 
@@ -98,11 +98,11 @@
 }
 
 .offerCard:hover {
-  border-color: #F2B705;
+  border-color: #F4C430;
 }
 
 .offerCardSelected {
-  border-color: #F2B705;
+  border-color: #F4C430;
   background: #fff9e5;
 }
 
@@ -123,8 +123,8 @@
 }
 
 .offerRadioSelected {
-  border-color: #F2B705;
-  background: radial-gradient(circle, #F2B705 50%, #fff 55%);
+  border-color: #F4C430;
+  background: radial-gradient(circle, #F4C430 50%, #fff 55%);
 }
 
 .offerLabel {
@@ -138,7 +138,7 @@
   margin-top: 20px;
   width: 100%;
   padding: 14px 20px;
-  background: #F2B705;
+  background: #F4C430;
   color: #000;
   border: none;
   border-radius: 8px;

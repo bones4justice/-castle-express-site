@@ -128,7 +128,7 @@ export default function PostcardForm() {
   if (submitted) {
     return (
       <div style={{ background: "#fff", borderRadius: 12, padding: 40, textAlign: "center", border: "1px solid #E5E7EB" }}>
-        <div style={{ width: 60, height: 60, borderRadius: "50%", background: "#F2B705", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}>
+        <div style={{ width: 60, height: 60, borderRadius: "50%", background: "#F4C430", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}>
           <Check />
         </div>
         <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, color: "#1A1A2E", marginBottom: 8, fontSize: 20 }}>

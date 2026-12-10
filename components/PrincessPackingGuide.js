@@ -89,7 +89,7 @@ export default function PrincessPackingGuide() {
         <div style={{ textAlign: "center", marginBottom: 40 }}>
           <div style={{ display: "inline-flex", justifyContent: "center", marginBottom: 10 }} aria-hidden="true">
             <svg width="36" height="24" viewBox="0 0 36 24" fill="none">
-              <path d="M3 18L7 6l7 6 4-8 4 8 7-6 4 12H3z" fill="#F2B705" stroke="#1A1A2E" strokeWidth="1.5" strokeLinejoin="round" />
+              <path d="M3 18L7 6l7 6 4-8 4 8 7-6 4 12H3z" fill="#F4C430" stroke="#1A1A2E" strokeWidth="1.5" strokeLinejoin="round" />
               <rect x="4" y="19" width="28" height="3" rx="1.5" fill={PINK} />
             </svg>
           </div>

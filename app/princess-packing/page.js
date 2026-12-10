@@ -310,7 +310,7 @@ export default function PrincessPackingPage() {
             ))}
           </div>
           <p style={{ fontFamily: "var(--font-body)", fontSize: 15, color: "#6b6b6b", lineHeight: 1.7, marginTop: 32 }}>
-            Looking for standard packing help on move day instead? See our full <Link href="/services/packing-services/" style={{ color: "#7A5600", fontWeight: 700 }}>packing services</Link>.
+            Looking for standard packing help on move day instead? See our full <Link href="/services/packing-services/" style={{ color: "#8A6112", fontWeight: 700 }}>packing services</Link>.
           </p>
         </div>
       </section>

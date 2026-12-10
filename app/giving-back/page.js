@@ -38,7 +38,7 @@ function currentYearMonth() {
 const C = {
   black: "#1A1A2E",
   white: "#FFFFFF",
-  gold: "#F2B705",
+  gold: "#F4C430",
   gray: "#5F6472",
   light: "#FDF8F2",
 };

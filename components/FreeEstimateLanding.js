@@ -4,7 +4,8 @@ import { COMPANY, REVIEWS } from "@/content";
 import { Phone, Star, Check } from "@/components/Icons";
 import LandingEstimateForm from "@/components/LandingEstimateForm";
 
-const GOLD = "#F2B705";
+const GOLD = "#F4C430";
+const GOLD_GRAD = "linear-gradient(135deg, #FCE38A 0%, #F4C430 46%, #D9A11E 100%)";
 const GRAY = "#969a9d";
 const LIGHT = "#ebeced";
 
@@ -113,7 +114,7 @@ function CallButton({ label = `Call (888) 553-4503`, block = false }) {
     <a href={COMPANY.phoneLink} style={{
       display: block ? "flex" : "inline-flex", width: block ? "100%" : "auto",
       alignItems: "center", justifyContent: "center", gap: 9,
-      background: GOLD, color: "#000000", fontFamily: "var(--font-heading)",
+      background: GOLD_GRAD, color: "#1A1A2E", boxShadow: "inset 0 1px 0 rgba(255, 251, 230, 0.72), 0 4px 14px rgba(212, 155, 26, 0.28)", fontFamily: "var(--font-heading)",
       fontWeight: 700, fontSize: 16, padding: "13px 22px", borderRadius: 8,
       textDecoration: "none", minHeight: 46, boxSizing: "border-box",
     }}>
@@ -166,7 +167,7 @@ export default function FreeEstimateLanding({ version = "residential" }) {
         @media (min-width: 720px) { .fe-grid3 { grid-template-columns: repeat(3, 1fr); } }
         .fe-card { background: #FFFFFF; border: 1px solid ${LIGHT}; border-radius: 12px; padding: 20px; }
         .fe-cta-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-          background: ${GOLD}; color: #000; border: none; border-radius: 8px;
+          background: linear-gradient(135deg, #FCE38A 0%, #F4C430 46%, #D9A11E 100%); color: #1A1A2E; box-shadow: inset 0 1px 0 rgba(255, 251, 230, 0.72), 0 4px 14px rgba(212, 155, 26, 0.28); border: none; border-radius: 8px;
           font-family: var(--font-heading); font-weight: 700; font-size: 17px;
           padding: 15px 30px; min-height: 52px; cursor: pointer; }
         .fe-joe { display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: start; }
@@ -295,7 +296,7 @@ export default function FreeEstimateLanding({ version = "residential" }) {
           {steps.map((s, i) => (
             <div key={i} style={{ textAlign: "center" }}>
               <div style={{
-                width: 44, height: 44, borderRadius: "50%", background: GOLD, color: "#000",
+                width: 44, height: 44, borderRadius: "50%", background: GOLD_GRAD, color: "#1A1A2E",
                 display: "inline-flex", alignItems: "center", justifyContent: "center",
                 fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 20, marginBottom: 10,
               }}>{s.n}</div>
@@ -355,7 +356,7 @@ export default function FreeEstimateLanding({ version = "residential" }) {
         </a>
         <button type="button" onClick={scrollToForm} style={{
           display: "flex", alignItems: "center", justifyContent: "center", gap: 7,
-          background: GOLD, color: "#000000", border: "none", borderRadius: 8,
+          background: GOLD_GRAD, color: "#1A1A2E", boxShadow: "inset 0 1px 0 rgba(255, 251, 230, 0.72), 0 4px 14px rgba(212, 155, 26, 0.28)", border: "none", borderRadius: 8,
           fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 15,
           minHeight: 48, cursor: "pointer",
         }}>

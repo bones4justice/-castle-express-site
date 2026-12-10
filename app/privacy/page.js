@@ -52,7 +52,7 @@ export default function PrivacyPage() {
           <h2 style={{ fontSize: 22, fontWeight: 700, marginBottom: 16 }}>Contact Us</h2>
           <p>
             If you have questions about this privacy policy, contact us at{" "}
-            <a href={`tel:${COMPANY.phone}`} style={{ color: "#7A5600", fontWeight: 600 }}>{COMPANY.phone}</a> or
+            <a href={`tel:${COMPANY.phone}`} style={{ color: "#8A6112", fontWeight: 600 }}>{COMPANY.phone}</a> or
             visit us at {COMPANY.address}, {COMPANY.city}, {COMPANY.state} {COMPANY.zip}.
           </p>
         </div>

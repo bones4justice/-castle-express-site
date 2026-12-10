@@ -43,7 +43,7 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h4 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 14, color: "#F2B705", marginBottom: 16, textTransform: "uppercase", letterSpacing: "0.05em" }}>Company</h4>
+            <h4 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 14, color: "#F4C430", marginBottom: 16, textTransform: "uppercase", letterSpacing: "0.05em" }}>Company</h4>
             {[
               { label: "About", href: "/about/" },
               { label: "Giving Back", href: "/giving-back/" },
@@ -59,7 +59,7 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 14, color: "#F2B705", marginBottom: 16, textTransform: "uppercase", letterSpacing: "0.05em" }}>Services</h4>
+            <h4 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 14, color: "#F4C430", marginBottom: 16, textTransform: "uppercase", letterSpacing: "0.05em" }}>Services</h4>
             {[
               { label: "Residential Moving", href: "/services/residential-moving/" },
               { label: "Local Moving", href: "/services/local-moving/" },
@@ -79,31 +79,31 @@ export default function Footer() {
               <Link key={s.href} href={s.href} style={{ display: "block", fontFamily: "var(--font-body)", fontSize: 13, color: "rgba(255,255,255,0.75)", marginBottom: 8, textDecoration: "none" }}>{s.label}</Link>
             ))}
             <Link href="/princess-packing/" style={{ display: "block", fontFamily: "var(--font-body)", fontSize: 13, color: "#F72585", fontWeight: 600, marginBottom: 8, textDecoration: "none", marginTop: 4 }}>Princess Packing™</Link>
-            <Link href="/referral/" style={{ display: "block", fontFamily: "var(--font-body)", fontSize: 13, color: "#F2B705", fontWeight: 600, marginBottom: 8, textDecoration: "none" }}>Referral Program</Link>
+            <Link href="/referral/" style={{ display: "block", fontFamily: "var(--font-body)", fontSize: 13, color: "#F4C430", fontWeight: 600, marginBottom: 8, textDecoration: "none" }}>Referral Program</Link>
           </div>
 
           {/* Contact */}
           <div>
-            <h4 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 14, color: "#F2B705", marginBottom: 16, textTransform: "uppercase", letterSpacing: "0.05em" }}>Contact</h4>
+            <h4 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 14, color: "#F4C430", marginBottom: 16, textTransform: "uppercase", letterSpacing: "0.05em" }}>Contact</h4>
             <div style={{ fontFamily: "var(--font-body)", fontSize: 13, color: "rgba(255,255,255,0.75)", lineHeight: 2 }}>
               <div>{COMPANY.address}</div>
               <div>{COMPANY.city}, {COMPANY.state} {COMPANY.zip}</div>
-              <a href={COMPANY.phoneLink} style={{ display: "block", color: "#F2B705", fontWeight: 600, marginTop: 4, textDecoration: "none" }}>{COMPANY.phone}</a>
+              <a href={COMPANY.phoneLink} style={{ display: "block", color: "#F4C430", fontWeight: 600, marginTop: 4, textDecoration: "none" }}>{COMPANY.phone}</a>
               <div style={{ marginTop: 4 }}>{COMPANY.hours}</div>
             </div>
           </div>
 
           {/* Licensing */}
           <div>
-            <h4 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 14, color: "#F2B705", marginBottom: 16, textTransform: "uppercase", letterSpacing: "0.05em" }}>Licensing</h4>
+            <h4 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 14, color: "#F4C430", marginBottom: 16, textTransform: "uppercase", letterSpacing: "0.05em" }}>Licensing</h4>
             <div style={{ fontFamily: "var(--font-body)", fontSize: 12, color: "rgba(255,255,255,0.75)", lineHeight: 2 }}>
               <div>{COMPANY.mc}</div>
               <div>USDOT {COMPANY.usdot}</div>
               <div>CT Permit {COMPANY.ctPermit}</div>
-              <div style={{ marginTop: 8, display: "flex", alignItems: "center", gap: 6, color: "#F2B705" }}>
+              <div style={{ marginTop: 8, display: "flex", alignItems: "center", gap: 6, color: "#F4C430" }}>
                 <Shield size={18} /> <span style={{ fontWeight: 600 }}>A+ BBB Rating</span>
               </div>
-              <div style={{ marginTop: 4, display: "flex", alignItems: "center", gap: 6, color: "#F2B705" }}>
+              <div style={{ marginTop: 4, display: "flex", alignItems: "center", gap: 6, color: "#F4C430" }}>
                 <Star /> <span style={{ fontWeight: 600 }}>{COMPANY.reviewAvg}&#9733; Google ({COMPANY.reviewCount} Reviews)</span>
               </div>
             </div>

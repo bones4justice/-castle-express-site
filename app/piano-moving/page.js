@@ -80,7 +80,7 @@ export default function PianoMovingPage() {
           { icon: <Star />, label: `${COMPANY.reviewAvg}★ Google (${COMPANY.reviewCount} Reviews)` },
           { icon: <MapPin size={18} />, label: "Hartford County CT & Western MA" },
         ].map((item, i) => (
-          <div key={i} className="trust-item"><span style={{ color: "#7A5600" }}>{item.icon}</span> {item.label}</div>
+          <div key={i} className="trust-item"><span style={{ color: "#8A6112" }}>{item.icon}</span> {item.label}</div>
         ))}
       </section>
 
@@ -97,7 +97,7 @@ export default function PianoMovingPage() {
                 Pianos are not furniture. They are precision instruments weighing anywhere from 300 to 1,200 pounds, with delicate internal components that can be damaged by vibration, tipping, or temperature changes. Moving a piano requires specialty equipment, experienced handling, and a plan for every doorway, staircase, and tight corner between point A and point B.
               </p>
               <p className="body-md" style={{ color: "#374151", lineHeight: 1.8 }}>
-                In Connecticut, that last part matters more than most places. Older homes in towns like <Link href="/movers-wethersfield-ct/" style={{ color: "#7A5600", fontWeight: 600 }}>Wethersfield</Link>, <Link href="/movers-glastonbury-ct/" style={{ color: "#7A5600", fontWeight: 600 }}>Glastonbury</Link>, and <Link href="/movers-west-hartford-ct/" style={{ color: "#7A5600", fontWeight: 600 }}>West Hartford</Link> often have narrow hallways, steep staircases, and tight turns that make piano moving especially challenging. Our crews handle these situations regularly.
+                In Connecticut, that last part matters more than most places. Older homes in towns like <Link href="/movers-wethersfield-ct/" style={{ color: "#8A6112", fontWeight: 600 }}>Wethersfield</Link>, <Link href="/movers-glastonbury-ct/" style={{ color: "#8A6112", fontWeight: 600 }}>Glastonbury</Link>, and <Link href="/movers-west-hartford-ct/" style={{ color: "#8A6112", fontWeight: 600 }}>West Hartford</Link> often have narrow hallways, steep staircases, and tight turns that make piano moving especially challenging. Our crews handle these situations regularly.
               </p>
             </div>
 
@@ -135,7 +135,7 @@ export default function PianoMovingPage() {
                 { n: "5", title: "Tuning recommendation", desc: "We recommend having your piano tuned 2 to 3 weeks after the move so it has time to acclimate." },
               ].map((step, i) => (
                 <div key={i} style={{ display: "flex", gap: 16, marginBottom: 16 }}>
-                  <div style={{ width: 32, height: 32, borderRadius: "50%", background: "#F2B705", color: "#1A1A2E", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontFamily: "var(--font-heading)", fontWeight: 800, fontSize: 14 }}>
+                  <div style={{ width: 32, height: 32, borderRadius: "50%", background: "#F4C430", color: "#1A1A2E", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontFamily: "var(--font-heading)", fontWeight: 800, fontSize: 14 }}>
                     {step.n}
                   </div>
                   <div>
@@ -159,9 +159,9 @@ export default function PianoMovingPage() {
             </div>
 
             {/* Callout */}
-            <div style={{ background: "#FFF9E6", border: "1px solid #F5DC8A", borderRadius: 12, padding: "24px 28px", marginBottom: 36 }}>
+            <div style={{ background: "#FFFBF0", border: "1px solid #F6DF93", borderRadius: 12, padding: "24px 28px", marginBottom: 36 }}>
               <p style={{ fontFamily: "var(--font-body)", fontSize: 15, color: "#1A1A2E", lineHeight: 1.7 }}>
-                We do not claim to be the cheapest piano movers in Connecticut. We claim to do it right. If you have a piano that matters to you, that is what should matter most. Piano moving is part of our <Link href="/services/specialty-moving/" style={{ color: "#7A5600", fontWeight: 700 }}>specialty moving</Link> service.
+                We do not claim to be the cheapest piano movers in Connecticut. We claim to do it right. If you have a piano that matters to you, that is what should matter most. Piano moving is part of our <Link href="/services/specialty-moving/" style={{ color: "#8A6112", fontWeight: 700 }}>specialty moving</Link> service.
               </p>
             </div>
 

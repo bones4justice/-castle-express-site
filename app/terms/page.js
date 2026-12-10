@@ -53,7 +53,7 @@ export default function TermsPage() {
           <h2 style={{ fontSize: 22, fontWeight: 700, marginBottom: 16 }}>Contact</h2>
           <p>
             Questions about these terms? Call us at{" "}
-            <a href={`tel:${COMPANY.phone}`} style={{ color: "#7A5600", fontWeight: 600 }}>{COMPANY.phone}</a> or
+            <a href={`tel:${COMPANY.phone}`} style={{ color: "#8A6112", fontWeight: 600 }}>{COMPANY.phone}</a> or
             visit us at {COMPANY.address}, {COMPANY.city}, {COMPANY.state} {COMPANY.zip}.
           </p>
         </div>

@@ -6,7 +6,7 @@ import { COMPANY } from "@/content";
 import { Phone, Menu, X } from "@/components/Icons";
 
 // Darker gold for header text: #D4A017 on white is 2.3:1, this is 5.4:1.
-const GOLD_TEXT = "#7A5600";
+const GOLD_TEXT = "#8A6112";
 
 const DESKTOP_NAV_ITEMS = [
   { label: "Services", href: "/services/" },
@@ -72,7 +72,7 @@ export default function Header() {
         <a href={COMPANY.phoneLink} className="mobile-phone-cta" aria-label={`Call Castle Express at ${COMPANY.phone}`} style={{
           display: "none", alignItems: "center", gap: 6,
           fontFamily: "var(--font-dm-sans), Arial, sans-serif", fontWeight: 700, fontSize: 15, color: GOLD_TEXT,
-          textDecoration: "none", padding: "8px 14px", background: "#FFF9E6", borderRadius: 8, marginLeft: "auto", marginRight: 8,
+          textDecoration: "none", padding: "8px 14px", background: "#FFFBF0", borderRadius: 8, marginLeft: "auto", marginRight: 8,
         }}>
           <Phone size={18} /> <span className="mpc-short">Call</span><span className="mpc-long">{COMPANY.phone}</span>
         </a>
@@ -117,7 +117,7 @@ export default function Header() {
           <a href={COMPANY.phoneLink} style={{
             display: "flex", alignItems: "center", justifyContent: "center", gap: 8, marginTop: 12,
             fontFamily: "var(--font-dm-sans), Arial, sans-serif", fontWeight: 700, fontSize: 16, color: "#1A1A2E",
-            textDecoration: "none", padding: "14px", background: "#F2B705", borderRadius: 8,
+            textDecoration: "none", padding: "14px", background: "linear-gradient(135deg, #FCE38A 0%, #F4C430 46%, #D9A11E 100%)", borderRadius: 8,
           }}>
             <Phone size={18} /> Call {COMPANY.phone}
           </a>

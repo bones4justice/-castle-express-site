@@ -169,7 +169,7 @@ export default function StorageStickyBar() {
             onClick={handleClick}
             style={{
               display: "inline-block",
-              background: "#F2B705",
+              background: "linear-gradient(135deg, #FCE38A 0%, #F4C430 46%, #D9A11E 100%)", boxShadow: "inset 0 1px 0 rgba(255, 251, 230, 0.72), 0 4px 14px rgba(212, 155, 26, 0.28)",
               color: "#000000",
               fontFamily: "var(--font-heading)",
               fontWeight: 700,

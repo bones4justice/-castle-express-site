@@ -57,7 +57,7 @@ export default function AdBoxOffer() {
   return (
     <>
       <div className="abo-full" style={{
-        borderLeft: "4px solid #F2B705", background: "rgba(242,183,5,0.14)",
+        borderLeft: "4px solid #F4C430", background: "rgba(242,183,5,0.14)",
         borderRadius: 8, padding: "12px 16px", marginBottom: 24, maxWidth: 520,
         display: "flex", alignItems: "center", gap: 14,
       }}>
