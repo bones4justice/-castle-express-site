@@ -339,7 +339,7 @@ export default function StepEstimateForm() {
             <span className={`isf-opt-icon${opt.img ? " isf-opt-icon-3d" : ""}`} aria-hidden="true">
               {opt.img ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
-                <img src={opt.img} alt="" width={66} height={66} className="isf-opt-img" />
+                <img src={opt.img} alt="" width={66} height={66} loading="lazy" decoding="async" fetchPriority="low" className="isf-opt-img" />
               ) : opt.brand ? (
                 <BrandSetIcon name={opt.brand} size={34} />
               ) : (
@@ -699,7 +699,6 @@ export default function StepEstimateForm() {
           className={`isf-card${touched ? " isf-touched" : ""}`}
           data-step={current}
           aria-label="Free moving estimate"
-          onPointerDown={() => { if (!touched) setTouched(true); }}
           onKeyDown={() => { if (!touched) setTouched(true); }}
         >
           {current !== "thanks" && (

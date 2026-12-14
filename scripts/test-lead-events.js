@@ -178,15 +178,17 @@ check("host gate: previews and localhost load no tags at all", () => {
   }
 });
 
-check("production, untagged visit: GA4 loads at once, everything else waits for the first tap", () => {
+check("production, untagged visit: GA4 loads at once, everything else waits until after the first tap paints", () => {
   const b = runLoader({ host: PROD });
   assert.strictEqual(b.injected.length, 1);
   assert.ok(b.has("gtag/js?id=G-97Z4EHJM63"));
   assert.strictEqual(typeof b.window.fbq, "function"); // queues exist from the start
   b.fire("pointerdown");
+  // Must yield past the tap's own frame so GTM does not stall INP.
+  assert.ok(!b.has("gtm.js?id=GTM-KLR2TQC"), "first tap must not inject Tag Manager synchronously");
+  b.runTimers();
   assert.ok(b.has("gtm.js?id=GTM-KLR2TQC"));
   assert.ok(b.has("gtag/js?id=G-97Z4EHJM63"));
-  b.runTimers();
   assert.ok(b.has("fbevents.js") && b.has("clarity.ms/tag/wcqd0mksz9") && b.has("oaiq.min.js"));
   assert.strictEqual(b.injected.length, 5, "each tag exactly once");
 });
@@ -222,6 +224,7 @@ check("production: a phone tap before Tag Manager loads is still queued for it",
   b.window.gtag("event", "click_phone", { send_to: "G-97Z4EHJM63" });
   assert.ok(!b.has("gtm.js"));
   b.fire("pointerdown");
+  b.runTimers();
   const dl = Array.from(b.window.dataLayer);
   const tap = dl.findIndex((a) => a && a[0] === "event" && a[1] === "click_phone");
   const gtmStart = dl.findIndex((a) => a && a.event === "gtm.js");

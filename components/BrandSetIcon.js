@@ -27,7 +27,7 @@ const REALISTIC_3D_ICONS = {
 // One official icon per service and trust indicator. Renders photorealistic 3D
 // studio icons and enamel/metal trust emblems across the site, with the SVG
 // outline set preserved as fallback.
-export default function BrandSetIcon({ name, size = 48, dark = false, ...p }) {
+export default function BrandSetIcon({ name, size = 48, dark = false, loading = "lazy", ...p }) {
   const imgSrc = REALISTIC_3D_ICONS[name];
   if (imgSrc) {
     return (
@@ -37,6 +37,8 @@ export default function BrandSetIcon({ name, size = 48, dark = false, ...p }) {
         alt=""
         width={size}
         height={size}
+        loading={loading}
+        decoding="async"
         aria-hidden="true"
         style={{
           width: size,
