@@ -14,7 +14,6 @@ import MobileStickyCta from "@/components/MobileStickyCta";
 import EstimateScrollButton from "@/components/EstimateScrollButton";
 import HeroAbTracker from "@/components/HeroAbTracker";
 import { HOME_DESIGN } from "@/lib/homeDesign";
-import { homepageJsonLd } from "@/lib/structuredData";
 import feedingAmericaData from "@/data/feeding-america.json";
 
 const GIVING_BACK_TOTAL_MEALS = (feedingAmericaData.months || []).reduce(
@@ -36,13 +35,6 @@ export default function HomePage() {
 
   return (
     <div className="castle-home">
-      {/* Homepage structured data: single @graph array combining LocalBusiness
-          + the full MovingCompany node (see lib/structuredData.js). */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageJsonLd()) }}
-      />
-
       {/* ─── HERO (Nov 2026 redesign + Dec 2026 polish, lib/homeDesign.js) ─── */}
       <section className="home-hero hero-v2" aria-label="Hero" data-home-design={HOME_DESIGN}>
         <div className="container hero-grid">
@@ -51,8 +43,7 @@ export default function HomePage() {
               <SectionLabel>Family-owned in Enfield since {COMPANY.founded}</SectionLabel>
             </div>
             <h1 className="hero-h1">
-              <span className="hv-a">Professional Movers in <span className="text-gold">CT &amp; MA</span></span>
-              <span className="hv-b">Looking for the{" "}<br /><span className="text-gold">Perfect Mover?</span></span>
+              Professional Movers in <span className="text-gold">CT &amp; MA</span>
             </h1>
             <p className="hero-intro">
               Our crews move homes and businesses across Hartford County and Western Massachusetts.

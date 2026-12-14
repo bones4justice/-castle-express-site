@@ -6,7 +6,7 @@ import StorageStickyBar from "@/components/StorageStickyBar";
 import AttributionCapture from "@/components/AttributionCapture";
 import LpAbTracker from "@/components/LpAbTracker";
 import ChromeGate from "@/components/ChromeGate";
-import { localBusinessJsonLd } from "@/lib/structuredData";
+import { movingCompanyJsonLd } from "@/lib/structuredData";
 import { heroVariantScript } from "@/lib/heroVariantScript";
 import { TRACKER_LOADER_SCRIPT } from "@/lib/trackerLoaderScript";
 import "./globals.css";
@@ -47,7 +47,7 @@ const SITE_URL = "https://www.castleexpressmoving.com";
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Castle Express Moving & Storage | CT & MA Movers Since 2011",
+    default: "CT & Western MA Movers | 4.9★ Rated | Castle Express",
   },
   description: "Family-owned movers in Enfield, CT serving Hartford County & Western MA since 2011. 220+ five-star reviews, honest estimates. Call (888) 553-4503.",
   // WARNING: this canonical is inherited by ANY page that doesn't set its own
@@ -142,11 +142,11 @@ export default function RootLayout({ children }) {
         {/* No Meta Pixel <noscript> image fallbacks: the JS pixel fires
             PageView, so the noscript images only double-counted PageView on
             normal (JS-on) loads. */}
-        {/* Sitewide LocalBusiness JSON-LD. The full MovingCompany graph is
-            added on the homepage only (see app/page.js + lib/structuredData.js). */}
+        {/* Sitewide MovingCompany JSON-LD (subtype of LocalBusiness). One clean
+            entity across every page without homepage duplication. */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd()) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(movingCompanyJsonLd()) }}
         />
         <AttributionCapture />
         <LpAbTracker />

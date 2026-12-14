@@ -606,6 +606,19 @@ const nextConfig = {
       { source: '/Adam', destination: '/brochure/', permanent: false },
       { source: '/adam', destination: '/brochure/', permanent: false },
 
+      // Dec 2026 SEO consolidation: retire 24 orphaned/boilerplate town-service
+      // subpages and consolidate link equity onto each parent town page.
+      {
+        source: '/:slug(movers-hartford-ct|movers-springfield-ma|movers-enfield-ct|movers-west-hartford-ct|movers-suffield-ct|movers-broad-brook-ct|movers-feeding-hills-ma|movers-west-suffield-ct)/:service(residential-movers|commercial-movers|packing-services)',
+        destination: '/:slug/',
+        permanent: true,
+      },
+      {
+        source: '/:slug(movers-hartford-ct|movers-springfield-ma|movers-enfield-ct|movers-west-hartford-ct|movers-suffield-ct|movers-broad-brook-ct|movers-feeding-hills-ma|movers-west-suffield-ct)/:service(residential-movers|commercial-movers|packing-services)/',
+        destination: '/:slug/',
+        permanent: true,
+      },
+
       // Root-level blog slugs missing the /blog/ prefix (generated from BLOG_SLUGS above)
       ...blogPrefixRedirects,
     ];

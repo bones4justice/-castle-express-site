@@ -966,7 +966,7 @@ export const SERVICE_PAGES = {
           "[Senior moving](/senior-moving/)  -  downsizing and assisted living transitions",
           "[Commercial moving](/services/commercial-moving/)  -  office and business relocations",
           "[Specialty items](/services/specialty-moving/)  -  pianos, gun safes, fine art, and custom crating",
-          "Town packing guides: [Hartford](/movers-hartford-ct/packing-services/), [Enfield](/movers-enfield-ct/packing-services/), [West Hartford](/movers-west-hartford-ct/packing-services/), [Suffield](/movers-suffield-ct/packing-services/), and [Springfield](/movers-springfield-ma/packing-services/)",
+          "Service area moving & packing pages: [Hartford](/movers-hartford-ct/), [Enfield](/movers-enfield-ct/), [West Hartford](/movers-west-hartford-ct/), [Suffield](/movers-suffield-ct/), and [Springfield](/movers-springfield-ma/)",
         ],
       },
     ],
