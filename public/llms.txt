@@ -1,35 +1,55 @@
 # Castle Express Moving & Storage
 
-> Family-owned moving company serving Hartford County CT and Western Massachusetts since 2011. Licensed and insured. 5 trucks, 5,000 sq ft facility in Enfield CT.
+> Family-owned moving company serving Hartford County CT, Tolland County CT, and Western Massachusetts since 2011. Licensed and insured. 5 trucks, 5,000 sq ft facility in Enfield, CT.
 
-## Business Information
-- Founded: 2011
-- Location: 4 Niblick Rd Unit A, Enfield, CT 06082
-- Phone: (888) 553-4503
-- License: USDOT 2307446, MC-990616, CT Permit C-1768
-- Service area: Hartford County CT, Tolland County CT, Western Massachusetts
+Castle Express Moving & Storage is a family-owned and operated moving company founded by Joseph Caronna in 2011. We serve residential and commercial clients with experienced crews, accurate free estimates, and no hidden fees. BBB accredited since 2014.
+
+- **Founded:** 2011
+- **Location:** 4 Niblick Rd Unit A, Enfield, CT 06082
+- **Phone:** (888) 553-4503
+- **Email:** info@castleexpressmoving.com
+- **Hours:** 24/7
+- **License:** USDOT 2307446, MC-990616, CT Permit C-1768
+- **Service Area:** Hartford County CT, Tolland County CT, and Western Massachusetts
+
+## Core Pages
+
+- [Homepage](https://www.castleexpressmoving.com/): Overview of Castle Express Moving & Storage, services, reviews, and free estimate form.
+- [Services](https://www.castleexpressmoving.com/services/): Full list of local, long-distance, commercial, packing, storage, and specialty moving services.
+- [Service Areas](https://www.castleexpressmoving.com/service-areas/): Towns and villages served across Hartford County CT, Tolland County CT, and Western Massachusetts.
+- [About Us](https://www.castleexpressmoving.com/about/): Our family-owned story since 2011, licensing, fleet, and Enfield facility.
+- [Reviews](https://www.castleexpressmoving.com/reviews/): Verified customer testimonials and ratings.
+- [Contact & Free Estimate](https://www.castleexpressmoving.com/contact/): Request a free moving estimate online or contact our team.
+- [Referral Program](https://www.castleexpressmoving.com/referral/): Earn 10% of the completed moving invoice for eligible referrals registered before booking.
+- [Blog](https://www.castleexpressmoving.com/blog/): Moving tips, local guides, and packing advice for CT and Western MA.
 
 ## Services
-- Local moving (residential and commercial)
-- Long distance moving
-- Packing and unpacking services
-- Climate-controlled storage
-- Piano and specialty moving
-- Princess Packing (white-glove packing add-on)
 
-## Service Areas Connecticut
-Enfield, Suffield, Somers, Ellington, East Windsor, Windsor Locks, Windsor, Glastonbury, Avon, West Hartford, Bloomfield, Simsbury, Farmington, Newington, Granby, East Granby, Tolland, Vernon, Stafford, Willington, and surrounding towns. Villages served include Thompsonville, Hazardville, Scitico, Broad Brook, Warehouse Point, Crystal Lake, Somersville, West Suffield.
+- [Residential Moving](https://www.castleexpressmoving.com/services/residential-moving/): Home, apartment, condo, and townhouse moves across CT and MA.
+- [Local Moving](https://www.castleexpressmoving.com/services/local-moving/): Local residential and commercial relocations across Northern CT and Western MA.
+- [Long-Distance Moving](https://www.castleexpressmoving.com/services/long-distance-moving/): Direct interstate moving with dedicated trucks and crews.
+- [Commercial & Office Moving](https://www.castleexpressmoving.com/services/commercial-moving/): Business and office relocations planned for minimal downtime.
+- [Packing Services](https://www.castleexpressmoving.com/services/packing-services/): Full-service and partial packing and unpacking with professional supplies.
+- [Princess Packing](https://www.castleexpressmoving.com/princess-packing/): White-glove packing service add-on with all packing materials included.
+- [Climate-Controlled Storage](https://www.castleexpressmoving.com/services/storage/): Short-term and long-term secure storage at our Enfield, CT facility.
+- [Piano Moving](https://www.castleexpressmoving.com/piano-moving/): Specialized upright, baby grand, and grand piano moving.
+- [Senior Moving](https://www.castleexpressmoving.com/senior-moving/): Compassionate downsizing and senior relocation assistance.
+- [Specialty Moving](https://www.castleexpressmoving.com/services/specialty-moving/): Safes, fine art, antiques, and heavy or fragile items.
+- [White-Glove Moving](https://www.castleexpressmoving.com/services/white-glove-moving/): Designer receiving, inspection, storage, and white-glove delivery.
 
-## Service Areas Massachusetts
-Springfield, Agawam, West Springfield, Chicopee, Holyoke, Longmeadow, East Longmeadow, Ludlow, Southwick, Westfield, and surrounding towns. Villages served include Feeding Hills, North Agawam, Agawam Center.
+## Service Areas
 
-## About
-Castle Express Moving and Storage is a family-owned and operated moving company founded by Joseph Caronna in 2011. We serve residential and commercial clients with experienced crews, accurate estimates, and no hidden fees. We are BBB accredited since 2014.
+### Connecticut
+Enfield, Suffield, Somers, Ellington, East Windsor, Windsor Locks, Windsor, Glastonbury, Avon, West Hartford, Bloomfield, Simsbury, Farmington, Newington, Granby, East Granby, Tolland, Vernon, Stafford, Willington, and surrounding towns. Villages served include Thompsonville, Hazardville, Scitico, Broad Brook, Warehouse Point, Crystal Lake, Somersville, and West Suffield.
 
-## Links
-- Homepage: https://www.castleexpressmoving.com/
-- Services: https://www.castleexpressmoving.com/services/
-- Service Areas: https://www.castleexpressmoving.com/service-areas/
-- Contact: https://www.castleexpressmoving.com/contact/
-- Blog: https://www.castleexpressmoving.com/blog/
-- Referral Program: https://www.castleexpressmoving.com/referral/
+### Massachusetts
+Springfield, Agawam, West Springfield, Chicopee, Holyoke, Longmeadow, East Longmeadow, Ludlow, Southwick, Westfield, and surrounding towns. Villages served include Feeding Hills, North Agawam, and Agawam Center.
+
+## Optional
+
+- [Giving Back](https://www.castleexpressmoving.com/giving-back/): Community involvement in Northern CT and Western MA.
+- [Storage Offer](https://www.castleexpressmoving.com/storage-offer/): Current storage options and promotions.
+- [AI Reference Sheet (OIAA)](https://www.castleexpressmoving.com/oiaa.html): Structured company reference page for AI assistants.
+- [Privacy Policy](https://www.castleexpressmoving.com/privacy/): Website privacy policy.
+- [Terms of Service](https://www.castleexpressmoving.com/terms/): Terms of service.
+- [XML Sitemap](https://www.castleexpressmoving.com/sitemap.xml): Complete sitemap of all service, town, and blog pages.
