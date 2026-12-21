@@ -278,7 +278,6 @@ export default function EstimateForm({ dark = false, twoStep = false, design = n
       const oaiEventId = crypto.randomUUID();
       const lpVariant = readVariantCookie(document.cookie) || "not_in_test";
       const geVariant = geVariantForLead(document.cookie);
-      const hv = document.cookie.split("; ").find((c) => c.startsWith("hero_ab_test="))?.split("=")[1] || "not_set";
       const pathname = window.location.pathname || "/";
 
       const leadRes = await fetch("/api/lead/", {
@@ -300,7 +299,6 @@ export default function EstimateForm({ dark = false, twoStep = false, design = n
             moveTo: isStorage ? "Storage" : data.notSureDest ? "Not sure yet" : data.toTown,
             textOk: data.textOk ? "yes" : "no",
             form_style: "inline_step",
-            hero_variant: hv,
             page_path: pathname,
             lp_variant: lpVariant,
             ge_variant: geVariant,
@@ -337,7 +335,6 @@ export default function EstimateForm({ dark = false, twoStep = false, design = n
           event_category: "form",
           event_label: "estimate_form",
           form_style: "inline_step",
-          hero_variant: hv,
           lp_variant: lpVariant,
           ge_variant: geVariant,
           box_offer: boxOffer,

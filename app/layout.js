@@ -7,13 +7,11 @@ import AttributionCapture from "@/components/AttributionCapture";
 import LpAbTracker from "@/components/LpAbTracker";
 import ChromeGate from "@/components/ChromeGate";
 import { movingCompanyJsonLd } from "@/lib/structuredData";
-import { heroVariantScript } from "@/lib/heroVariantScript";
+import { HERO_PRELOAD } from "@/lib/heroPreload";
 import { TRACKER_LOADER_SCRIPT } from "@/lib/trackerLoaderScript";
 import "./globals.css";
 
-// Allow ?hero=A|B inspection override only on Vercel preview/dev builds.
 const IS_PREVIEW = process.env.VERCEL_ENV === "preview" || process.env.VERCEL_ENV === "development";
-const HERO_VARIANT_SCRIPT = heroVariantScript({ allowOverride: IS_PREVIEW });
 
 const merriweather = Merriweather({
   subsets: ["latin"],
@@ -76,8 +74,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${merriweather.variable} ${cormorant.variable} ${dmSans.variable}`}>
       <head>
-        {/* Homepage hero A/B variant + background preload (no-op elsewhere). */}
-        <script dangerouslySetInnerHTML={{ __html: HERO_VARIANT_SCRIPT }} />
+        {/* Preload the responsive photo on the homepage only. */}
+        <script dangerouslySetInnerHTML={{ __html: HERO_PRELOAD }} />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="apple-touch-icon" href="/apple-icon.png" />
         {/* Tag Manager, GA4, Meta, OpenAI and Clarity: production host only,
@@ -97,14 +95,13 @@ export default function RootLayout({ children }) {
               if (typeof window.fbq === 'function') window.fbq('track', 'Contact');
 
               var el = link.closest('.mobile-sticky-cta') ? 'sticky' : link.closest('header') ? 'header' : link.closest('footer') ? 'footer' : link.closest('.section-dark,.home-hero') ? 'hero' : link.closest('.cta-section,.text-center') ? 'cta' : 'page';
-              var hv = (document.cookie.match(/hero_ab_test=([^;]+)/) || [])[1] || 'not_set';
               var lv = (document.cookie.match(/lp_ab=(landing|service)/) || [])[1] || 'not_in_test';
               var gv = (document.cookie.match(/ge_ab=(form|home)/) || [])[1] || 'not_in_test';
               // send_to is required for GA4 (GTM claims untargeted pushes and
               // has no GA4 tag since container v35). Verified live 2026-10-19:
               // GTM's Website Phone Calls tag fires the same wcm pair on this
               // push with or without send_to.
-              var cp = { event_category: 'engagement', event_label: el + '_phone', hero_variant: hv, lp_variant: lv, ge_variant: gv, send_to: 'G-97Z4EHJM63' };
+              var cp = { event_category: 'engagement', event_label: el + '_phone', lp_variant: lv, ge_variant: gv, send_to: 'G-97Z4EHJM63' };
               // Homepage redesign marker (lib/homeDesign.js); absent on the old design.
               var hd = document.querySelector('[data-home-design]');
               if (hd) cp.home_design = hd.getAttribute('data-home-design');

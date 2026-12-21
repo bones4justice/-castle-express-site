@@ -368,22 +368,6 @@ header a:has(> .site-logo) { flex: none; }
   .home-hero .hero-legal { order: 8; margin-top: 16px !important; }
 }
 
-/* ─── HOMEPAGE HERO BACKGROUND ───
-   Decorative 12% texture. Picked by html[data-hero] (set by the inline
-   script at the top of app/page.js before first paint, from the existing
-   hero_ab_test cookie), so each variant downloads only its own image and
-   phones get a small portrait crop. */
-.hero-bg {
-  position: absolute; inset: 0; opacity: 0.12; pointer-events: none;
-  background-size: cover; background-position: center; background-repeat: no-repeat;
-}
-html[data-hero="A"] .hero-bg { background-image: url(/images/hero-a-desktop.webp); }
-html[data-hero="B"] .hero-bg { background-image: url(/images/hero-b-desktop.webp); }
-@media (max-width: 768px) {
-  html[data-hero="A"] .hero-bg { background-image: url(/images/hero-a-mobile.webp); }
-  html[data-hero="B"] .hero-bg { background-image: url(/images/hero-b-mobile.webp); }
-}
-
 /* ─── MOBILE STICKY BAR (homepage, phones only) ─── */
 .mobile-sticky-cta { display: none; }
 @media (max-width: 768px) {
@@ -412,11 +396,6 @@ html[data-hero="B"] .hero-bg { background-image: url(/images/hero-b-desktop.webp
   body.has-mobile-sticky footer,
   body:has(.mobile-sticky-cta) footer { padding-bottom: 96px !important; }
 }
-
-/* Hero A/B copy: both variants are in the HTML; html[data-hero] (set before
-   first paint) shows one. No attribute (script blocked) = variant A. */
-html[data-hero="B"] .hv-a { display: none !important; }
-html:not([data-hero="B"]) .hv-b { display: none !important; }
 
 /* Giving-back logos: gray until hovered (was inline JS handlers). */
 .grayscale-hover { display: inline-block; filter: grayscale(100%); transition: filter 0.3s ease; }

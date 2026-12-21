@@ -1,5 +1,5 @@
 // Server component: only the interactive pieces (estimate form, ad offer,
-// sticky bar, hero A/B tracker, scroll button) ship as client JS, so the
+// sticky bar, scroll button) ship as client JS, so the
 // big content.js data no longer has to download and run on phones.
 import Link from "next/link";
 import Image from "next/image";
@@ -12,7 +12,6 @@ import TownsWeServe from "@/components/TownsWeServe";
 import AdBoxOffer from "@/components/AdBoxOffer";
 import MobileStickyCta from "@/components/MobileStickyCta";
 import EstimateScrollButton from "@/components/EstimateScrollButton";
-import HeroAbTracker from "@/components/HeroAbTracker";
 import { HOME_DESIGN } from "@/lib/homeDesign";
 import feedingAmericaData from "@/data/feeding-america.json";
 
@@ -43,8 +42,7 @@ export default function HomePage() {
               <SectionLabel>Family-owned in Enfield since {COMPANY.founded}</SectionLabel>
             </div>
             <h1 className="hero-h1">
-              <span className="hv-a">Professional Movers in <span className="text-gold">CT &amp; MA</span></span>
-              <span className="hv-b">Moving Made Easier. From Our Family <span className="text-gold">to Yours.</span></span>
+              Moving Made Easier. From Our Family <span className="text-gold">to Yours.</span>
             </h1>
             <p className="hero-intro">
               Our own crews move homes and businesses across Connecticut and Western Massachusetts.
@@ -104,7 +102,6 @@ export default function HomePage() {
         </div>
       </section>
       <MobileStickyCta />
-      <HeroAbTracker />
 
       {/* ─── TRUST BAR ─── */}
       <section className="trust-bar tb-v2" aria-label="Trust indicators">
