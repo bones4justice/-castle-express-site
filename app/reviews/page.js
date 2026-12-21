@@ -9,10 +9,10 @@ const GOOGLE_WRITE_REVIEW_URL = `https://search.google.com/local/writereview?pla
 
 export const metadata = {
   title: "Reviews | Castle Express Moving & Storage",
-  description: "Read 220+ verified Google reviews from Castle Express Moving customers across Hartford County CT and Western Massachusetts. 4.9 average rating since 2011.",
+  description: `Read ${COMPANY.reviewCount} verified Google reviews from Castle Express Moving customers across Hartford County CT and Western Massachusetts. ${COMPANY.reviewAvg} average rating since 2011.`,
   alternates: { canonical: "/reviews/" },
   openGraph: {
-    title: "Castle Express Moving Reviews | 220+ Five-Star Customers",
+    title: `Castle Express Moving Reviews | ${COMPANY.reviewCount} Five-Star Customers`,
     description: "Read verified reviews from real Castle Express Moving customers across CT and Western MA.",
     url: "/reviews/",
   },

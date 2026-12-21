@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { COMPANY } from "@/content";
 import PrincessPackingGuide from "@/components/PrincessPackingGuide";
 import { Phone } from "@/components/Icons";
 import PackingEstimateForm from "./PackingEstimateForm";
@@ -124,7 +125,7 @@ export default function PrincessPackingPage() {
             <div style={{ marginTop: 48, display: "flex", gap: 32, flexWrap: "wrap" }}>
               {[
                 { num: "4.9★", label: "Google Rating" },
-                { num: "220+", label: "Reviews" },
+                { num: COMPANY.reviewCount, label: "Reviews" },
                 { num: "Since 2011", label: "Castle Express Moving & Storage" },
               ].map((t, i) => (
                 <div key={i}>

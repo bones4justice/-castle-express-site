@@ -6,6 +6,7 @@ import StorageStickyBar from "@/components/StorageStickyBar";
 import AttributionCapture from "@/components/AttributionCapture";
 import LpAbTracker from "@/components/LpAbTracker";
 import ChromeGate from "@/components/ChromeGate";
+import { COMPANY } from "@/content";
 import { movingCompanyJsonLd } from "@/lib/structuredData";
 import { HERO_PRELOAD } from "@/lib/heroPreload";
 import { TRACKER_LOADER_SCRIPT } from "@/lib/trackerLoaderScript";
@@ -47,7 +48,7 @@ export const metadata = {
   title: {
     default: "CT & Western MA Movers | 4.9★ Rated | Castle Express",
   },
-  description: "Family-owned movers in Enfield, CT serving Hartford County & Western MA since 2011. 220+ five-star reviews, honest estimates. Call (888) 553-4503.",
+  description: `Family-owned movers in Enfield, CT serving Hartford County & Western MA since 2011. ${COMPANY.reviewCount} five-star reviews, honest estimates. Call (888) 553-4503.`,
   // WARNING: this canonical is inherited by ANY page that doesn't set its own
   // `alternates`: a page added without one silently canonicalizes to the
   // homepage (deindexing itself). Every new page must set its own canonical.
@@ -58,13 +59,13 @@ export const metadata = {
     url: SITE_URL,
     siteName: "Castle Express Moving & Storage",
     title: "Castle Express Moving & Storage | CT & MA Movers Since 2011",
-    description: "Family-owned moving company serving Hartford County, CT and Western MA. Transparent pricing, professional crews, 220+ 5-star reviews.",
+    description: `Family-owned moving company serving Hartford County, CT and Western MA. Transparent pricing, professional crews, ${COMPANY.reviewCount} 5-star reviews.`,
     images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: "Castle Express moving truck at a Connecticut home" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Castle Express Moving & Storage | CT & MA Movers Since 2011",
-    description: "Family-owned moving company serving Hartford County, CT and Western MA. Transparent pricing, professional crews, 220+ 5-star reviews.",
+    description: `Family-owned moving company serving Hartford County, CT and Western MA. Transparent pricing, professional crews, ${COMPANY.reviewCount} 5-star reviews.`,
     images: ["/images/og-default.jpg"],
   },
   robots: { index: true, follow: true },
