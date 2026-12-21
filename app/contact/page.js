@@ -22,7 +22,7 @@ export default function ContactPage() {
         actions={<a href="tel:+18885534503" className="ip-btn ip-btn-outline ip-contact-call"><Phone size={18} /> {COMPANY.phone}</a>}
       >
         <p>
-          Fill out the form below or call us directly. We typically respond within 20 minutes. Based in <Link href="/movers-enfield-ct/">Enfield, CT</Link>, we serve <Link href="/movers-hartford-ct/">Hartford</Link>, <Link href="/movers-springfield-ma/">Springfield</Link>, and <Link href="/service-areas/">{CITY_DATA.length} towns across CT &amp; MA</Link>.
+          Fill out the form below or call us directly. We usually reply within 20 minutes during sales hours. Based in <Link href="/movers-enfield-ct/">Enfield, CT</Link>, we serve <Link href="/movers-hartford-ct/">Hartford</Link>, <Link href="/movers-springfield-ma/">Springfield</Link>, and <Link href="/service-areas/">{CITY_DATA.length} towns across CT &amp; MA</Link>.
         </p>
       </InteriorHero>
 
@@ -37,7 +37,8 @@ export default function ContactPage() {
               {[
                 { icon: <Phone size={18} />, label: "Phone", value: COMPANY.phone, href: "tel:+18885534503", bold: true },
                 { icon: <MapPin size={18} />, label: "Address", value: COMPANY.fullAddress, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(COMPANY.fullAddress)}` },
-                { icon: <Clock size={18} />, label: "Availability", value: COMPANY.hours, href: "tel:+18885534503" },
+                { icon: <Clock size={18} />, label: "Estimate requests", value: COMPANY.hours },
+                { icon: <Clock size={18} />, label: "Sales callbacks", value: "Monday to Friday, 6 AM to 5 PM Eastern, excluding holidays" },
               ].map((item, i) => (
                 <div key={i} style={{ display: "flex", gap: 12, marginBottom: 16, alignItems: "flex-start" }}>
                   <div className="icon-badge icon-badge-sm">{item.icon}</div>

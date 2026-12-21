@@ -78,7 +78,7 @@ export default function ServiceAreasPage() {
       </section>
 
       <EstimateBand title="Ready for a Free Moving Estimate?">
-        Call us at <a href={COMPANY.phoneLink}>{COMPANY.phone}</a> or send us your move details. We typically respond in 20 minutes or less.
+        Call us at <a href={COMPANY.phoneLink}>{COMPANY.phone}</a> or send us your move details. We usually reply within 20 minutes during sales hours.
       </EstimateBand>
     </div>
   );

@@ -257,7 +257,7 @@ export default function CityPage({ params }) {
                 `${COMPANY.reviewCount} five-star Google reviews`,
                 city.slug === 'movers-enfield-ct' ? 'Based right here in Enfield, CT' : `Serving ${city.town} from our Enfield, CT facility - just ${city.drive} away`,
                 "Climate-controlled storage available",
-                "Same-day estimates, typically respond in 20 minutes",
+                "Free estimates based on your inventory",
               ].map((feat, i) => (
                 <div key={i} style={{ display: "flex", gap: 14, marginBottom: 16 }}>
                   <div className="ip-check" style={{ width: 28, height: 28, borderRadius: "50%", background: "#FFF9EC", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: 2 }}>
@@ -355,7 +355,7 @@ export default function CityPage({ params }) {
 
       {/* CTA */}
               <EstimateBand scrollToForm title={city.cta}>
-          Call us at <a href={COMPANY.phoneLink}>{COMPANY.phone}</a> or fill out the form above. We typically respond in 20 minutes or less.
+          Call us at <a href={COMPANY.phoneLink}>{COMPANY.phone}</a> or fill out the form above. We usually reply within 20 minutes during sales hours.
         </EstimateBand>
     </div>
   );

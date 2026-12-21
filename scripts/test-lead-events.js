@@ -50,6 +50,38 @@ check("generate_lead: one accepted submission sends one event, targeted at GA4",
   assert.strictEqual(name, "generate_lead");
   assert.strictEqual(params.send_to, "G-97Z4EHJM63");
   assert.strictEqual(params.event_label, "estimate_form");
+  assert.strictEqual(params.lead_id, "sub-1");
+});
+
+check("a broken tracker cannot turn an accepted lead into a failed submission", () => {
+  const m = loadLeadEvents();
+  m.window.gtag = () => { throw new Error("blocked"); };
+  assert.strictEqual(m.sendGenerateLead("id"), false);
+});
+
+check("estimate tracking starts once, survives a broken vendor and omits query strings", () => {
+  const events = [];
+  const context = {
+    window: {
+      location: { pathname: "/brochure/", search: "?name=private" },
+      gtag: (...args) => events.push(args),
+      fbq: () => { throw new Error("unavailable"); },
+      oaiq: () => events.push("oaiq"),
+      clarity: () => events.push("clarity"),
+    },
+    document: { cookie: "" }, GA4_ID: "test",
+    geVariantForLead: () => "not_in_test", readVariantCookie: () => null,
+  };
+  vm.runInNewContext(strip(read("lib/estimateTracking.js").replace(/^import .*$/gm, "")), context);
+  const started = { current: false };
+  context.trackEstimateStart(started, "brochure_landing");
+  context.trackEstimateStart(started, "brochure_landing");
+  assert.strictEqual(events.length, 1);
+  assert.strictEqual(events[0][1], "estimate_start");
+  assert.strictEqual(events[0][2].form_location, "/brochure/");
+  assert.ok(!JSON.stringify(events).includes("private"));
+  context.trackAcceptedPixels("submission");
+  assert.deepStrictEqual(events.slice(1), ["oaiq", "clarity"]);
 });
 
 check("generate_lead: the same submission can never send it twice", () => {

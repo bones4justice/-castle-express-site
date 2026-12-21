@@ -52,7 +52,7 @@ const FAQ = {
 const VERSIONS = {
   residential: {
     headline: "Get Your Free Moving Estimate from CT & MA Movers You Can Trust",
-    subhead: "Family owned since 2011. Tell us about your move and we will usually respond in about 20 minutes with your free estimate.",
+    subhead: "Family owned since 2011. Tell us what you’re moving and our Enfield team will call to go over your free estimate.",
     bullets: [
       "Honest estimates with no hidden fees",
       "Experienced crews who treat your home with care",

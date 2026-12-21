@@ -1,4 +1,7 @@
 "use client";
+import { responseWindow } from "@/lib/salesHours";
+import ReplyTime from "@/components/ReplyTime";
+import { trackEstimateStart, trackAcceptedPixels } from "@/lib/estimateTracking";
 import { useState, useEffect, useRef } from "react";
 import { COMPANY } from "@/content";
 import { Check, ArrowRight, Phone } from "@/components/Icons";
@@ -26,9 +29,11 @@ const SIZES = [
 ];
 
 const GOLD = "#F4C430";
-const BORDER = "#969a9d";
+const BORDER = "#606673";
 
 export default function LandingEstimateForm({ idPrefix = "le", version = "", eventLabel = "free_estimate_landing" }) {
+  const started = useRef(false);
+  const [receiptWindow, setReceiptWindow] = useState(null);
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -42,8 +47,11 @@ export default function LandingEstimateForm({ idPrefix = "le", version = "", eve
   const quiet = useRef(false); // true when the server discarded the send as spam
   const inFlight = useRef(false); // one submission at a time (double tap / Enter + tap)
 
-  const update = (field) => (e) =>
-    setFormData((prev) => ({ ...prev, [field]: e.target.value }));
+  const update = (field) => (e) => {
+    trackEstimateStart(started, eventLabel);
+    const value = e.target.value;
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
 
   const continueToStep2 = () => {
     if (!formData.moveSize) {
@@ -60,6 +68,7 @@ export default function LandingEstimateForm({ idPrefix = "le", version = "", eve
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (step === 1) return continueToStep2();
     if (inFlight.current) return;
     inFlight.current = true;
     setLoading(true);
@@ -105,7 +114,7 @@ export default function LandingEstimateForm({ idPrefix = "le", version = "", eve
       const res = await leadRes.json().catch(() => ({}));
       // Success only when the server confirms acceptance; on failure keep the
       // entered details on screen so the customer can retry.
-      if (!leadRes.ok || res.ok === false) {
+      if (!leadRes.ok || res.ok !== true) {
         setError(res.error || "Something went wrong sending your request. Please try again, or call us at 1-888-553-4503.");
         setLoading(false);
         inFlight.current = false;
@@ -117,20 +126,19 @@ export default function LandingEstimateForm({ idPrefix = "le", version = "", eve
       // thank-you screen but send no conversions.
       quiet.current = Boolean(res.s);
       if (!quiet.current) {
-      if (typeof fbq === "function") fbq("track", "Lead");
-      if (typeof window.oaiq === "function")
-        window.oaiq("measure", "lead_created", { type: "customer_action" }, { event_id: oaiEventId });
-      // Once per accepted submission (lib/leadEvents.js). GTM's Ads conversion
-      // trigger fires on this same push.
-      sendGenerateLead(oaiEventId, {
-        event_category: "form",
-        // Default "free_estimate_landing"; the /brochure page passes
-        // "brochure_landing" so brochure leads are distinguishable from the
-        // /free-estimate ads split test in GA4 and the lead pipeline.
-        event_label: eventLabel,
-        lp_variant: lpVariant,
-      });
+        trackAcceptedPixels(oaiEventId);
+        // Once per accepted submission (lib/leadEvents.js). GTM's Ads conversion
+        // trigger fires on this same push.
+        sendGenerateLead(oaiEventId, {
+          event_category: "form",
+          // Default "free_estimate_landing"; the /brochure page passes
+          // "brochure_landing" so brochure leads are distinguishable from the
+          // /free-estimate ads split test in GA4 and the lead pipeline.
+          event_label: eventLabel,
+          lp_variant: lpVariant,
+        });
       }
+      setReceiptWindow(responseWindow());
       setSubmitted(true);
     } catch (err) {
       console.error("Lead submission error:", err);
@@ -144,18 +152,18 @@ export default function LandingEstimateForm({ idPrefix = "le", version = "", eve
   useEffect(() => {
     if (!submitted || successTracked.current || quiet.current) return;
     successTracked.current = true;
-    if (window.gtag) {
+    try {
+      if (typeof window.gtag !== "function") return;
       const lv = readVariantCookie(document.cookie) || "not_in_test";
-      window.gtag("event", "form_submission_success", { form_location: "/free-estimate", lp_variant: lv, send_to: "G-97Z4EHJM63" });
-    }
-    if (window.clarity) window.clarity("set", "form_completed", "true");
-  }, [submitted]);
+      window.gtag("event", "form_submission_success", { form_location: version === "brochure" ? "/brochure" : "/free-estimate", lp_variant: lv, send_to: "G-97Z4EHJM63" });
+    } catch {}
+  }, [submitted, version]);
 
   const inputStyle = {
     width: "100%", padding: "11px 12px", borderRadius: 6,
     border: `1px solid ${BORDER}`, background: "#FFFFFF",
     color: "#000000", fontFamily: "var(--font-body)", fontSize: 16,
-    outline: "none", boxSizing: "border-box",
+    boxSizing: "border-box",
   };
   const labelStyle = {
     display: "block", fontFamily: "var(--font-heading)", fontSize: 11,
@@ -188,14 +196,13 @@ export default function LandingEstimateForm({ idPrefix = "le", version = "", eve
           fontFamily: "var(--font-heading)", fontWeight: 700,
           fontSize: 24, color: "#000000", margin: "0 0 8px",
         }}>
-          Got it. We will call you shortly.
+          We received your request.
         </h2>
         <p style={{
           fontFamily: "var(--font-body)", fontSize: 15, lineHeight: 1.5,
           color: "#000000", margin: "0 0 20px",
         }}>
-          Your estimate request is in. A member of the Castle Express Moving &amp; Storage
-          team will reach out, usually within about 20 minutes, to get you taken care of.
+          <ReplyTime atSubmission={receiptWindow} /> Our team will review your move with you by phone.
         </p>
         <a href={COMPANY.phoneLink} style={{
           display: "inline-flex", alignItems: "center", gap: 10,
@@ -221,14 +228,14 @@ export default function LandingEstimateForm({ idPrefix = "le", version = "", eve
         }}>Get Your Free Estimate</h2>
         <span style={{
           fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 11,
-          color: "#969a9d", whiteSpace: "nowrap", textTransform: "uppercase",
+          color: "#606673", whiteSpace: "nowrap", textTransform: "uppercase",
           letterSpacing: "0.03em",
         }}>Step {step} of 2</span>
       </div>
       <p style={{
         fontFamily: "var(--font-body)", fontSize: 12.5,
-        color: "#969a9d", margin: "0 0 12px",
-      }}>Typically responds in about 20 minutes</p>
+        color: "#606673", margin: "0 0 12px",
+      }}><ReplyTime /></p>
 
       {/* Honeypot: hidden from humans, bots auto-fill it. */}
       <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", height: 0, overflow: "hidden" }}>
@@ -249,7 +256,7 @@ export default function LandingEstimateForm({ idPrefix = "le", version = "", eve
               </select>
             </div>
             <div style={{ gridColumn: "1 / -1" }}>
-              <label htmlFor={`${idPrefix}-date`} style={labelStyle}>Move Date <span style={{ color: "#969a9d", textTransform: "none" }}>(if known)</span></label>
+              <label htmlFor={`${idPrefix}-date`} style={labelStyle}>Move Date <span style={{ color: "#606673", textTransform: "none" }}>(optional)</span></label>
               <input id={`${idPrefix}-date`} name="moveDate" type="date" style={inputStyle}
                 value={formData.moveDate} onChange={update("moveDate")} aria-label="Move Date" />
             </div>
@@ -281,17 +288,17 @@ export default function LandingEstimateForm({ idPrefix = "le", version = "", eve
           <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 10 }}>
             <div>
               <label htmlFor={`${idPrefix}-name`} style={labelStyle}>Name</label>
-              <input id={`${idPrefix}-name`} name="name" style={inputStyle} placeholder="Full name"
+              <input id={`${idPrefix}-name`} name="name" autoComplete="name" style={inputStyle} placeholder="Full name"
                 value={formData.name} onChange={update("name")} required aria-label="Name" />
             </div>
             <div>
               <label htmlFor={`${idPrefix}-phone`} style={labelStyle}>Phone</label>
-              <input id={`${idPrefix}-phone`} name="phone" type="tel" style={inputStyle} placeholder="(860) 555-0123"
+              <input id={`${idPrefix}-phone`} name="phone" autoComplete="tel" type="tel" style={inputStyle} placeholder="(860) 555-0123"
                 value={formData.phone} onChange={update("phone")} required aria-label="Phone" />
             </div>
             <div>
               <label htmlFor={`${idPrefix}-email`} style={labelStyle}>Email</label>
-              <input id={`${idPrefix}-email`} name="email" type="email" style={inputStyle} placeholder="you@email.com"
+              <input id={`${idPrefix}-email`} name="email" autoComplete="email" type="email" style={inputStyle} placeholder="you@email.com"
                 value={formData.email} onChange={update("email")} required aria-label="Email" />
             </div>
           </div>
@@ -306,7 +313,7 @@ export default function LandingEstimateForm({ idPrefix = "le", version = "", eve
           </button>
           <button type="button" onClick={() => { setError(""); setStep(1); }} style={{
             background: "none", border: "none", width: "100%", marginTop: 8,
-            fontFamily: "var(--font-body)", fontSize: 12.5, color: "#969a9d",
+            fontFamily: "var(--font-body)", fontSize: 12.5, color: "#606673",
             cursor: "pointer", textDecoration: "underline",
           }}>
             Back to move details
@@ -315,7 +322,7 @@ export default function LandingEstimateForm({ idPrefix = "le", version = "", eve
       )}
 
       <p style={{
-        fontFamily: "var(--font-body)", fontSize: 10.5, color: "#969a9d",
+        fontFamily: "var(--font-body)", fontSize: 10.5, color: "#606673",
         marginTop: 8, textAlign: "center",
       }}>No obligation. We will get you taken care of.</p>
     </form>

@@ -43,25 +43,26 @@ export default function HomePage() {
               <SectionLabel>Family-owned in Enfield since {COMPANY.founded}</SectionLabel>
             </div>
             <h1 className="hero-h1">
-              Professional Movers in <span className="text-gold">CT &amp; MA</span>
+              <span className="hv-a">Professional Movers in <span className="text-gold">CT &amp; MA</span></span>
+              <span className="hv-b">Moving Made Easier. From Our Family <span className="text-gold">to Yours.</span></span>
             </h1>
             <p className="hero-intro">
-              Our crews move homes and businesses across Hartford County and Western Massachusetts.
-              You get a clear estimate with no hidden fees.
+              Our own crews move homes and businesses across Connecticut and Western Massachusetts.
+              Your hourly estimate is based on your inventory, with no hidden fees or fuel surcharges.
             </p>
-            <p className="hv2-promise">Thoughtful service. Clear estimates. No hidden fees.</p>
+            <p className="hv2-promise">Our goal is to keep your final cost within 10% of your estimate.</p>
 
             <div className="hero-badges">
-              {["Licensed & Insured", "Accurate Estimates"].map(item => (
+              {["Licensed & Insured", "A+ BBB Rating"].map(item => (
                 <span key={item} className="hv2-badge">{item}</span>
               ))}
               <Link href="/reviews/" className="hv2-badge-link">
-                <Star size={14} /> 5-Star Reviews
+                <Star size={14} /> {COMPANY.reviewAvg} on Google
               </Link>
             </div>
 
             <div className="hero-ctas">
-              <EstimateScrollButton className="btn btn-primary hero-cta-estimate">Get Free Estimate <ArrowRight /></EstimateScrollButton>
+              <EstimateScrollButton className="btn btn-primary hero-cta-estimate">Get My Free Estimate <ArrowRight /></EstimateScrollButton>
               <a href={COMPANY.phoneLink} className="btn hv2-call"><Phone size={18} /> (888) 553-4503</a>
             </div>
 
@@ -188,7 +189,7 @@ export default function HomePage() {
                 Our crews walk through your move with you, protect your furniture, and place it where you want it. Between homes? We offer <Link href="/services/storage/" style={{ color: "inherit", textDecoration: "underline" }}>climate-controlled storage in Enfield, CT</Link>.
               </p>
               {[
-                { title: "Accurate Estimates", desc: "Detailed estimates built from a full inventory of your move. No surprise charges." },
+                { title: "Accurate Estimates", desc: "We review your inventory and aim to keep your final cost within 10% of your estimate." },
                 { title: "Family-Owned & Operated", desc: "Not a franchise. Real people who care about your move." },
                 { title: "Professional, Vetted Crews", desc: "Respectful movers who handle your belongings like their own." },
               ].map((item, i) => (

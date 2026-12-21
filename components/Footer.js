@@ -149,7 +149,7 @@ export default function Footer() {
             <address className="ft-address">
               <div>{COMPANY.address}</div>
               <div>{COMPANY.city}, {COMPANY.state} {COMPANY.zip}</div>
-              <div className="ft-hours">{COMPANY.hours}</div>
+              <div className="ft-hours">Estimate requests 24/7<br />Sales calls Mon-Fri, 6 AM to 5 PM ET</div>
             </address>
 
             <div className="ft-trust">

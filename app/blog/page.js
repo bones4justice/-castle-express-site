@@ -61,7 +61,7 @@ export default function BlogPage() {
         title="Ready to Get Moving?"
         buttonLabel={<>Get Free Estimate <ArrowRight /></>}
       >
-        Call us or get a free estimate online. We typically respond in 20 minutes or less.
+        Call us or get a free estimate online. We usually reply within 20 minutes during sales hours.
       </EstimateBand>
     </div>
   );

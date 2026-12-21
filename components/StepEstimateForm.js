@@ -1,4 +1,6 @@
 "use client";
+import ReplyTime from "@/components/ReplyTime";
+import { trackEstimateStart, trackAcceptedPixels } from "@/lib/estimateTracking";
 import EstimateTownInput from "@/components/EstimateTownInput";
 import { useState, useEffect, useRef, useCallback, useId } from "react";
 import Image from "next/image";
@@ -81,6 +83,7 @@ function track(name, params) {
 
 export default function StepEstimateForm() {
   const uid = useId();
+  const started = useRef(false);
   const [current, setCurrent] = useState("service");
   const [hist, setHist] = useState([]);
   const [dir, setDir] = useState("fwd");
@@ -153,6 +156,7 @@ export default function StepEstimateForm() {
 
   const pickTile = (value, patch, nextStep) => {
     if (picked !== null) return;
+    if (current === "service") trackEstimateStart(started, EVENT_LABEL);
     setTouched(true);
     save(patch);
     setPicked(value);
@@ -277,17 +281,14 @@ export default function StepEstimateForm() {
         }),
       });
       const res = await leadRes.json().catch(() => ({}));
-      if (!leadRes.ok || res.ok === false) {
+      if (!leadRes.ok || res.ok !== true) {
         setErr(res.error || `Something went wrong sending your request. Please try again, or call us at ${COMPANY.phone}.`);
         setSending(false);
         inFlight.current = false;
         return;
       }
       if (!res.s) {
-        if (typeof window.fbq === "function") window.fbq("track", "Lead");
-        if (typeof window.oaiq === "function") {
-          window.oaiq("measure", "lead_created", { type: "customer_action" }, { event_id: oaiEventId });
-        }
+        trackAcceptedPixels(oaiEventId);
         sendGenerateLead(oaiEventId, {
           event_category: "form",
           event_label: EVENT_LABEL,
@@ -300,7 +301,6 @@ export default function StepEstimateForm() {
           lp_variant: lpVariant,
           ge_variant: geVariant,
         });
-        if (typeof window.clarity === "function") window.clarity("set", "form_completed", "true");
       }
 
       const win = responseWindow();
@@ -661,8 +661,8 @@ export default function StepEstimateForm() {
         </h2>
         <p className="isf-sub">
           {open
-            ? "Keep your phone handy. Our Enfield team will call you shortly with your free estimate."
-            : `Our office is closed right now. You are first on the list ${followUp.label}.`}
+            ? "Our Enfield team usually calls within 20 minutes to review your move."
+            : `Our Enfield team will call you ${followUp.label}.`}
         </p>
         <dl className="isf-recap">
           {rows.map(([k, v]) => (
@@ -729,6 +729,9 @@ export default function StepEstimateForm() {
           )}
           <div className="isf-body">{content}</div>
           {nav}
+          {(current === "service" || current === "contact") && (
+            <p className="isf-foot-note"><ReplyTime dot /></p>
+          )}
         </div>
 
         <div className="ge-below">

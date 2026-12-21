@@ -124,7 +124,7 @@ export default function ReviewsPage() {
 
       {/* ─── CTA ─── */}
       <EstimateBand eyebrow="Ready to Move?" title="Get Your Free Estimate" buttonLabel={<>Get Free Estimate <ArrowRight /></>}>
-        Join {COMPANY.reviewCount} satisfied Castle Express customers. We typically respond within 20 minutes.
+        Join {COMPANY.reviewCount} satisfied Castle Express customers. We usually reply within 20 minutes during sales hours.
       </EstimateBand>
     </div>
   );

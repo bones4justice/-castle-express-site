@@ -220,6 +220,10 @@ function isDefaultDropdownSpam(body) {
   const sm = body.smartmoving || {};
   if (DEFAULT_DROPDOWN_EXEMPT_FORMS.has(body.form)) return false;
   if (fs.form_style === "inline_step") return false;
+  // The landing form starts blank and requires an explicit size selection.
+  // An undecided date alone is not evidence of spam for these customers.
+  if (["free-estimate", "brochure"].includes(fs.landing) &&
+      fs.moveSize === "Studio / 1 Bedroom") return false;
   if (
     DEFAULT_DROPDOWN_EXEMPT_LANDINGS.has(body.landing) ||
     DEFAULT_DROPDOWN_EXEMPT_LANDINGS.has(fs.landing)
@@ -401,14 +405,23 @@ export async function POST(request) {
     }
   }
 
+  // Join confirmed web estimates to booking and revenue exports without
+  // exposing names, phones or emails to analytics. Preserve the sales notes.
+  if (body.form === "estimate" && typeof body.oaiEventId === "string" &&
+      /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(body.oaiEventId)) {
+    if (fs && typeof fs === "object") fs.lead_id = body.oaiEventId;
+    if (body.smartmoving && typeof body.smartmoving === "object") {
+      const sm = body.smartmoving;
+      sm.Notes = [sm.Notes, "Web ID " + body.oaiEventId].filter(Boolean).join(" | ");
+    }
+  }
+
   // Success = at least one durable sink accepted the lead. Either sink alone
   // is recoverable (Formspree emails + nightly ingest; SmartMoving is the
   // CRM), and a failure on either side alerts Joe via reportWriteFailure.
-  let attempted = 0;
   let accepted = 0;
 
   if (body.formspree && typeof body.formspree === "object") {
-    attempted++;
     try {
       const r = await fetch(form.formspree, {
         method: "POST",
@@ -428,7 +441,6 @@ export async function POST(request) {
   }
 
   if (body.smartmoving && typeof body.smartmoving === "object") {
-    attempted++;
     try {
       const r = await fetch(
         `https://api.smartmoving.com/api/leads/from-provider/v2?providerKey=${form.providerKey}&branchId=${BRANCH_ID}`,
@@ -458,7 +470,7 @@ export async function POST(request) {
     }
   }
 
-  const ok = attempted === 0 || accepted > 0;
+  const ok = accepted > 0;
 
   // Conversions count only leads that were durably accepted somewhere.
   // Falls back to a server-generated id when the client didn't send one
