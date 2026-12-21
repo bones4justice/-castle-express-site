@@ -2187,6 +2187,12 @@ header a:has(> .site-logo) { flex: none; }
   color: rgba(255, 255, 255, 0.74);
   max-width: 32ch;
 }
+.ft-brand-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
 .ft-socials {
   display: flex;
   align-items: center;
@@ -2325,11 +2331,12 @@ header a:has(> .site-logo) { flex: none; }
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px 24px;
+  gap: 12px 24px;
 }
 .ft-patch-link {
   display: inline-block;
   line-height: 0;
+  margin: -5px 0 -5px -10px;
   border-radius: 6px;
   transition: opacity 0.16s ease, transform 0.16s ease;
 }
@@ -2383,6 +2390,12 @@ header a:has(> .site-logo) { flex: none; }
   .ft-bio {
     max-width: 48ch;
   }
+  .ft-brand-meta {
+    align-items: flex-end;
+  }
+  .ft-patch-link {
+    margin: -5px -10px -5px 0;
+  }
 }
 @media (max-width: 720px) {
   .site-footer {
@@ -2397,6 +2410,12 @@ header a:has(> .site-logo) { flex: none; }
     flex-direction: column;
     align-items: flex-start;
     padding-bottom: 20px;
+  }
+  .ft-brand-meta {
+    align-items: flex-start;
+  }
+  .ft-patch-link {
+    margin: -5px 0 -5px -10px;
   }
   .ft-company {
     grid-column: 1 / -1;
