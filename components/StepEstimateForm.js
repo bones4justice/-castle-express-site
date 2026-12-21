@@ -418,8 +418,8 @@ export default function StepEstimateForm() {
   if (current === "service") {
     content = (
       <div key="service" className={stepClass}>
-        <h1 className="isf-q" ref={headingRef} tabIndex={-1}>Get Started on Your Free Estimate</h1>
-        <p className="isf-sub">Pick a service below to begin.</p>
+        <h1 className="isf-q" ref={headingRef} tabIndex={-1}>Free Estimate</h1>
+        <p className="isf-sub">Get started below</p>
         {renderTileGrid(SERVICE_OPTIONS, data.moveType, (opt) => {
           if (opt.value === "Commercial") {
             pickTile(opt.value, { moveType: "Commercial", homeType: "Office", size: "" }, "size");
