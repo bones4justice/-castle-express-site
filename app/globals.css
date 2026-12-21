@@ -2325,7 +2325,26 @@ header a:has(> .site-logo) { flex: none; }
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px 24px;
+  gap: 16px 24px;
+}
+.ft-patch-link {
+  display: inline-block;
+  line-height: 0;
+  border-radius: 6px;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.ft-patch-link:hover {
+  opacity: 0.94;
+  transform: translateY(-1px);
+}
+.ft-patch-link:focus-visible {
+  outline: 2px solid #F4C430;
+  outline-offset: 3px;
+}
+.ft-patch-badge {
+  display: block;
+  width: 170px;
+  height: auto;
 }
 .ft-copy {
   font-size: 12.5px;

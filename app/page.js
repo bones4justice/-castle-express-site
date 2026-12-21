@@ -42,10 +42,10 @@ export default function HomePage() {
               <SectionLabel>Family-owned in Enfield since {COMPANY.founded}</SectionLabel>
             </div>
             <h1 className="hero-h1">
-              Moving Made Easier. From Our Family <span className="text-gold">to Yours.</span>
+              Trusted <span className="text-gold">CT &amp; MA Movers.</span> From Our Family to Yours.
             </h1>
             <p className="hero-intro">
-              Our own crews move homes and businesses across Connecticut and Western Massachusetts.
+              Moving made easier with our own crews across Connecticut and Western Massachusetts.
               Your hourly estimate is based on your inventory, with no hidden fees or fuel surcharges.
             </p>
             <p className="hv2-promise">Our goal is to keep your final cost within 10% of your estimate.</p>

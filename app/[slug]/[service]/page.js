@@ -168,7 +168,7 @@ export default function ServiceSubpage({ params }) {
                 `${COMPANY.reviewCount} five-star Google reviews`,
                 city.slug === "movers-enfield-ct" ? "Based right here in Enfield, CT" : `Serving ${city.town} from our Enfield, CT facility, just ${city.drive} away`,
                 "Climate-controlled storage available",
-                "Free quotes based on your inventory",
+                "Free estimates based on your inventory",
               ].map((feat, i) => (
                 <div key={i} style={{ display: "flex", gap: 14, marginBottom: 12 }}>
                   <div className="ip-check" style={{ width: 24, height: 24, borderRadius: "50%", background: "#FFF9EC", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: 2 }}>

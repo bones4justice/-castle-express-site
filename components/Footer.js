@@ -176,6 +176,23 @@ export default function Footer() {
           <p className="ft-copy">
             &copy; {COMPANY.founded}-{new Date().getFullYear()} {COMPANY.name} LLC. All rights reserved.
           </p>
+          <a
+            href="https://patch.com/connecticut/enfield/business/listing/559569/castle-express-moving-storage?utm_source=badge&utm_medium=referral&utm_campaign=business_badge"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ft-patch-link"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://patch.com/api_v1/bizpost/559569/badge"
+              alt="Castle Express Moving & Storage on Patch"
+              width={340}
+              height={160}
+              loading="lazy"
+              decoding="async"
+              className="ft-patch-badge"
+            />
+          </a>
           <div className="ft-legal">
             <Link href="/privacy/" className="ft-legal-link">Privacy Policy</Link>
             <Link href="/terms/" className="ft-legal-link">Terms &amp; Conditions</Link>
