@@ -115,7 +115,7 @@ export default function LandingEstimateForm({ idPrefix = "le", version = "", eve
       // Success only when the server confirms acceptance; on failure keep the
       // entered details on screen so the customer can retry.
       if (!leadRes.ok || res.ok !== true) {
-        setError(res.error || "Something went wrong sending your request. Please try again, or call us at 1-888-553-4503.");
+        setError(res.error || "Something went wrong sending your request. Please try again, or call us at (888) 553-4503.");
         setLoading(false);
         inFlight.current = false;
         return;
@@ -142,7 +142,7 @@ export default function LandingEstimateForm({ idPrefix = "le", version = "", eve
       setSubmitted(true);
     } catch (err) {
       console.error("Lead submission error:", err);
-      setError("We could not send your request (connection problem). Please try again, or call us at 1-888-553-4503.");
+      setError("We could not send your request (connection problem). Please try again, or call us at (888) 553-4503.");
     }
     setLoading(false);
     inFlight.current = false;

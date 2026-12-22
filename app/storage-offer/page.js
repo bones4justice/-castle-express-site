@@ -148,7 +148,7 @@ const s = {
   },
 };
 
-const SEND_FALLBACK = "We could not send your request. Please try again, or call us at 1-888-553-4503.";
+const SEND_FALLBACK = "We could not send your request. Please try again, or call us at (888) 553-4503.";
 
 export default function StorageOfferPage() {
   const [submitted, setSubmitted] = useState(false);

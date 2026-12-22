@@ -60,7 +60,7 @@ export default function PostcardForm() {
     e.preventDefault();
     setLoading(true);
     setError("");
-    const fallback = "Something went wrong sending your request. Please try again, or call us at 1-888-553-4503.";
+    const fallback = "Something went wrong sending your request. Please try again, or call us at (888) 553-4503.";
     try {
       // Leads go through /api/lead (server-side spam filter + Formspree +
       // SmartMoving), same as the estimate forms, so postcard leads land in

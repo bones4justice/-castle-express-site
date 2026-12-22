@@ -39,7 +39,7 @@ const EVENT_LABEL = "get_estimate_step";
 const LANDING = "get-estimate";
 const MAX_DAYS_AHEAD = 540;
 
-const HERO_IMG = { src: "/images/ge-hero-street.webp", width: 1000, height: 254 };
+const HERO_IMG = { src: "/images/hero-drive-phone-640.webp", width: 640, height: 402 };
 
 const EMPTY = {
   moveType: "",
@@ -674,7 +674,7 @@ export default function StepEstimateForm() {
           ))}
         </dl>
         <p className="isf-sub isf-call-line">
-          Need us sooner? <a href={COMPANY.phoneLink}>888-553-4503</a>
+          Need us sooner? <a href={COMPANY.phoneLink}>{COMPANY.phone}</a>
         </p>
       </div>
     );
@@ -685,14 +685,11 @@ export default function StepEstimateForm() {
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="ge-shell">
         <header className="ge-top">
-          <div className="ge-brand">
-            <b>Castle Express</b>
-            <span>Moving &amp; Storage</span>
-            <i />
-          </div>
+          <Image className="ge-brand" src="/images/castle-express-logo.png"
+            width={1024} height={628} sizes="106px" priority alt={COMPANY.name} />
           <a className="ge-call" href={COMPANY.phoneLink}>
             <span>Call us</span>
-            <strong>888-553-4503</strong>
+            <strong>{COMPANY.phone}</strong>
           </a>
         </header>
 
@@ -742,7 +739,7 @@ export default function StepEstimateForm() {
             src={HERO_IMG.src}
             width={HERO_IMG.width}
             height={HERO_IMG.height}
-            alt="A yellow Castle Express Moving & Storage truck parked on a neighborhood street between two houses"
+            alt="A Castle Express Moving & Storage truck in a customer's driveway"
             priority
             unoptimized
           />
@@ -753,15 +750,12 @@ export default function StepEstimateForm() {
 }
 
 const CSS = `
-.ge-page{background:#FDF8F2;color:#1A1A2E;font-family:var(--font-dm-sans),Arial,sans-serif;min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased}
+.ge-page{background:#fff;color:#000;font-family:var(--font-dm-sans),Arial,sans-serif;min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased}
 .ge-page *{box-sizing:border-box}
-.ge-shell{max-width:480px;margin:0 auto;padding:16px 16px 36px;display:flex;flex-direction:column;gap:14px}
+.ge-shell{max-width:480px;margin:0 auto;padding:8px 16px 36px;display:flex;flex-direction:column;gap:14px}
 .ge-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 4px}
-.ge-brand{display:flex;flex-direction:column;line-height:1.05;min-width:0}
-.ge-brand b{font-weight:800;font-size:clamp(15px,4.2vw,18px);letter-spacing:.01em;text-transform:uppercase;color:#1A1A2E;white-space:nowrap}
-.ge-brand span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5F6472;margin-top:3px;white-space:nowrap}
-.ge-brand i{display:block;width:36px;height:4px;background:#F4C430;margin-top:5px;border-radius:2px}
-.ge-call{display:flex;flex-direction:column;align-items:flex-end;text-decoration:none;color:#1A1A2E;font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
+.ge-brand{display:block;width:min(106px,38%);height:auto}
+.ge-call{min-height:44px;justify-content:center;display:flex;flex-direction:column;align-items:flex-end;text-decoration:none;color:#000;font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
 .ge-call strong{font-size:14.5px;font-weight:800;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ge-below{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:4px}
 .ge-trust{margin:0;text-align:center;font-size:12.5px;font-weight:600;color:#5F6472}

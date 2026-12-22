@@ -165,7 +165,7 @@ export default function ServiceSubpage({ params }) {
                 `Family-owned and operated since ${COMPANY.founded}`,
                 `Licensed & insured: USDOT# ${COMPANY.usdot}, CT Permit ${COMPANY.ctPermit}`,
                 "Accurate estimates with no hidden fees",
-                `${COMPANY.reviewCount} five-star Google reviews`,
+                `${COMPANY.reviewAvg} stars from ${COMPANY.reviewCount} Google reviews`,
                 city.slug === "movers-enfield-ct" ? "Based right here in Enfield, CT" : `Serving ${city.town} from our Enfield, CT facility, just ${city.drive} away`,
                 "Climate-controlled storage available",
                 "Free estimates based on your inventory",

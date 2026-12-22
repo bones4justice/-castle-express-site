@@ -9,11 +9,11 @@ const GOOGLE_WRITE_REVIEW_URL = `https://search.google.com/local/writereview?pla
 
 export const metadata = {
   title: "Reviews | Castle Express Moving & Storage",
-  description: `Read ${COMPANY.reviewCount} verified Google reviews from Castle Express Moving customers across Hartford County CT and Western Massachusetts. ${COMPANY.reviewAvg} average rating since 2011.`,
+  description: `See why customers in Connecticut and Western Massachusetts rate Castle Express Moving & Storage ${COMPANY.reviewAvg} stars across ${COMPANY.reviewCount} Google reviews.`,
   alternates: { canonical: "/reviews/" },
   openGraph: {
-    title: `Castle Express Moving Reviews | ${COMPANY.reviewCount} Five-Star Customers`,
-    description: "Read verified reviews from real Castle Express Moving customers across CT and Western MA.",
+    title: `Castle Express Moving & Storage | ${COMPANY.reviewCount} Google Reviews`,
+    description: "Read what customers say about moving with Castle Express in Connecticut and Western Massachusetts.",
     url: "/reviews/",
   },
 };
@@ -124,7 +124,7 @@ export default function ReviewsPage() {
 
       {/* ─── CTA ─── */}
       <EstimateBand eyebrow="Ready to Move?" title="Get Your Free Estimate" buttonLabel={<>Get Free Estimate <ArrowRight /></>}>
-        Join {COMPANY.reviewCount} satisfied Castle Express customers. We usually reply within 20 minutes during sales hours.
+        Tell us about your move. We usually reply within 20 minutes during sales hours.
       </EstimateBand>
     </div>
   );

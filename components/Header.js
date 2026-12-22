@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { COMPANY } from "@/content";
 import { Phone, Menu, X } from "@/components/Icons";
@@ -61,11 +62,9 @@ export default function Header() {
       <div className="site-header-row" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 24px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         {/* Logo */}
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="site-logo" src="/images/logo-header-120.webp"
-            srcSet="/images/logo-header-120.webp 251w, /images/logo-header-180.webp 377w"
-            sizes="(max-width: 768px) 105px, 130px"
-            width={251} height={120} alt="Castle Express Moving & Storage" />
+          <Image className="site-logo" src="/images/castle-express-logo.png"
+            sizes="(max-width: 768px) 92px, 108px" priority
+            width={1024} height={628} alt={COMPANY.name} />
         </Link>
 
         {/* Mobile phone CTA - visible only below desktop nav breakpoint */}
@@ -91,7 +90,7 @@ export default function Header() {
             );
           })}
           <a href={COMPANY.phoneLink} className="header-phone">
-            <span className="header-phone-ico" aria-hidden="true"><Phone size={15} /></span> (888) 553-4503
+            <span className="header-phone-ico" aria-hidden="true"><Phone size={15} /></span> {COMPANY.phone}
           </a>
         </nav>
 

@@ -6,7 +6,7 @@ import { InteriorHero, EstimateBand } from "@/components/InteriorKit";
 
 export const metadata = {
   title: "Service Areas | Castle Express Moving & Storage  -  CT & MA",
-  description: `Castle Express Moving serves ${CITY_DATA.length} towns across Hartford County CT, Western Massachusetts, and beyond. Find your town and get a free moving quote today.`,
+  description: `Castle Express Moving serves ${CITY_DATA.length} towns across Hartford County CT, Western Massachusetts, and beyond. Find your town and request a free estimate.`,
   alternates: { canonical: "/service-areas/" },
   openGraph: {
     title: "Service Areas | Castle Express Moving & Storage",
@@ -33,7 +33,7 @@ export default function ServiceAreasPage() {
         imageAlt="Castle Express moving truck beside a Connecticut tobacco barn"
       >
         <p>
-          Castle Express Moving &amp; Storage serves {CITY_DATA.length} towns from our Enfield, CT home base. Find your town below for local pricing, availability, and a free quote.
+          Castle Express Moving &amp; Storage serves {CITY_DATA.length} towns from our Enfield, CT home base. Find your town below for local pricing, availability, and a free estimate.
         </p>
       </InteriorHero>
 

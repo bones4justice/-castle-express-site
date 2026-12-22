@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/check-dashes.js && node scripts/check-town-count.js && node scripts/test-utm.js && node scripts/test-lead-events.js && node scripts/test-lp-ab.js && node scripts/test-ge-ab.js && node scripts/test-sales-hours.js && node scripts/test-landing-leads.cjs",
+    "prebuild": "node scripts/check-dashes.js && node scripts/check-castle-copy.js && node scripts/check-town-count.js && node scripts/test-utm.js && node scripts/test-lead-events.js && node scripts/test-lp-ab.js && node scripts/test-ge-ab.js && node scripts/test-sales-hours.js && node scripts/test-landing-leads.cjs",
     "test:utm": "node scripts/test-utm.js && node scripts/test-lead-events.js",
     "test:lpab": "node scripts/test-lp-ab.js && node scripts/test-ge-ab.js && node scripts/test-sales-hours.js && node scripts/test-landing-leads.cjs",
     "build": "next build",

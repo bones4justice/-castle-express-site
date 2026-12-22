@@ -16,11 +16,9 @@ const IS_PREVIEW = process.env.VERCEL_ENV === "preview" || process.env.VERCEL_EN
 
 const merriweather = Merriweather({
   subsets: ["latin"],
-  variable: "--font-body",
+  variable: "--font-castle",
   display: "swap",
-  // Not preloaded: the Nov 2026 design sets nearly everything in DM Sans, and
-  // preloading both Merriweather files (about 200 KB) delayed the phone hero
-  // photo. Pages that still use it fetch it when the CSS asks for it.
+  // Let the browser request only the weights in use. Keep the photo first.
   preload: false,
   weight: ["300", "400", "700"],
   style: ["normal", "italic"],
@@ -48,7 +46,7 @@ export const metadata = {
   title: {
     default: "CT & Western MA Movers | 4.9★ Rated | Castle Express",
   },
-  description: `Family-owned movers in Enfield, CT serving Hartford County & Western MA since 2011. ${COMPANY.reviewCount} five-star reviews, honest estimates. Call (888) 553-4503.`,
+  description: `Family-owned movers in Enfield, CT serving Hartford County & Western MA since 2011. ${COMPANY.reviewCount} Google reviews. Free estimates. Call (888) 553-4503.`,
   // WARNING: this canonical is inherited by ANY page that doesn't set its own
   // `alternates`: a page added without one silently canonicalizes to the
   // homepage (deindexing itself). Every new page must set its own canonical.
@@ -59,13 +57,13 @@ export const metadata = {
     url: SITE_URL,
     siteName: "Castle Express Moving & Storage",
     title: "Castle Express Moving & Storage | CT & MA Movers Since 2011",
-    description: `Family-owned moving company serving Hartford County, CT and Western MA. Transparent pricing, professional crews, ${COMPANY.reviewCount} 5-star reviews.`,
+    description: `Family-owned moving company serving Hartford County, CT and Western MA. Transparent pricing, professional crews, ${COMPANY.reviewCount} Google reviews.`,
     images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: "Castle Express moving truck at a Connecticut home" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Castle Express Moving & Storage | CT & MA Movers Since 2011",
-    description: `Family-owned moving company serving Hartford County, CT and Western MA. Transparent pricing, professional crews, ${COMPANY.reviewCount} 5-star reviews.`,
+    description: `Family-owned moving company serving Hartford County, CT and Western MA. Transparent pricing, professional crews, ${COMPANY.reviewCount} Google reviews.`,
     images: ["/images/og-default.jpg"],
   },
   robots: { index: true, follow: true },

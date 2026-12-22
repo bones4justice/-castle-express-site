@@ -19,8 +19,10 @@
   --gray-light: #E5E7EB;
   --gray-bg: #F3F4F6;
   --green: #16A34A;
-  --font-heading: 'Merriweather', serif;
-  --font-body: 'Merriweather', serif;
+  --castle-type: var(--font-castle, 'Merriweather'), Georgia, serif;
+  --castle-yellow: #FBCB0B;
+  --font-heading: var(--castle-type);
+  --font-body: var(--castle-type);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -256,7 +258,7 @@ a { touch-action: manipulation; }
    Slim 76px desktop bar: 5 links + phone number fit cleanly down to 960px
    so laptops keep full desktop navigation. Below 960px, compact Call + Menu. */
 .site-header-row { height: 76px; }
-.site-logo { display: block; height: 56px; width: auto; }
+.site-logo { display: block; height: 66px; width: auto; }
 .header-phone {
   margin-left: 12px; padding: 8px 16px 8px 10px;
   border: 1.5px solid rgba(26, 26, 46, 0.13); border-radius: 12px;
@@ -278,7 +280,7 @@ a { touch-action: manipulation; }
 }
 .header-phone-ico {
   display: inline-flex; align-items: center; justify-content: center; flex: none;
-  width: 28px; height: 28px; border-radius: 50%; background: var(--gold-grad); color: #1A1A2E; box-shadow: inset 0 1px 0 rgba(255,251,230,0.7);
+  width: 28px; height: 28px; border-radius: 50%; background: var(--castle-yellow); color: #000; box-shadow: inset 0 1px 0 rgba(255,251,230,0.7);
 }
 .desktop-nav { margin-left: 16px; }
 .desktop-nav > a:not(.header-phone) { padding: 8px 10px !important; font-size: 14.5px !important; }
@@ -286,13 +288,13 @@ header a:has(> .site-logo) { flex: none; }
 .mpc-long { display: none; }
 @media (max-width: 959px) {
   .site-header-row { height: 70px; }
-  .site-logo { height: 50px; }
+  .site-logo { height: 58px; }
   .desktop-nav { display: none !important; }
   .mobile-toggle { display: flex !important; width: 44px; height: 44px; }
   .mobile-phone-cta {
     display: flex !important; white-space: nowrap;
-    background: var(--gold-grad) !important;
-    color: #1A1A2E !important;
+    background: var(--castle-yellow) !important;
+    color: #000 !important;
     border: 1.5px solid rgba(198, 144, 18, 0.52) !important;
     border-radius: 12px !important;
     padding: 9px 15px !important;
@@ -310,10 +312,10 @@ header a:has(> .site-logo) { flex: none; }
 }
 @media (max-width: 768px) {
   .site-header-row { height: 68px; }
-  .site-logo { height: 48px; }
+  .site-logo { height: 56px; }
 }
 @media (max-width: 400px) {
-  .site-logo { height: 44px; }
+  .site-logo { height: 54px; }
 }
 @media (min-width: 960px) {
   .mobile-nav { display: none !important; }
@@ -356,7 +358,7 @@ header a:has(> .site-logo) { flex: none; }
   /* "Connecticut & Massachusetts" label: desktop only, so step 1 of the form
      fits a real iPhone SE in Safari (about 375x548 visible). */
   .home-hero .hero-label { display: none !important; }
-  .home-hero .hero-h1 { order: 2; margin-bottom: 2px !important; font-size: 24px !important; line-height: 1.2 !important; font-weight: 700 !important; }
+  .home-hero .hero-h1 { order: 2; margin-bottom: 2px !important; font-size: clamp(27px, 7.15vw, 34px); line-height: 1.18; font-weight: 700; }
   .home-hero .hero-intro { display: none !important; }
   .home-hero .hero-reviews { order: 3; margin-top: 0 !important; margin-bottom: 2px !important; }
   .home-hero .hero-offer { order: 4; }
@@ -433,10 +435,10 @@ header a:has(> .site-logo) { flex: none; }
              overlaid card would cover the cab).
 */
 .hero-v2 {
-  --hv2-ink: #1A1A2E; --hv2-ink-soft: #3A3F55; --hv2-yellow: #F4C430;
+  --hv2-ink: #000; --hv2-ink-soft: #232323; --hv2-yellow: var(--castle-yellow);
   position: relative; isolation: isolate; overflow: hidden;
   padding: 44px 24px 56px; color: var(--hv2-ink);
-  background: linear-gradient(180deg, #E8F2FA 0%, #F6F9FC 70%, #FFFFFF 100%);
+  background: #fff;
 }
 .hero-v2 .hero-grid {
   display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 40px;
@@ -450,19 +452,24 @@ header a:has(> .site-logo) { flex: none; }
 }
 .hero-v2 .hv2-eyebrow { display: inline-block; margin-bottom: 12px; }
 .hero-v2 .hero-h1 {
-  font-family: var(--font-dm-sans), Arial, sans-serif; font-weight: 800;
-  font-size: clamp(34px, 3.6vw, 56px); line-height: 1.06; letter-spacing: -0.025em;
+  font-family: var(--castle-type); font-weight: 700; font-style: italic;
+  font-size: clamp(27px, 7.15vw, 36px); line-height: 1.18; letter-spacing: -0.025em;
+  text-wrap: balance;
   color: var(--hv2-ink); margin: 0 0 16px;
+}
+@media (min-width: 550px) {
+  .hero-v2 .hero-family { display: block; }
 }
 /* Gold words become a yellow marker underline: gold text on a light
    background fails contrast. */
 .hero-v2 .text-gold {
-  color: inherit; padding: 0 0.05em; white-space: nowrap;
+  color: inherit; padding: 0 0.05em;
   background: linear-gradient(transparent 64%, var(--hv2-yellow) 64%, var(--hv2-yellow) 90%, transparent 90%);
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 .hero-v2 .hero-intro {
-  font-family: var(--font-dm-sans), Arial, sans-serif; font-size: 17px; line-height: 1.55;
+  font-family: var(--castle-type); font-size: 18.67px; line-height: 1.55;
+  font-weight: 400; font-style: normal;
   color: var(--hv2-ink-soft); max-width: 540px; margin: 0 0 18px;
 }
 .hero-v2 .hero-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 0 0 22px; }
@@ -474,7 +481,7 @@ header a:has(> .site-logo) { flex: none; }
 }
 .hero-v2 .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
 .hero-v2 .btn { font-family: var(--font-dm-sans), Arial, sans-serif; font-weight: 700; }
-.hero-v2 .btn-primary { background: var(--gold-grad); color: var(--hv2-ink); box-shadow: var(--gold-shadow); border: 1px solid rgba(198, 144, 18, 0.5); }
+.hero-v2 .btn-primary { background: var(--castle-yellow); color: var(--hv2-ink); box-shadow: var(--gold-shadow); border: 1px solid rgba(198, 144, 18, 0.5); }
 .hero-v2 .btn-primary:hover { background: var(--gold-grad-hover); opacity: 1; }
 .hero-v2 .hv2-call {
   background: #FFFFFF; color: var(--hv2-ink);
@@ -542,7 +549,7 @@ header a:has(> .site-logo) { flex: none; }
 .hero-v2 .hv2-card #estimate-form select,
 .hero-v2 .hv2-card #estimate-form label,
 .hero-v2 .hv2-card #estimate-form h3,
-.hero-v2 .hv2-card #estimate-form p,
+.hero-v2 .hv2-card #estimate-form p:not(.isf-sub),
 .hero-v2 .hv2-card #estimate-form button { font-family: var(--font-dm-sans), Arial, sans-serif !important; }
 
 /* >=769: the real truck photo (truck on the right) sits in its own box under
@@ -572,7 +579,6 @@ header a:has(> .site-logo) { flex: none; }
 @media (min-width: 1024px) {
   .hero-v2 {
     padding: 36px 24px 44px;
-    background: linear-gradient(180deg, #F4F7FB 0%, #FFFFFF 100%);
   }
   .hero-v2 .hero-grid {
     grid-template-columns: minmax(0, 1fr) 416px;
@@ -583,8 +589,8 @@ header a:has(> .site-logo) { flex: none; }
   .hero-v2 .hero-badges { display: none; }
   .hero-v2 .hero-cta-estimate { display: none; }
   .hero-v2 .hero-h1 {
-    font-size: clamp(36px, 3.5vw, 48px);
-    line-height: 1.06;
+    font-size: clamp(34px, 3.65vw, 48px);
+    line-height: 1.17;
     margin-bottom: 12px;
   }
   .hero-v2 .hero-h1 br { display: none; }
@@ -635,6 +641,11 @@ header a:has(> .site-logo) { flex: none; }
   .hero-v2 .abo-details p { color: var(--hv2-ink-soft); }
 }
 
+@media (min-width: 314px) and (max-width: 369px) {
+  .hero-v2 .hv2-stars svg { width: 12px; height: 12px; }
+  .hero-v2 .hv2-reviews-text { font-size: 12.5px; line-height: 1.35; }
+}
+
 /* Trust bar under the redesigned hero: compact 2x2 grid on phones. */
 .trust-bar.tb-v2 { gap: 0; padding: 18px 16px; background: #fff; border-top: 1px solid #EEF0F4; }
 .trust-bar.tb-v2 .trust-item {
@@ -666,7 +677,7 @@ header a:has(> .site-logo) { flex: none; }
 
 /* Brand promise line under the hero paragraph (both variants). */
 .hero-v2 .hv2-promise {
-  font-family: var(--font-dm-sans), Arial, sans-serif; font-weight: 700;
+  font-family: var(--castle-type); font-weight: 400; font-style: normal;
   font-size: 19px; line-height: 1.35; letter-spacing: -0.005em;
   color: var(--hv2-ink); margin: -4px 0 20px; text-wrap: balance;
 }
@@ -676,12 +687,12 @@ header a:has(> .site-logo) { flex: none; }
 }
 
 /* ─── HOMEPAGE SERVICES v2: white cards, yellow line icons, ivory band ─── */
-.svc-v2 { background: #FDF8F2; }
+.svc-v2 { background: #fff; }
 .svc-v2-head { text-align: center; margin: 0 auto 40px; max-width: 640px; }
 .svc-v2-head .section-label { justify-content: center; }
 .svc-v2-head .section-label span { font-family: var(--font-dm-sans), Arial, sans-serif; color: #8A6112; }
 .svc-v2-title {
-  font-family: var(--font-dm-sans), Arial, sans-serif; font-weight: 800;
+  font-family: var(--castle-type); font-weight: 700; font-style: italic;
   font-size: clamp(28px, 3.2vw, 42px); line-height: 1.12; letter-spacing: -0.02em;
   color: #1A1A2E; margin: 0 0 14px; text-wrap: balance;
 }
@@ -689,7 +700,7 @@ header a:has(> .site-logo) { flex: none; }
   content: ""; display: block; width: 72px; height: 4px; border-radius: 2px;
   background: #F4C430; margin: 12px auto 0;
 }
-.svc-v2-intro { font-family: var(--font-dm-sans), Arial, sans-serif; font-size: 17px; line-height: 1.55; color: #4A4F63; margin: 0; }
+.svc-v2-intro { font-family: var(--castle-type); font-size: 18.67px; line-height: 1.55; color: #4A4F63; margin: 0; }
 .svc-v2-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 1080px; margin: 0 auto; }
 .svc-v2-card {
   display: flex; gap: 20px; align-items: flex-start; padding: 26px 26px 24px;
@@ -751,7 +762,7 @@ header a:has(> .site-logo) { flex: none; }
    Text gold on white is the darker #8A6112 (readable); bright #F4C430 is for
    fills, rules and icons only. */
 .ip {
-  --ip-ink: #1A1A2E; --ip-ink-soft: #4A4F63; --ip-yellow: #F4C430; --ip-warm: #FDF8F2; --ip-line: #ECE5D3; --ip-gold-text: #8A6112;
+  --ip-ink: #000; --ip-ink-soft: #232323; --ip-yellow: var(--castle-yellow); --ip-warm: #fff; --ip-line: #ECE5D3; --ip-gold-text: #8A6112;
   --font-heading: var(--font-dm-sans), Arial, sans-serif; --font-body: var(--font-dm-sans), Arial, sans-serif;
   --gold: #8A6112; --gold-bg: #FFFBF0; --gold-light: #F6DF93; --off-white: #FDF8F2;
   font-family: var(--font-body); color: var(--ip-ink);
@@ -770,10 +781,10 @@ header a:has(> .site-logo) { flex: none; }
 .ip-crumbs [aria-current] { color: var(--ip-gold-text); font-weight: 700; }
 .ip-crumb-sep { margin: 0 8px; color: #B5AE9C; }
 .ip-eyebrow { font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ip-gold-text); margin-bottom: 10px; }
-.ip-h1 { font-family: var(--font-heading); font-weight: 800; font-size: clamp(30px, 3.5vw, 46px); line-height: 1.1; letter-spacing: -0.02em; color: var(--ip-ink); margin: 0; text-wrap: balance; }
+.ip-h1 { font-family: var(--castle-type); font-weight: 700; font-style: italic; overflow-wrap: anywhere; font-size: clamp(30px, 3.5vw, 46px); line-height: 1.1; letter-spacing: -0.02em; color: var(--ip-ink); margin: 0; text-wrap: balance; }
 .ip-h1::after { content: ""; display: block; width: 72px; height: 5px; border-radius: 3px; background: var(--ip-yellow); margin: 16px 0 18px; }
 .ip-hero-intro { max-width: 640px; }
-.ip-hero-intro p { font-size: 17px; line-height: 1.6; color: var(--ip-ink-soft); margin: 0 0 12px; }
+.ip-hero-intro p { font-family: var(--castle-type); font-style: normal; font-weight: 400; font-size: 18.67px; line-height: 1.6; color: var(--ip-ink-soft); margin: 0 0 12px; }
 .ip-hero-intro p:last-child { margin-bottom: 0; }
 .ip-hero-intro a { color: var(--ip-gold-text) !important; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .ip-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
@@ -793,7 +804,7 @@ header a:has(> .site-logo) { flex: none; }
   border: 2px solid transparent; text-decoration: none; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .ip-btn-primary {
-  background: var(--gold-grad); color: #1A1A2E; border-color: rgba(198, 144, 18, 0.55);
+  background: var(--castle-yellow); color: #000; border-color: rgba(198, 144, 18, 0.55);
   border-radius: 10px; box-shadow: var(--gold-shadow);
   transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.22s ease, background 0.2s ease;
 }
@@ -891,7 +902,7 @@ header a:has(> .site-logo) { flex: none; }
 .ip-estimate #estimate-form select,
 .ip-estimate #estimate-form textarea,
 .ip-estimate #estimate-form label,
-.ip-estimate #estimate-form p,
+.ip-estimate #estimate-form p:not(.isf-sub),
 .ip-estimate #estimate-form button { font-family: var(--font-dm-sans), Arial, sans-serif !important; }
 .ip-estimate #estimate-form input:focus,
 .ip-estimate #estimate-form select:focus,
@@ -948,7 +959,7 @@ header a:has(> .site-logo) { flex: none; }
   /* Service Areas on phones: short header, then town links straight away. */
   .ip-hero-compact { padding: 18px 16px 18px; }
   .ip-hero-compact .ip-eyebrow { margin-bottom: 6px; font-size: 12px; }
-  .ip-hero-compact .ip-h1 { font-size: 25px; }
+  .ip-hero-compact .ip-h1 { font-size: 27px; }
   .ip-hero-compact .ip-h1::after { margin: 10px 0 10px; }
   .ip-hero-compact .ip-hero-intro p { font-size: 15px; line-height: 1.45; }
   .ip-areas { padding: 16px 16px 48px; }
@@ -1033,10 +1044,10 @@ header a:has(> .site-logo) { flex: none; }
    Applies everywhere <EstimateForm /> is mounted (homepage hero, /contact/,
    town pages, service pages) and on /get-estimate/ (StepEstimateForm). */
 .isf-card {
-  --isf-ink: #1A1A2E;
-  --isf-ink-soft: #4B5563;
-  --isf-muted: #6B7280;
-  --isf-gold: #F4C430;
+  --isf-ink: #000;
+  --isf-ink-soft: #282828;
+  --isf-muted: #525252;
+  --isf-gold: var(--castle-yellow);
   --isf-gold-hover: #DFAA1E;
   --isf-gold-ring: #E09A00;
   --isf-gold-ink: #9A6B00;
@@ -1086,7 +1097,7 @@ header a:has(> .site-logo) { flex: none; }
 .isf-progress-tint {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #FFD447, #F5A600);
+  background: var(--isf-gold);
 }
 .isf-progress-shine {
   position: absolute;
@@ -1197,6 +1208,16 @@ header a:has(> .site-logo) { flex: none; }
   letter-spacing: -0.03em;
   color: var(--isf-ink);
   text-wrap: balance;
+}
+.isf-card[data-step="service"] .isf-q {
+  font: italic 700 28px/1.2 var(--castle-type) !important;
+  letter-spacing: -0.02em;
+  margin-bottom: 5px;
+}
+.isf-card[data-step="service"] .isf-sub {
+  font: normal 400 18.67px/1.35 var(--castle-type);
+  color: var(--isf-ink);
+  margin: 0 0 16px;
 }
 .isf-q:focus,
 .isf-q:focus-visible {
@@ -1893,6 +1914,22 @@ header a:has(> .site-logo) { flex: none; }
   }
 }
 
+/* Keep all four choices visible in short mobile viewports. */
+@media (max-width: 768px) and (max-height: 640px) {
+  .home-hero.hero-v2 { padding-top: 8px !important; }
+  .hero-v2 .isf-card[data-step="service"] .isf-progress { margin-top: 11px; }
+  .hero-v2 .isf-card[data-step="service"] .isf-header { padding-top: 5px; }
+  .hero-v2 .isf-card[data-step="service"] .isf-body { padding-block: 7px 10px; }
+  .hero-v2 .isf-card[data-step="service"] .isf-sub { margin-bottom: 9px; }
+  .hero-v2 .isf-card[data-step="service"] .isf-opt { min-height: 96px; padding: 7px; gap: 5px; }
+  .hero-v2 .isf-card[data-step="service"] .isf-opt-icon { width: 40px; height: 40px; }
+}
+
+@media (max-width: 360px) and (max-height: 600px) {
+  .home-hero.hero-v2 .hero-h1 { line-height: 1.12; }
+  .hero-v2 .isf-card[data-step="service"] .isf-opt { min-height: 88px; padding: 5px; }
+}
+
 /* ─── BLOG INDEX & ARTICLES (shared interior look) ─── */
 .ip-blog-section { padding-top: 36px; padding-bottom: 64px; }
 .ip-blog-grid {
@@ -2073,7 +2110,7 @@ header a:has(> .site-logo) { flex: none; }
 }
 .castle-home .section { padding-block: clamp(36px, 4vw, 60px); }
 .castle-home .heading-2 {
-  font-family: var(--font-heading); font-weight: 800;
+  font-family: var(--castle-type); font-weight: 700; font-style: italic;
   font-size: clamp(28px, 3.2vw, 42px); letter-spacing: -0.02em;
   line-height: 1.12; text-wrap: balance;
 }

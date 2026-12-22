@@ -41,7 +41,7 @@ export default function PostcardsPage() {
               Hi, I'm Joe, owner of Castle Express since 2011. You picked up our postcard and we appreciate that. As a thank-you, here are three exclusive offers just for you.
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 28 }}>
-              {["Licensed & Insured", "Accurate Flat-Rate Estimates", `${COMPANY.reviewCount} 5-Star Reviews`].map(item => (
+              {["Licensed & Insured", "Detailed Moving Estimates", `${COMPANY.reviewCount} Google Reviews`].map(item => (
                 <div key={item} style={{ display: "flex", alignItems: "center", gap: 10 }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F4C430" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                   <span style={{ fontFamily: "Merriweather, serif", fontWeight: 600, fontSize: 14, color: "rgba(255,255,255,0.9)" }}>{item}</span>

@@ -723,7 +723,7 @@ export default function EstimateForm({ dark = false, twoStep = false, design = n
         </dl>
         <p className="isf-sub isf-call-line">
           Need us sooner?{" "}
-          <a href={COMPANY.phoneLink}>888-553-4503</a>
+          <a href={COMPANY.phoneLink}>{COMPANY.phone}</a>
         </p>
       </div>
     );

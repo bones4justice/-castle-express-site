@@ -11,7 +11,7 @@ const PINK_SOFT = "#fce4ef";
 
 export const metadata = {
   title: "Princess Packing™ | White-Glove Packing | Castle Express",
-  description: "Princess Packing™: white-glove packing by an experienced all-female crew. Extra care for your belongings. Hartford County CT & Western MA. 1-888-553-4503.",
+  description: "Princess Packing™: white-glove packing by an experienced all-female crew. Extra care for your belongings. Hartford County CT & Western MA. (888) 553-4503.",
   alternates: { canonical: "/princess-packing/" },
   openGraph: {
     title: "Princess Packing™ | Castle Express Moving & Storage",
@@ -329,7 +329,7 @@ export default function PrincessPackingPage() {
           <PackingEstimateForm />
           <p style={{ textAlign: "center", marginTop: 28 }}>
             <a href="tel:18885534503" style={{ color: PINK, fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 15, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8 }}>
-              <Phone size={16} /> Or call 1-888-553-4503
+              <Phone size={16} /> Or call (888) 553-4503
             </a>
           </p>
         </div>

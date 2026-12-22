@@ -15,8 +15,9 @@ export const TOWN_COUNT = 76;
 export const COMPANY = {
   name: "Castle Express Moving & Storage",
   shortName: "Castle Express",
-  phone: "1-888-553-4503",
+  phone: "(888) 553-4503",
   phoneLink: "tel:18885534503",
+  displayStreet: "4 Niblick Rd",
   address: "4 Niblick Rd Unit A",
   city: "Enfield",
   state: "CT",
@@ -133,7 +134,7 @@ export const SERVICE_PAGES = {
     title: "Residential Moving",
     headline: "Your Home Move, Handled With Care",
     metaTitle: "Residential Movers in CT & MA | Castle Express",
-    metaDesc: "Residential movers for Hartford County CT & Western MA since 2011. Houses, apartments, condos & senior moves. 235+ five-star reviews. (888) 553-4503",
+    metaDesc: "Residential movers for Hartford County CT & Western MA since 2011. Houses, apartments, condos & senior moves. 235+ Google reviews. (888) 553-4503",
     heroImage: "/images/truck-residential.jpg",
     intro: "Moving is one of life's biggest transitions  -  and Castle Express has been helping Connecticut and Massachusetts families navigate it since 2011. Whether you're moving across town or across the state, our professional crews handle every detail so you can focus on settling into your new home.",
     sections: [
@@ -180,7 +181,7 @@ export const SERVICE_PAGES = {
     callout: "Every residential move includes padded furniture protection, floor coverings, and a dedicated crew leader who manages your move from start to finish.",
     faq: [
       { q: "How far in advance should I book?", a: "We recommend 2-3 weeks, especially during peak season (May-September). We accommodate last-minute moves when possible  -  just call." },
-      { q: "Do you charge by the hour?", a: "Yes, we charge hourly, but we do a detailed inventory and move analysis so our estimates are accurate within 10%. No surprises on move day." },
+      { q: "Do you charge by the hour?", a: "Yes. We price local moves by the hour and build your estimate from a detailed inventory. We aim to keep your final cost within 10% of your estimate." },
       { q: "Can you handle stairs and tight spaces?", a: "Absolutely. Our crews are experienced with walk-ups, narrow doorways, spiral staircases, and tight hallways." },
       { q: "Do you move apartments?", a: "Yes. We move apartments of all sizes, from studios to multi-bedroom units. We handle elevator reservations, building access coordination, and floor protection for common areas." },
       { q: "Do you offer senior moving services?", a: "Yes. We provide dedicated senior moving services for downsizing, assisted living transitions, and estate moves. Visit our senior moving page for details." },
@@ -543,7 +544,7 @@ export const SERVICE_PAGES = {
         heading: "Our Apartment Moving Process",
         ordered: true,
         items: [
-          "Request your estimate. Fill out our quick form or call (888) 553-4503. We typically respond in 20 minutes or less.",
+          "Request your estimate. Fill out our quick form or call (888) 553-4503. We usually reply within 20 minutes during sales hours.",
           "Get a detailed estimate. We review your inventory, building access, and move details, so the number we give you is one you can plan around.",
           "Move day. Your crew arrives, protects the building and your furniture, loads up, and transports everything to your new home.",
           "Settle in. We unload, reassemble your furniture, and place each piece exactly where you want it.",
@@ -668,7 +669,7 @@ export const SERVICE_PAGES = {
         heading: "Our Local Moving Process",
         ordered: true,
         items: [
-          "Request your estimate. Fill out our quick form or call (888) 553-4503. We typically respond in 20 minutes or less.",
+          "Request your estimate. Fill out our quick form or call (888) 553-4503. We usually reply within 20 minutes during sales hours.",
           "Walkthrough and estimate. We take a full inventory of your move and give you a detailed estimate.",
           "Move day. Your crew protects your home and furniture, loads the truck, and transports everything.",
           "Unload and settle in. We unload, reassemble furniture, and place each piece where you want it.",
@@ -793,7 +794,7 @@ export const SERVICE_PAGES = {
         heading: "Our House Moving Process",
         ordered: true,
         items: [
-          "Request your estimate. Fill out our quick form or call (888) 553-4503. We typically respond in 20 minutes or less.",
+          "Request your estimate. Fill out our quick form or call (888) 553-4503. We usually reply within 20 minutes during sales hours.",
           "Walkthrough and estimate. We take a full inventory of your home and give you a detailed estimate you can plan around.",
           "Move day. Your crew protects your floors and furniture, loads the truck, and transports everything to your new home.",
           "Unload and settle in. We unload, reassemble your furniture, and place each piece where you want it.",
@@ -927,7 +928,7 @@ export const SERVICE_PAGES = {
         heading: "How Our Packing and Moving Process Works",
         ordered: true,
         items: [
-          "Request your estimate. Fill out our quick form or call (888) 553-4503. We typically respond in 20 minutes or less.",
+          "Request your estimate. Fill out our quick form or call (888) 553-4503. We usually reply within 20 minutes during sales hours.",
           "Walkthrough and estimate. We take a full inventory and give you one detailed estimate for packing and moving.",
           "Packing. Our team packs and labels your home, either on move day or ahead of time with Princess Packing™.",
           "Moving day. Your crew protects your furniture and floors, loads up, and transports everything.",
@@ -1082,7 +1083,7 @@ export const SERVICE_PAGES = {
         heading: "How Our Moving and Storage Process Works",
         ordered: true,
         items: [
-          "Request your estimate. Fill out our quick form or call (888) 553-4503. We typically respond in 20 minutes or less.",
+          "Request your estimate. Fill out our quick form or call (888) 553-4503. We usually reply within 20 minutes during sales hours.",
           "Move consultation. We take an inventory of your move and estimate how many vaults you'll need.",
           "Pickup and storage. Our crew loads your belongings, brings them to our Enfield facility, and seals them in numbered vaults.",
           "Delivery. When your new home is ready, the same team delivers everything and places your furniture where you want it.",
@@ -1222,7 +1223,7 @@ export const SERVICE_PAGES = {
         heading: "Our White Glove Process",
         ordered: true,
         items: [
-          "Request your estimate. Fill out our quick form or call (888) 553-4503. We typically respond in 20 minutes or less.",
+          "Request your estimate. Fill out our quick form or call (888) 553-4503. We usually reply within 20 minutes during sales hours.",
           "Walkthrough. We review your items, your home's layout, and any special handling needs.",
           "Protection and packing. Each item is padded, wrapped, or crated as needed.",
           "Move or delivery day. Our crew transports everything with care.",
@@ -1415,7 +1416,7 @@ export const CITY_PAGES = {
     hub: "Glastonbury, CT Hub",
     headline: "Professional Movers in Avon, CT",
     intro: "Avon's beautiful properties deserve movers who match the standard. Castle Express provides meticulous moving services with accurate, upfront estimates  -  no hidden fees, no corner-cutting, just professional crews who protect your home and belongings.",
-    features: ["Experience with Avon's luxury properties", "Princess Packing™ available for pre-move day packing", "Accurate estimates  -  your quote is what you can expect to pay"],
+    features: ["Experience with Avon's luxury properties", "Princess Packing™ available for pre-move day packing", "A detailed estimate based on your inventory"],
     nearby: ["Simsbury", "Farmington", "Bloomfield", "Granby", "West Hartford"],
   },
   "farmington-ct": {

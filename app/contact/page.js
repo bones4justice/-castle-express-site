@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { COMPANY } from "@/content";
 import { CITY_DATA } from "@/lib/cityData";
-import { Phone, MapPin, Clock, Shield } from "@/components/Icons";
+import { Phone, Mail, MapPin, Clock, Shield } from "@/components/Icons";
 import EstimateForm from "@/components/EstimateForm";
 import { InteriorHero } from "@/components/InteriorKit";
 
 export const metadata = {
   title: "Contact Us | Castle Express Moving & Storage",
-  description: "Get a free moving estimate from Castle Express. Call 1-888-553-4503 or fill out our form. Serving Hartford County CT & Western MA.",
+  description: "Get a free moving estimate from Castle Express. Call (888) 553-4503 or fill out our form. Serving Hartford County CT & Western MA.",
   alternates: { canonical: "/contact/" },
-  openGraph: { title: "Contact Us | Castle Express Moving & Storage", description: "Get a free moving estimate. Call 1-888-553-4503 or fill out our form.", url: "/contact/", images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: "Castle Express Moving & Storage" }] },
+  openGraph: { title: "Contact Us | Castle Express Moving & Storage", description: "Get a free moving estimate. Call (888) 553-4503 or fill out our form.", url: "/contact/", images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: "Castle Express Moving & Storage" }] },
 };
 
 export default function ContactPage() {
@@ -36,13 +36,14 @@ export default function ContactPage() {
               <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 18, color: "#1A1A2E", marginBottom: 16 }}>Contact Information</h2>
               {[
                 { icon: <Phone size={18} />, label: "Phone", value: COMPANY.phone, href: "tel:+18885534503", bold: true },
-                { icon: <MapPin size={18} />, label: "Address", value: COMPANY.fullAddress, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(COMPANY.fullAddress)}` },
+                { icon: <Mail size={18} />, label: "Email", value: COMPANY.email, href: "mailto:" + COMPANY.email },
+                { icon: <MapPin size={18} />, label: "Address", value: [COMPANY.displayStreet, COMPANY.city, COMPANY.state + " " + COMPANY.zip].join(", "), href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(COMPANY.fullAddress)}` },
                 { icon: <Clock size={18} />, label: "Estimate requests", value: COMPANY.hours },
                 { icon: <Clock size={18} />, label: "Sales callbacks", value: "Monday to Friday, 6 AM to 5 PM Eastern, excluding holidays" },
               ].map((item, i) => (
                 <div key={i} style={{ display: "flex", gap: 12, marginBottom: 16, alignItems: "flex-start" }}>
                   <div className="icon-badge icon-badge-sm">{item.icon}</div>
-                  <div>
+                  <div style={{ minWidth: 0, overflowWrap: "anywhere" }}>
                     <div style={{ fontFamily: "var(--font-heading)", fontSize: 12, fontWeight: 600, color: "#6B7280", textTransform: "uppercase", letterSpacing: "0.04em" }}>{item.label}</div>
                     {item.href ? (
                       <a href={item.href} {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={item.bold ? "ip-contact-phone" : "ip-contact-link"} style={{ fontFamily: "var(--font-body)", fontSize: 14, color: "#1A1A2E", fontWeight: 600, textDecoration: "none" }}>{item.value}</a>

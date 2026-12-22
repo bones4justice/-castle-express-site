@@ -186,7 +186,7 @@ export default function PackingEstimateForm() {
         {status === "idle" && "Submit Packing Estimate Request →"}
         {status === "sending" && "Submitting..."}
         {status === "done" && "✓ Request Received. We'll Get You Taken Care Of."}
-        {status === "error" && (errorMsg ? "Fix and Resubmit →" : "Something went wrong. Tap to try again, or call 1-888-553-4503.")}
+        {status === "error" && (errorMsg ? "Fix and Resubmit →" : "Something went wrong. Tap to try again, or call (888) 553-4503.")}
       </button>
       {status === "error" && errorMsg && (
         <p id="pp-error" role="alert" style={{ gridColumn: "1 / -1", textAlign: "center", fontSize: 14, color: "#FCA5A5", fontFamily: "var(--font-body)" }}>{errorMsg}</p>

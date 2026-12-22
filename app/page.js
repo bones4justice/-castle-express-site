@@ -42,7 +42,7 @@ export default function HomePage() {
               <SectionLabel>Family-owned in Enfield since {COMPANY.founded}</SectionLabel>
             </div>
             <h1 className="hero-h1">
-              Trusted <span className="text-gold">CT &amp; MA Movers.</span> From Our Family to Yours.
+              Trusted <span className="text-gold">CT &amp; MA Movers.</span>{" "}<span className="hero-family">From Our Family to Yours.</span>
             </h1>
             <p className="hero-intro">
               Moving made easier with our own crews across Connecticut and Western Massachusetts.
@@ -61,7 +61,7 @@ export default function HomePage() {
 
             <div className="hero-ctas">
               <EstimateScrollButton className="btn btn-primary hero-cta-estimate">Get My Free Estimate <ArrowRight /></EstimateScrollButton>
-              <a href={COMPANY.phoneLink} className="btn hv2-call"><Phone size={18} /> (888) 553-4503</a>
+              <a href={COMPANY.phoneLink} className="btn hv2-call"><Phone size={18} /> {COMPANY.phone}</a>
             </div>
 
             <div className="hero-reviews">
@@ -168,7 +168,7 @@ export default function HomePage() {
           <div className="svc-v2-more">
             <Link href="/services/" className="btn svc-v2-all">View All Services <ChevronRight /></Link>
           </div>
-          <p className="svc-v2-address"><span><MapPin size={20} /> 4 Niblick Rd, Enfield CT 06082</span></p>
+          <p className="svc-v2-address"><span><MapPin size={20} /> {COMPANY.displayStreet}, {COMPANY.city}, {COMPANY.state} {COMPANY.zip}</span></p>
         </div>
       </section>
 

@@ -166,9 +166,10 @@ export default function Footer() {
               <span>{COMPANY.phone}</span>
             </a>
             <address className="ft-address">
-              <div>{COMPANY.address}</div>
+              <div><a href={"mailto:" + COMPANY.email} style={{ color: "inherit", textUnderlineOffset: 3, overflowWrap: "anywhere" }}>{COMPANY.email}</a></div>
+              <div>{COMPANY.displayStreet}</div>
               <div>{COMPANY.city}, {COMPANY.state} {COMPANY.zip}</div>
-              <div className="ft-hours">Estimate requests 24/7<br />Sales calls Mon-Fri, 6 AM to 5 PM ET</div>
+              <div className="ft-hours">Estimate requests 24/7<br />Sales calls Mon-Fri, 6 AM to 5 PM ET, excluding holidays</div>
             </address>
 
             <div className="ft-trust">
