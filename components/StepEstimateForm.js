@@ -27,6 +27,7 @@ import { sendGenerateLead } from "@/lib/leadEvents";
 import BrandSetIcon from "@/components/BrandSetIcon";
 import { BOX_OFFER_NOTE } from "@/components/AdBoxOffer";
 import { responseWindow } from "@/lib/salesHours";
+import { announceContactStep } from "@/lib/tagsNow";
 
 export { SM_MOVE_SIZE };
 
@@ -146,6 +147,7 @@ export default function StepEstimateForm() {
         ge_variant: geVariantForLead(document.cookie),
       });
     }
+    if (current === "contact") announceContactStep(); // every tag in place before the form can be sent
     if (current !== "service" && headingRef.current) {
       try { headingRef.current.focus({ preventScroll: true }); } catch { headingRef.current.focus(); }
     }

@@ -26,6 +26,7 @@ import { geVariantForLead } from "@/lib/geAbTest";
 import { sendGenerateLead } from "@/lib/leadEvents";
 import BrandSetIcon from "@/components/BrandSetIcon";
 import { responseWindow } from "@/lib/salesHours";
+import { announceContactStep } from "@/lib/tagsNow";
 
 // Inline 5-step estimate card used across the site (homepage, /contact/,
 // town pages, service pages). Modeled on the clean tap-to-advance Dibs flow
@@ -151,7 +152,10 @@ export default function EstimateForm({ dark = false, twoStep = false, design = n
 
   useEffect(() => {
     if (!hasInteracted.current) return;
-    if (current === "contact") setShowAdOffer(boxOfferSeen());
+    if (current === "contact") {
+      setShowAdOffer(boxOfferSeen());
+      announceContactStep(); // every tag in place before the form can be sent
+    }
     if (!seenSteps.current.has(current)) {
       seenSteps.current.add(current);
       const pathname = typeof window !== "undefined" ? window.location.pathname : "/";

@@ -8,6 +8,7 @@ import { Check, ArrowRight, Phone } from "@/components/Icons";
 import { getSmartMovingAttribution, getAttribution } from "@/lib/utm";
 import { readVariantCookie } from "@/lib/lpAbTest";
 import { sendGenerateLead } from "@/lib/leadEvents";
+import { announceContactStep } from "@/lib/tagsNow";
 
 // Two-step, ad-only estimate form for /free-estimate. Submission is IDENTICAL
 // to the sitewide EstimateForm: it POSTs to /api/lead/ (server spam filter ->
@@ -64,6 +65,7 @@ export default function LandingEstimateForm({ idPrefix = "le", version = "", eve
     }
     setError("");
     setStep(2);
+    announceContactStep(); // every tag in place before the form can be sent
   };
 
   const handleSubmit = async (e) => {

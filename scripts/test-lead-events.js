@@ -164,21 +164,27 @@ function loadTrackerModule() {
   const sandbox = {};
   vm.createContext(sandbox);
   vm.runInContext(strip(read("lib/trackerLoaderScript.js")), sandbox);
-  return vm.runInContext("({ TRACKER_LOADER_SCRIPT, PROD_HOST, DEFER_MS, GA4_CAP_MS })", sandbox);
+  return vm.runInContext("({ TRACKER_LOADER_SCRIPT, PROD_HOST, DEFER_MS, GA4_CAP_MS, TAP_QUIET_MS, TAP_HOLD_CAP_MS })", sandbox);
 }
 
-// Minimal browser: records injected script URLs, listeners and timers.
+// Minimal browser: records injected script URLs and listeners, and keeps its
+// own clock, so "two and a half quiet seconds" can be tested in no time.
 function runLoader({ host, search = "", ua = "Mozilla/5.0 (iPhone) Safari", webdriver = false, readyState = "complete", hydrated = false }) {
   const { TRACKER_LOADER_SCRIPT } = loadTrackerModule();
   const injected = [];
   const listeners = {};
+  const docListeners = {};
   const timers = [];
+  const clock = { now: 1700000000000 };
+  let nextId = 1;
+  class FakeDate { getTime() { return clock.now; } }
   const window = {
     location: { hostname: host, search },
     navigator: { userAgent: ua, webdriver },
     addEventListener: (type, fn) => { (listeners[type] = listeners[type] || []).push(fn); },
     removeEventListener: (type, fn) => { listeners[type] = (listeners[type] || []).filter((f) => f !== fn); },
-    setTimeout: (fn, ms) => { timers.push({ fn, ms }); return timers.length; },
+    setTimeout: (fn, ms) => { const id = nextId++; timers.push({ id, fn, ms, at: clock.now + ms }); return id; },
+    clearTimeout: (id) => { const i = timers.findIndex((t) => t.id === id); if (i >= 0) timers.splice(i, 1); },
   };
   if (hydrated) window.__ceHydrated = true;
   const document = {
@@ -186,16 +192,22 @@ function runLoader({ host, search = "", ua = "Mozilla/5.0 (iPhone) Safari", webd
     cookie: "",
     head: { appendChild: (el) => injected.push(el.src) },
     createElement: () => ({}),
+    addEventListener: (type, fn) => { (docListeners[type] = docListeners[type] || []).push(fn); },
   };
-  const sandbox = { window, document, Date };
+  const sandbox = { window, document, Date: FakeDate };
   vm.createContext(sandbox);
   vm.runInContext(TRACKER_LOADER_SCRIPT, sandbox);
   const fire = (type) => (listeners[type] || []).slice().forEach((fn) => fn());
-  const runTimers = () => { while (timers.length) timers.shift().fn(); };
+  const fireDoc = (type, event) => (docListeners[type] || []).slice().forEach((fn) => fn(event));
+  const runNext = () => { timers.sort((x, y) => x.at - y.at); const t = timers.shift(); clock.now = Math.max(clock.now, t.at); t.fn(); };
+  // Run every timer in time order until none are left.
+  const runTimers = () => { let guard = 0; while (timers.length) { if (++guard > 10000) throw new Error("timers never settle"); runNext(); } };
   // Run (and remove) only the timers set for exactly this delay.
-  const runTimersAt = (ms) => { for (let i = 0; i < timers.length;) { if (timers[i].ms === ms) timers.splice(i, 1)[0].fn(); else i++; } };
+  const runTimersAt = (ms) => { for (let i = 0; i < timers.length;) { if (timers[i].ms === ms) { const t = timers.splice(i, 1)[0]; clock.now = Math.max(clock.now, t.at); t.fn(); } else i++; } };
+  // Let this much time pass, running whatever comes due on the way.
+  const advance = (ms) => { const end = clock.now + ms; for (;;) { timers.sort((x, y) => x.at - y.at); if (!timers.length || timers[0].at > end) break; runNext(); } clock.now = end; };
   const has = (needle) => injected.some((src) => src.includes(needle));
-  return { window, injected, listeners, timers, fire, runTimers, runTimersAt, has };
+  return { window, injected, listeners, timers, fire, fireDoc, runTimers, runTimersAt, advance, has };
 }
 
 const PROD = "www.castleexpressmoving.com";
@@ -256,6 +268,83 @@ check("production: GA4 starts on the next idle moment when React had already att
   assert.strictEqual(b.injected.length, 0);
   b.runTimersAt(200);
   assert.ok(b.has(GA4_LIB));
+});
+
+const HEAVY = ["gtm.js?id=GTM-KLR2TQC", "fbevents.js", "oaiq.min.js"];
+const noneOf = (b, list) => list.every((x) => !b.has(x));
+
+check("production: tapping through a form holds the heavy tags until the taps pause", () => {
+  const { TAP_QUIET_MS } = loadTrackerModule();
+  const b = runLoader({ host: PROD });
+  b.fire("pointerdown"); b.fire("click"); // first tap on a form tile
+  b.advance(600);
+  assert.ok(noneOf(b, HEAVY), "nothing heavy may start right after a tap");
+  for (let i = 0; i < 6; i++) { b.advance(1000); b.fire("click"); } // one tap a second
+  assert.ok(noneOf(b, HEAVY), "nothing heavy may start while taps keep coming");
+  assert.ok(b.has("clarity.ms/tag/wcqd0mksz9"), "Clarity keeps its usual timing");
+  b.fire("keydown"); // typing counts as well
+  b.advance(TAP_QUIET_MS - 100);
+  assert.ok(noneOf(b, HEAVY), "still inside the quiet period");
+  b.advance(200);
+  assert.ok(b.has("gtm.js?id=GTM-KLR2TQC"), "Tag Manager starts once taps have paused");
+  b.runTimers();
+  assert.ok(b.has("fbevents.js") && b.has("oaiq.min.js"));
+  assert.strictEqual(b.injected.length, 5, "each tag exactly once");
+});
+
+check("production: reaching a form's contact step starts every tag at once", () => {
+  const b = runLoader({ host: PROD });
+  b.fire("pointerdown"); b.fire("click");
+  b.advance(500); b.fire("click");
+  assert.ok(noneOf(b, HEAVY));
+  b.fire("ce:contact-step");
+  assert.ok(b.has("gtm.js?id=GTM-KLR2TQC"), "Tag Manager must start the moment the contact step opens");
+  b.runTimers();
+  assert.strictEqual(b.injected.length, 5);
+  // Before any action at all (a form that opens on its contact step).
+  const cold = runLoader({ host: PROD, readyState: "loading" });
+  cold.fire("ce:contact-step");
+  assert.ok(cold.has("gtm.js?id=GTM-KLR2TQC"));
+});
+
+check("production: a name, phone or email field, or sending any form, also starts every tag", () => {
+  const field = (attrs) => ({ target: { tagName: "INPUT", getAttribute: (k) => attrs[k] || null } });
+  for (const attrs of [{ type: "tel" }, { name: "phone" }, { name: "name" }, { autocomplete: "name" }, { type: "email" }, { autocomplete: "tel" }]) {
+    const b = runLoader({ host: PROD });
+    b.fire("pointerdown"); b.fire("click");
+    b.fireDoc("focusin", field(attrs));
+    assert.ok(b.has("gtm.js?id=GTM-KLR2TQC"), JSON.stringify(attrs));
+  }
+  for (const attrs of [{ autocomplete: "address-level2" }, { type: "checkbox" }, { name: "website" }, { type: "text", name: "fromTown" }]) {
+    const b = runLoader({ host: PROD });
+    b.fire("pointerdown"); b.fire("click");
+    b.fireDoc("focusin", field(attrs));
+    assert.ok(noneOf(b, HEAVY), `${JSON.stringify(attrs)} is not a contact field`);
+  }
+  const sent = runLoader({ host: PROD });
+  sent.fire("pointerdown"); sent.fire("click");
+  sent.fireDoc("submit", {});
+  assert.ok(sent.has("gtm.js?id=GTM-KLR2TQC"));
+});
+
+check("production: the heavy tags are never held longer than the cap", () => {
+  const { TAP_HOLD_CAP_MS, TAP_QUIET_MS } = loadTrackerModule();
+  assert.ok(TAP_QUIET_MS >= 1500 && TAP_QUIET_MS <= 4000 && TAP_HOLD_CAP_MS >= 8000 && TAP_HOLD_CAP_MS <= 20000, "limits out of range");
+  const b = runLoader({ host: PROD });
+  b.fire("pointerdown"); b.fire("click");
+  let waited = 0;
+  while (waited < TAP_HOLD_CAP_MS - 1000) { b.advance(1000); waited += 1000; b.fire("click"); } // never pauses
+  assert.ok(noneOf(b, HEAVY));
+  b.advance(1100);
+  assert.ok(b.has("gtm.js?id=GTM-KLR2TQC"), "cap reached");
+});
+
+check("production: a visitor who only scrolls gets the tags as quickly as before", () => {
+  const b = runLoader({ host: PROD });
+  b.fire("touchstart"); b.fire("scroll"); // no click follows a scroll
+  assert.ok(noneOf(b, HEAVY), "never in the same frame as the gesture");
+  b.advance(300);
+  assert.ok(b.has("gtm.js?id=GTM-KLR2TQC"));
 });
 
 check("production, untagged visit with no interaction: loads after the delay", () => {
