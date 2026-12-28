@@ -67,7 +67,7 @@ export default function Footer() {
                 />
               </Link>
               <p className="ft-bio">
-                Family-owned &amp; operated since {COMPANY.founded}. Serving Hartford County, CT and Western Massachusetts with experienced moving, packing, and climate-controlled storage.
+                Family-owned &amp; operated since {COMPANY.founded}. Serving Connecticut and Massachusetts with experienced moving, packing, and climate-controlled storage.
               </p>
             </div>
             <div className="ft-brand-meta">

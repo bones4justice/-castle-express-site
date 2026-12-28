@@ -29,7 +29,7 @@ const FAQ = {
   },
   coverage: {
     q: "What areas do you serve?",
-    a: "All of Hartford County and Tolland County in Connecticut, plus Western Massachusetts including Springfield and Agawam. We dispatch from our Enfield, CT headquarters.",
+    a: "We serve Connecticut and Massachusetts. We dispatch from our Enfield, CT headquarters.",
   },
   interstate: {
     q: "Are you licensed for out-of-state moves?",

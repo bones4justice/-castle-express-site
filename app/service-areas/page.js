@@ -17,7 +17,7 @@ export const metadata = {
 
 const tiers = [
   { key: "Tier 1 - Priority", id: "primary", short: "Primary", label: "Primary Service Area", desc: "Our home turf  -  fastest response, deepest local knowledge" },
-  { key: "Tier 2 - Core", id: "core", short: "Core", label: "Core Service Area", desc: "Regularly serviced areas across CT and Western MA" },
+  { key: "Tier 2 - Core", id: "core", short: "Core", label: "Core Service Area", desc: "Regularly serviced areas across Connecticut and Massachusetts" },
   { key: "Tier 3 - Extended", id: "extended", short: "Extended", label: "Extended Service Area", desc: "Extended coverage across Connecticut and Massachusetts" },
   { key: "Tier 4 - Outer Reach", id: "outer", short: "Outer", label: "Outer Service Area", desc: "We travel further for the right move" },
 ];
@@ -70,7 +70,7 @@ export default function ServiceAreasPage() {
           <div className="ip-card">
             <h3>Don&apos;t see your town?</h3>
             <p>
-              We serve all of Hartford County, Tolland County, and Middlesex County in Connecticut, plus much of Western Massachusetts. If you&apos;re in the area, chances are we can help. Give us a call at{" "}
+              We serve towns across Connecticut and Massachusetts. If you&apos;re in the area, chances are we can help. Give us a call at{" "}
               <a href={COMPANY.phoneLink}>{COMPANY.phone}</a> and we&apos;ll confirm coverage for your location.
             </p>
           </div>

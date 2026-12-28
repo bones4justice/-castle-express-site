@@ -57,7 +57,7 @@ export default function ReviewsPage() {
           <span>from {COMPANY.reviewCount} Google Reviews</span>
         </div>
         <p>
-          Real, verified reviews from Castle Express Moving &amp; Storage customers across Hartford County, CT and Western Massachusetts. Family-owned and operated since {COMPANY.founded}.
+          Real, verified reviews from Castle Express Moving &amp; Storage customers across Connecticut and Massachusetts. Family-owned and operated since {COMPANY.founded}.
         </p>
       </InteriorHero>
 

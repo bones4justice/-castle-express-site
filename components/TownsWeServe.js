@@ -31,7 +31,7 @@ export default function TownsWeServe({ limit = PRIORITY_TOWN_SLUGS.length, light
       <div className="container">
         <div className="text-center" style={{ marginBottom: 32 }}>
           <div className="section-label" style={{ justifyContent: "center" }}><span>Towns We Serve</span></div>
-          <h2 className="heading-2 towns-title">Local Movers Across Hartford County &amp; Western MA</h2>
+          <h2 className="heading-2 towns-title">Local Movers Across Connecticut and Massachusetts</h2>
           <p className="body-md text-gray" style={{ maxWidth: 600, margin: "12px auto 0" }}>
             Castle Express Moving &amp; Storage has served these communities since 2011. We are{" "}
             <Link href="/movers-enfield-ct/" style={{ color: "inherit", fontWeight: 600 }}>Enfield movers</Link>{" "}

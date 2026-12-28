@@ -266,10 +266,10 @@ export default function LongDistanceMovingPage() {
 
           <div style={{ background: "#FFF9E6", borderRadius: 12, padding: "24px 28px", textAlign: "center" }}>
             <p style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 15, color: "#1A1A2E", marginBottom: 8 }}>
-              Moving from Connecticut or Western Massachusetts?
+              Moving from Connecticut or Massachusetts?
             </p>
             <p className="body-sm text-gray" style={{ lineHeight: 1.7, maxWidth: 600, margin: "0 auto 16px" }}>
-              We pick up from anywhere in Hartford County and Western MA. Most of our long-distance moves originate from these towns:
+              We pick up across Connecticut and Massachusetts. Most of our long-distance moves originate from these towns:
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 8 }}>
               {[

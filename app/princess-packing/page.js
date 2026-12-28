@@ -106,7 +106,7 @@ export default function PrincessPackingPage() {
         <div style={{ maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 48, alignItems: "center" }}>
           <div>
             <p style={{ fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase", color: PINK, fontWeight: 700, fontFamily: "var(--font-heading)", marginBottom: 20 }}>
-              White-Glove Packing Service | Hartford County, CT &amp; Western MA
+              White-Glove Packing Service | Connecticut &amp; Massachusetts
             </p>
             <h1 style={{ fontFamily: "var(--font-heading)", fontWeight: 800, fontSize: "clamp(34px, 5vw, 54px)", lineHeight: 1.1, color: "#fff", marginBottom: 20 }}>
               Professional Packing.<br /><span style={{ color: PINK }}>Done Right.</span>

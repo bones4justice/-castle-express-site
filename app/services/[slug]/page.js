@@ -134,7 +134,7 @@ export default function ServiceDetailPage({ params }) {
         {[
           { icon: <BrandSetIcon name="bbb-rating" size={28} />, label: "A+ BBB Rating" },
           { icon: <BrandSetIcon name="google-rating" size={28} />, label: `${COMPANY.reviewAvg}★ Google (${COMPANY.reviewCount} Reviews)` },
-          { icon: <MapPin size={18} />, label: "Hartford County CT & Western MA" },
+          { icon: <MapPin size={18} />, label: "Connecticut & Massachusetts" },
         ].map((item, i) => (
           <div key={i} className="trust-item"><span style={{ color: "#8A6112" }}>{item.icon}</span> {item.label}</div>
         ))}

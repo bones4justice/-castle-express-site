@@ -1508,7 +1508,7 @@ export const FAQ = [
   },
   {
     q: "What areas does Castle Express serve?",
-    a: `Castle Express serves all of Hartford County and Tolland County in Connecticut, plus Western Massachusetts including Springfield and Agawam. We dispatch from our Enfield, CT headquarters and cover ${TOWN_COUNT} towns.`,
+    a: `Castle Express serves Connecticut and Massachusetts. We dispatch from our Enfield, CT headquarters and cover ${TOWN_COUNT} towns.`,
   },
   {
     q: "How much does it cost to hire movers in Connecticut?",

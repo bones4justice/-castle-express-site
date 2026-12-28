@@ -71,7 +71,7 @@ export default function SeniorMovingPage() {
         imageAlt="Castle Express crew carrying furniture on a move"
         actions={<HeroActions scrollToForm />}
       >
-        <p>Patient, experienced crews for life's biggest transitions. Serving Hartford County and Western Massachusetts since 2011.</p>
+        <p>Patient, experienced crews for life's biggest transitions. Serving Connecticut and Massachusetts since 2011.</p>
       </InteriorHero>
 
       {/* ─── TRUST BAR ─── */}
@@ -79,7 +79,7 @@ export default function SeniorMovingPage() {
         {[
           { icon: <BrandSetIcon name="licensed-insured" size={28} />, label: "Licensed & Insured" },
           { icon: <BrandSetIcon name="google-rating" size={28} />, label: `${COMPANY.reviewAvg}★ Google (${COMPANY.reviewCount} Reviews)` },
-          { icon: <MapPin size={18} />, label: "Hartford County CT & Western MA" },
+          { icon: <MapPin size={18} />, label: "Connecticut & Massachusetts" },
         ].map((item, i) => (
           <div key={i} className="trust-item"><span style={{ color: "#8A6112" }}>{item.icon}</span> {item.label}</div>
         ))}
@@ -161,7 +161,7 @@ export default function SeniorMovingPage() {
                 Service Area
               </h2>
               <p className="body-md" style={{ color: "#374151", lineHeight: 1.8, marginBottom: 16 }}>
-                We handle senior moves throughout Hartford County, CT and Western Massachusetts. Our crews are in and out of these towns every week:
+                We handle senior moves throughout Connecticut and Massachusetts. Our crews are in and out of these towns every week:
               </p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                 {[
