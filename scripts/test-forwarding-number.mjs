@@ -1,6 +1,6 @@
 // The parts of lib/forwardingNumberKeeper.js that are plain string logic.
 import assert from "node:assert";
-import { numberPattern, replacementIn } from "../lib/forwardingNumberKeeper.js";
+import { numberPattern, replacementIn, hrefFor } from "../lib/forwardingNumberKeeper.js";
 
 const REAL = "(888) 553-4503";
 let failed = 0;
@@ -28,6 +28,12 @@ check("edits that are not a swap of our number are ignored", () => {
 check("the number going back to ours, or on to a newer one, is recognised from the shown number", () => {
   assert.strictEqual(replacementIn("(860) 555-0199", "(888) 553-4503", "(860) 555-0199"), "(888) 553-4503");
   assert.strictEqual(replacementIn("Call (860) 555-0199", "Call (860) 555-0142", "(860) 555-0199"), "(860) 555-0142");
+});
+
+check("fallback link for a number as shown on screen", () => {
+  assert.strictEqual(hrefFor("(860) 555-0199"), "tel:+18605550199");
+  assert.strictEqual(hrefFor("1-860-555-0199"), "tel:+18605550199");
+  assert.strictEqual(hrefFor("555-0199"), null);
 });
 
 console.log(failed ? `\ntest-forwarding-number: ${failed} case(s) failed` : "\ntest-forwarding-number: all cases passed");
