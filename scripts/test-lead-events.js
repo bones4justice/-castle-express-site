@@ -164,11 +164,11 @@ function loadTrackerModule() {
   const sandbox = {};
   vm.createContext(sandbox);
   vm.runInContext(strip(read("lib/trackerLoaderScript.js")), sandbox);
-  return vm.runInContext("({ TRACKER_LOADER_SCRIPT, PROD_HOST, DEFER_MS })", sandbox);
+  return vm.runInContext("({ TRACKER_LOADER_SCRIPT, PROD_HOST, DEFER_MS, GA4_CAP_MS })", sandbox);
 }
 
 // Minimal browser: records injected script URLs, listeners and timers.
-function runLoader({ host, search = "", ua = "Mozilla/5.0 (iPhone) Safari", webdriver = false, readyState = "complete" }) {
+function runLoader({ host, search = "", ua = "Mozilla/5.0 (iPhone) Safari", webdriver = false, readyState = "complete", hydrated = false }) {
   const { TRACKER_LOADER_SCRIPT } = loadTrackerModule();
   const injected = [];
   const listeners = {};
@@ -180,6 +180,7 @@ function runLoader({ host, search = "", ua = "Mozilla/5.0 (iPhone) Safari", webd
     removeEventListener: (type, fn) => { listeners[type] = (listeners[type] || []).filter((f) => f !== fn); },
     setTimeout: (fn, ms) => { timers.push({ fn, ms }); return timers.length; },
   };
+  if (hydrated) window.__ceHydrated = true;
   const document = {
     readyState,
     cookie: "",
@@ -191,8 +192,10 @@ function runLoader({ host, search = "", ua = "Mozilla/5.0 (iPhone) Safari", webd
   vm.runInContext(TRACKER_LOADER_SCRIPT, sandbox);
   const fire = (type) => (listeners[type] || []).slice().forEach((fn) => fn());
   const runTimers = () => { while (timers.length) timers.shift().fn(); };
+  // Run (and remove) only the timers set for exactly this delay.
+  const runTimersAt = (ms) => { for (let i = 0; i < timers.length;) { if (timers[i].ms === ms) timers.splice(i, 1)[0].fn(); else i++; } };
   const has = (needle) => injected.some((src) => src.includes(needle));
-  return { window, injected, listeners, timers, fire, runTimers, has };
+  return { window, injected, listeners, timers, fire, runTimers, runTimersAt, has };
 }
 
 const PROD = "www.castleexpressmoving.com";
@@ -210,26 +213,55 @@ check("host gate: previews and localhost load no tags at all", () => {
   }
 });
 
-check("production, untagged visit: GA4 loads at once, everything else waits until after the first tap paints", () => {
+const GA4_LIB = "gtag/js?id=G-97Z4EHJM63";
+const ga4Configs = (b) => Array.from(b.window.dataLayer).filter((a) => a && a[0] === "config" && a[1] === "G-97Z4EHJM63").length;
+
+check("production, untagged visit: nothing loads at once; GA4 waits for React, the rest for the first tap", () => {
   const b = runLoader({ host: PROD });
-  assert.strictEqual(b.injected.length, 1);
-  assert.ok(b.has("gtag/js?id=G-97Z4EHJM63"));
+  assert.strictEqual(b.injected.length, 0, "no tag library may load before the page is usable");
+  assert.strictEqual(ga4Configs(b), 1, "GA4 settings must be queued from the start");
   assert.strictEqual(typeof b.window.fbq, "function"); // queues exist from the start
+  b.fire("ce:hydrated");
+  assert.strictEqual(b.injected.length, 0, "GA4 must not load inside React's own work");
+  b.runTimersAt(200);
+  assert.deepStrictEqual(b.injected.length, 1);
+  assert.ok(b.has(GA4_LIB));
   b.fire("pointerdown");
   // Must yield past the tap's own frame so GTM does not stall INP.
   assert.ok(!b.has("gtm.js?id=GTM-KLR2TQC"), "first tap must not inject Tag Manager synchronously");
   b.runTimers();
   assert.ok(b.has("gtm.js?id=GTM-KLR2TQC"));
-  assert.ok(b.has("gtag/js?id=G-97Z4EHJM63"));
   assert.ok(b.has("fbevents.js") && b.has("clarity.ms/tag/wcqd0mksz9") && b.has("oaiq.min.js"));
   assert.strictEqual(b.injected.length, 5, "each tag exactly once");
+  assert.strictEqual(ga4Configs(b), 1);
+});
+
+check("production: GA4 is never held back past the cap, even if React never attaches", () => {
+  const { GA4_CAP_MS, DEFER_MS } = loadTrackerModule();
+  assert.ok(GA4_CAP_MS >= 2000 && GA4_CAP_MS <= 6000, "cap out of range");
+  assert.notStrictEqual(GA4_CAP_MS, DEFER_MS, "test relies on distinct delays");
+  const b = runLoader({ host: PROD, readyState: "loading" });
+  assert.strictEqual(b.injected.length, 0);
+  assert.strictEqual(b.timers.filter((t) => t.ms === GA4_CAP_MS).length, 1);
+  b.runTimersAt(GA4_CAP_MS);
+  assert.deepStrictEqual(b.injected.length, 1);
+  assert.ok(b.has(GA4_LIB));
+  b.fire("ce:hydrated"); // React attaching later must not load it twice
+  b.runTimers();
+  assert.strictEqual(b.injected.filter((src) => src.includes(GA4_LIB)).length, 1);
+});
+
+check("production: GA4 starts on the next idle moment when React had already attached", () => {
+  const b = runLoader({ host: PROD, hydrated: true });
+  assert.strictEqual(b.injected.length, 0);
+  b.runTimersAt(200);
+  assert.ok(b.has(GA4_LIB));
 });
 
 check("production, untagged visit with no interaction: loads after the delay", () => {
   const { DEFER_MS } = loadTrackerModule();
   const b = runLoader({ host: PROD });
-  assert.strictEqual(b.timers.length, 1);
-  assert.strictEqual(b.timers[0].ms, DEFER_MS);
+  assert.strictEqual(b.timers.filter((t) => t.ms === DEFER_MS).length, 1);
   assert.ok(!b.has("gtm.js"), "Tag Manager must wait on an untagged visit");
   b.runTimers();
   assert.strictEqual(b.injected.length, 5);
@@ -238,13 +270,17 @@ check("production, untagged visit with no interaction: loads after the delay", (
   assert.strictEqual(b.injected.length, 5);
 });
 
-check("production, ad click: Tag Manager and GA4 load right away", () => {
+check("production, ad click: Tag Manager loads right away, GA4 once the page is usable", () => {
   for (const search of ["?gclid=abc", "?utm_source=google&utm_medium=cpc", "?gbraid=x", "?wbraid=x"]) {
     const b = runLoader({ host: PROD, search });
     assert.ok(b.has("gtm.js?id=GTM-KLR2TQC"), search);
-    assert.ok(b.has("gtag/js?id=G-97Z4EHJM63"), search);
+    assert.ok(!b.has(GA4_LIB), `${search}: GA4 library should wait for the page`);
+    assert.strictEqual(ga4Configs(b), 1, `${search}: GA4 settings queued`);
     assert.ok(!b.has("fbevents.js"), `${search}: Meta should wait`);
     assert.ok(!b.has("clarity.ms"), `${search}: Clarity should wait`);
+    b.fire("ce:hydrated");
+    b.runTimersAt(200);
+    assert.ok(b.has(GA4_LIB), search);
   }
   assert.ok(runLoader({ host: PROD, search: "?fbclid=F" }).has("fbevents.js"), "Meta click loads Meta");
 });
