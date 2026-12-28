@@ -115,7 +115,12 @@ export default function RootLayout({ children }) {
               // does something. Mobile (and desktops with a real dialer) keep dialing,
               // we never preventDefault, this only ADDS a clipboard copy + toast.
               if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                // The number this link dials right now: Google's forwarding number
+                // once call tracking has swapped it, otherwise ours.
                 var num = '(888) 553-4503';
+                var dg = (link.getAttribute('href') || '').replace(/\\D/g, '');
+                if (dg.length === 11 && dg.charAt(0) === '1') dg = dg.slice(1);
+                if (dg.length === 10) num = '(' + dg.slice(0, 3) + ') ' + dg.slice(3, 6) + '-' + dg.slice(6);
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                   try { navigator.clipboard.writeText(num); } catch (_) {}
                 }

@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { COMPANY } from "@/content";
 import { Phone, ArrowRight } from "@/components/Icons";
+import TelNumber from "@/components/TelNumber";
 import { scrollToEstimate } from "@/lib/scrollToEstimate";
 
 // Homepage, phones only (CSS shows it at <=768px): Call + Get Free Estimate.
@@ -35,7 +36,7 @@ export default function MobileStickyCta() {
   return (
     <div className="mobile-sticky-cta" data-hidden={formVisible ? "true" : "false"} aria-hidden={formVisible ? "true" : undefined}>
       <a href={COMPANY.phoneLink} className="msc-call" tabIndex={formVisible ? -1 : undefined} aria-label={`Call Castle Express at ${COMPANY.phone}`}>
-        <Phone size={18} /> Call
+        <Phone size={18} /> Call<TelNumber />
       </a>
       <a href="#estimate-form" className="msc-estimate" tabIndex={formVisible ? -1 : undefined}
         onClick={(e) => { if (scrollToEstimate()) e.preventDefault(); }}>

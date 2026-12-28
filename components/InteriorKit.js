@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { COMPANY } from "@/content";
 import { Phone, ArrowRight } from "@/components/Icons";
+import TelNumber from "@/components/TelNumber";
 import EstimateScrollButton from "@/components/EstimateScrollButton";
 
 // Reusable pieces for interior pages (design v2). Styles: "INTERIOR PAGES v2"
@@ -50,7 +51,7 @@ export function HeroActions({ scrollToForm = false, phoneLabel = COMPANY.phone }
       {scrollToForm
         ? <EstimateScrollButton className="ip-btn ip-btn-primary">Get Free Estimate <ArrowRight /></EstimateScrollButton>
         : <Link href="/contact/" className="ip-btn ip-btn-primary">Get Free Estimate <ArrowRight /></Link>}
-      <a href={COMPANY.phoneLink} className="ip-btn ip-btn-outline"><Phone size={18} /> {phoneLabel}</a>
+      <a href={COMPANY.phoneLink} className="ip-btn ip-btn-outline"><Phone size={18} /> {phoneLabel}{phoneLabel !== COMPANY.phone && <TelNumber />}</a>
     </>
   );
 }

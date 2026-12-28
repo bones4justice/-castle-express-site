@@ -3,6 +3,7 @@ import Image from "next/image";
 import { COMPANY, REVIEWS } from "@/content";
 import { Phone, Star, Check } from "@/components/Icons";
 import LandingEstimateForm from "@/components/LandingEstimateForm";
+import TelNumber from "@/components/TelNumber";
 
 const GOLD = "#F4C430";
 const GOLD_GRAD = "linear-gradient(135deg, #FCE38A 0%, #F4C430 46%, #D9A11E 100%)";
@@ -118,7 +119,7 @@ function CallButton({ label = `Call (888) 553-4503`, block = false }) {
       fontWeight: 700, fontSize: 16, padding: "13px 22px", borderRadius: 8,
       textDecoration: "none", minHeight: 46, boxSizing: "border-box",
     }}>
-      <Phone size={17} /> {label}
+      <Phone size={17} /> {label}{!/553-4503/.test(label) && <TelNumber />}
     </a>
   );
 }
@@ -352,7 +353,7 @@ export default function FreeEstimateLanding({ version = "residential" }) {
           borderRadius: 8, fontFamily: "var(--font-heading)", fontWeight: 700,
           fontSize: 15, minHeight: 48, textDecoration: "none",
         }}>
-          <Phone size={16} /> Call
+          <Phone size={16} /> Call<TelNumber />
         </a>
         <button type="button" onClick={scrollToForm} style={{
           display: "flex", alignItems: "center", justifyContent: "center", gap: 7,
