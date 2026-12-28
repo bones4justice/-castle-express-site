@@ -29,7 +29,7 @@ const FAQ = {
   },
   coverage: {
     q: "What areas do you serve?",
-    a: "We serve Connecticut and Massachusetts. We dispatch from our Enfield, CT headquarters.",
+    a: "Castle Express serves Connecticut and Massachusetts, including Hartford County, Tolland County, and the Springfield and Agawam area. We dispatch from our Enfield, CT headquarters.",
   },
   interstate: {
     q: "Are you licensed for out-of-state moves?",
