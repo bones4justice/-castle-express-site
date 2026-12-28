@@ -702,17 +702,19 @@ header a:has(> .site-logo) { flex: none; }
 }
 /* No jump while the page is still arriving. On phones and tablets the
    estimate form is shown ABOVE the items below, but it comes later in the
-   HTML. If the browser painted before it had read the form, these appeared
-   high up and then dropped about 480px when the form arrived (the layout
-   shift Clarity reports, 0.06, and up to 0.4 when the photo was caught too).
-   They now stay invisible until the form card is in the page, so the first
-   thing drawn is already in its final place. Nothing changes once the page
-   has arrived. Browsers without :has() ignore this and behave as before. */
+   HTML. If the browser painted before it had read the whole form, these
+   appeared high up and then dropped (by up to 480px) as the form arrived:
+   the layout shift Clarity reports, 0.06, and up to 0.4 when the photo was
+   caught too. They now stay invisible until the hero section is complete,
+   which is known once something follows it in the page (":has(~ *)"). A form
+   card that is present but only half read does not count. Nothing changes
+   once the page has arrived. Browsers without :has() ignore this and behave
+   as before. */
 @media (max-width: 768px) {
-  .hero-v2 .hero-grid:not(:has(.hv2-card)) :is(.hv2-promise, .hv2-media, .hero-ctas, .hero-legal) { visibility: hidden; }
+  .home-hero.hero-v2:not(:has(~ *)) :is(.hv2-promise, .hv2-media, .hero-ctas, .hero-legal) { visibility: hidden; }
 }
 @media (min-width: 769px) and (max-width: 1023px) {
-  .hero-v2 .hero-grid:not(:has(.hv2-card)) .hero-legal { visibility: hidden; }
+  .home-hero.hero-v2:not(:has(~ *)) .hero-legal { visibility: hidden; }
 }
 
 /* ─── HOMEPAGE SERVICES v2: white cards, yellow line icons, ivory band ─── */
