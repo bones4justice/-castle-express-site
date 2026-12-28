@@ -172,6 +172,7 @@ function loadTrackerModule() {
 function runLoader({ host, search = "", ua = "Mozilla/5.0 (iPhone) Safari", webdriver = false, readyState = "complete", hydrated = false }) {
   const { TRACKER_LOADER_SCRIPT } = loadTrackerModule();
   const injected = [];
+  const preloaded = [];
   const listeners = {};
   const docListeners = {};
   const timers = [];
@@ -190,8 +191,10 @@ function runLoader({ host, search = "", ua = "Mozilla/5.0 (iPhone) Safari", webd
   const document = {
     readyState,
     cookie: "",
-    head: { appendChild: (el) => injected.push(el.src) },
-    createElement: () => ({}),
+    // Scripts that will run are recorded in injected; background fetches
+    // (<link rel="preload">) in preloaded.
+    head: { appendChild: (el) => { if (el.rel === "preload") preloaded.push(el.href); else injected.push(el.src); } },
+    createElement: () => ({ setAttribute(k, v) { this[k] = v; } }),
     addEventListener: (type, fn) => { (docListeners[type] = docListeners[type] || []).push(fn); },
   };
   const sandbox = { window, document, Date: FakeDate };
@@ -207,7 +210,7 @@ function runLoader({ host, search = "", ua = "Mozilla/5.0 (iPhone) Safari", webd
   // Let this much time pass, running whatever comes due on the way.
   const advance = (ms) => { const end = clock.now + ms; for (;;) { timers.sort((x, y) => x.at - y.at); if (!timers.length || timers[0].at > end) break; runNext(); } clock.now = end; };
   const has = (needle) => injected.some((src) => src.includes(needle));
-  return { window, injected, listeners, timers, fire, fireDoc, runTimers, runTimersAt, advance, has };
+  return { window, injected, preloaded, listeners, timers, fire, fireDoc, runTimers, runTimersAt, advance, has };
 }
 
 const PROD = "www.castleexpressmoving.com";
@@ -337,6 +340,16 @@ check("production: the heavy tags are never held longer than the cap", () => {
   assert.ok(noneOf(b, HEAVY));
   b.advance(1100);
   assert.ok(b.has("gtm.js?id=GTM-KLR2TQC"), "cap reached");
+});
+
+check("production: GA4's bytes are fetched in the background at the start, and only GA4's", () => {
+  const b = runLoader({ host: PROD });
+  assert.deepStrictEqual(b.preloaded, ["https://www.googletagmanager.com/gtag/js?id=G-97Z4EHJM63"]);
+  assert.strictEqual(b.injected.length, 0, "fetching is not running");
+  b.fire("ce:hydrated"); b.runTimersAt(200);
+  assert.deepStrictEqual(b.injected, b.preloaded, "the script that runs must be the exact address that was fetched");
+  assert.deepStrictEqual(runLoader({ host: PROD, webdriver: true }).preloaded, [], "nothing is fetched for a bot");
+  assert.deepStrictEqual(runLoader({ host: "castle-express-site-abc123.vercel.app" }).preloaded, [], "nothing is fetched on a preview");
 });
 
 check("production: GA4's library also waits for a pause in the tapping", () => {
