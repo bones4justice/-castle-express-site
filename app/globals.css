@@ -700,6 +700,20 @@ header a:has(> .site-logo) { flex: none; }
   /* Under the form so step 1 keeps its place on the first screen. */
   .home-hero.hero-v2 .hv2-promise { order: 6; font-size: 17px; line-height: 1.35; margin: 22px 4px 0; text-align: center; }
 }
+/* No jump while the page is still arriving. On phones and tablets the
+   estimate form is shown ABOVE the items below, but it comes later in the
+   HTML. If the browser painted before it had read the form, these appeared
+   high up and then dropped about 480px when the form arrived (the layout
+   shift Clarity reports, 0.06, and up to 0.4 when the photo was caught too).
+   They now stay invisible until the form card is in the page, so the first
+   thing drawn is already in its final place. Nothing changes once the page
+   has arrived. Browsers without :has() ignore this and behave as before. */
+@media (max-width: 768px) {
+  .hero-v2 .hero-grid:not(:has(.hv2-card)) :is(.hv2-promise, .hv2-media, .hero-ctas, .hero-legal) { visibility: hidden; }
+}
+@media (min-width: 769px) and (max-width: 1023px) {
+  .hero-v2 .hero-grid:not(:has(.hv2-card)) .hero-legal { visibility: hidden; }
+}
 
 /* ─── HOMEPAGE SERVICES v2: white cards, yellow line icons, ivory band ─── */
 .svc-v2 { background: #fff; }
