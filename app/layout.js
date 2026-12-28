@@ -6,10 +6,12 @@ import StorageStickyBar from "@/components/StorageStickyBar";
 import AttributionCapture from "@/components/AttributionCapture";
 import LpAbTracker from "@/components/LpAbTracker";
 import ChromeGate from "@/components/ChromeGate";
+import HydrationSignal from "@/components/HydrationSignal";
 import { COMPANY } from "@/content";
 import { movingCompanyJsonLd } from "@/lib/structuredData";
 import { HERO_PRELOAD } from "@/lib/heroPreload";
 import { TRACKER_LOADER_SCRIPT } from "@/lib/trackerLoaderScript";
+import { HYDRATION_GUARD_SCRIPT } from "@/lib/hydrationGuardScript";
 import "./globals.css";
 
 const IS_PREVIEW = process.env.VERCEL_ENV === "preview" || process.env.VERCEL_ENV === "development";
@@ -73,6 +75,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${merriweather.variable} ${cormorant.variable} ${dmSans.variable}`}>
       <head>
+        {/* Keeps outside text edits (Google call tracking) from making React
+            rebuild the page. Must stay first. See lib/hydrationGuardScript.js. */}
+        <script dangerouslySetInnerHTML={{ __html: HYDRATION_GUARD_SCRIPT }} />
         {/* Preload the responsive photo on the homepage only. */}
         <script dangerouslySetInnerHTML={{ __html: HERO_PRELOAD }} />
         <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -132,6 +137,7 @@ export default function RootLayout({ children }) {
         `}</Script>
       </head>
       <body>
+        <HydrationSignal />
         {!IS_PREVIEW && <noscript>
           <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KLR2TQC" height="0" width="0" style={{display:"none",visibility:"hidden"}}></iframe>
         </noscript>}
