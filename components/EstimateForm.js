@@ -1,6 +1,6 @@
 "use client";
 import ReplyTime from "@/components/ReplyTime";
-import { trackEstimateStart, trackAcceptedPixels } from "@/lib/estimateTracking";
+import { trackEstimateStart, trackAcceptedPixels, trackSoon } from "@/lib/estimateTracking";
 import EstimateTownInput from "@/components/EstimateTownInput";
 import { useState, useEffect, useRef, useCallback, useId } from "react";
 import {
@@ -160,7 +160,7 @@ export default function EstimateForm({ dark = false, twoStep = false, design = n
       seenSteps.current.add(current);
       const pathname = typeof window !== "undefined" ? window.location.pathname : "/";
       const { pct } = stepTally(current, data.moveType);
-      track("step_view", {
+      trackSoon("step_view", {
         step_name: current,
         step_progress: Math.round(pct),
         form_location: pathname,
@@ -182,7 +182,7 @@ export default function EstimateForm({ dark = false, twoStep = false, design = n
     if (stepKey === "service" && !seenSteps.current.has("service")) {
       seenSteps.current.add("service");
       const pathname = typeof window !== "undefined" ? window.location.pathname : "/";
-      track("step_view", {
+      trackSoon("step_view", {
         step_name: "service",
         step_progress: 20,
         form_location: pathname,

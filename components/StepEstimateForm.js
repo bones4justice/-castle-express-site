@@ -1,6 +1,6 @@
 "use client";
 import ReplyTime from "@/components/ReplyTime";
-import { trackEstimateStart, trackAcceptedPixels } from "@/lib/estimateTracking";
+import { trackEstimateStart, trackAcceptedPixels, trackSoon } from "@/lib/estimateTracking";
 import EstimateTownInput from "@/components/EstimateTownInput";
 import { useState, useEffect, useRef, useCallback, useId } from "react";
 import Image from "next/image";
@@ -140,7 +140,7 @@ export default function StepEstimateForm() {
     if (!seenSteps.current.has(current)) {
       seenSteps.current.add(current);
       const { pct } = stepTally(current, data.moveType);
-      track("step_view", {
+      trackSoon("step_view", {
         step_name: current,
         step_progress: Math.round(pct),
         form_location: "/get-estimate",

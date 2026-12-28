@@ -61,6 +61,7 @@ check("a broken tracker cannot turn an accepted lead into a failed submission", 
 
 check("estimate tracking starts once, survives a broken vendor and omits query strings", () => {
   const events = [];
+  const queued = [];
   const context = {
     window: {
       location: { pathname: "/brochure/", search: "?name=private" },
@@ -68,15 +69,27 @@ check("estimate tracking starts once, survives a broken vendor and omits query s
       fbq: () => { throw new Error("unavailable"); },
       oaiq: () => events.push("oaiq"),
       clarity: () => events.push("clarity"),
+      requestAnimationFrame: (fn) => queued.push(fn),
+      setTimeout: (fn) => queued.push(fn),
     },
-    document: { cookie: "" }, GA4_ID: "test",
+    document: { cookie: "", hidden: false }, GA4_ID: "test",
     geVariantForLead: () => "not_in_test", readVariantCookie: () => null,
   };
   vm.runInNewContext(strip(read("lib/estimateTracking.js").replace(/^import .*$/gm, "")), context);
   const started = { current: false };
   context.trackEstimateStart(started, "brochure_landing");
   context.trackEstimateStart(started, "brochure_landing");
+  assert.strictEqual(events.length, 0, "the event must not be sent inside the tap");
+  while (queued.length) queued.shift()(); // next frame, then the timer behind it
   assert.strictEqual(events.length, 1);
+  assert.strictEqual(events[0][2].send_to, "test");
+  // A hidden tab has no frames: the event must still go out.
+  context.document.hidden = true;
+  context.trackSoon("step_view", { step_name: "size" });
+  while (queued.length) queued.shift()();
+  assert.strictEqual(events.length, 2);
+  assert.strictEqual(events[1][1], "step_view");
+  events.pop();
   assert.strictEqual(events[0][1], "estimate_start");
   assert.strictEqual(events[0][2].form_location, "/brochure/");
   assert.ok(!JSON.stringify(events).includes("private"));
