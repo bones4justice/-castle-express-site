@@ -45,7 +45,7 @@ export default function HomePage() {
               Trusted <span className="text-gold">CT &amp; MA Movers.</span>{" "}<span className="hero-family">From Our Family to Yours.</span>
             </h1>
             <p className="hero-intro">
-              Moving made easier with our own crews across Connecticut and Western Massachusetts.
+              Moving made easier with our own crews across Connecticut and Massachusetts.
               Your hourly estimate is based on your inventory, with no hidden fees or fuel surcharges.
             </p>
             <p className="hv2-promise">Our goal is to keep your final cost within 10% of your estimate.</p>
@@ -71,21 +71,26 @@ export default function HomePage() {
               </Link>
             </div>
 
-            {/* Clean framed driveway truck photo (no foggy mask or overlapping pills). */}
-            <picture className="hv2-media">
-              <source media="(max-width: 768px)" srcSet="/images/hero-drive-phone-640.webp 640w, /images/hero-drive-phone-800.webp 800w, /images/hero-drive-phone-956.webp 956w" sizes="calc(100vw - 32px)" width={956} height={600} />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/hero-drive-wide-1346.webp"
-                srcSet="/images/hero-drive-wide-800.webp 800w, /images/hero-drive-wide-1346.webp 1346w"
-                sizes="(min-width: 1200px) 760px, (min-width: 769px) 720px, 100vw"
-                width={1346}
-                height={757}
-                alt="Castle Express Moving truck parked in the driveway of a customer's home under a bright morning sky"
-                fetchPriority="high"
-                decoding="async"
-              />
-            </picture>
+            {/* Clean framed driveway truck photo (no foggy mask or overlapping pills).
+                The whole photo is a link that scrolls to the estimate form and
+                focuses its first field (people were clicking it and nothing happened). */}
+            <EstimateScrollButton className="hv2-media" highlight>
+              <picture>
+                <source media="(max-width: 768px)" srcSet="/images/hero-drive-phone-640.webp 640w, /images/hero-drive-phone-800.webp 800w, /images/hero-drive-phone-956.webp 956w" sizes="calc(100vw - 32px)" width={956} height={600} />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/hero-drive-wide-1346.webp"
+                  srcSet="/images/hero-drive-wide-800.webp 800w, /images/hero-drive-wide-1346.webp 1346w"
+                  sizes="(min-width: 1200px) 760px, (min-width: 769px) 720px, 100vw"
+                  width={1346}
+                  height={757}
+                  alt="Castle Express Moving truck parked in the driveway of a customer's home under a bright morning sky"
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </picture>
+              <span className="hv2-media-cta">Get a free estimate</span>
+            </EstimateScrollButton>
 
             <div className="hero-legal">
               <span>USDOT {COMPANY.usdot} · CT Permit {COMPANY.ctPermit} · {COMPANY.mc}</span>
@@ -216,10 +221,15 @@ export default function HomePage() {
               <div className="story-stats">
                 {[
                   { num: "15+", label: "Years in business" },
-                  { num: "4.9★", label: "Google rating" },
+                  { num: "4.9★", label: "Google rating", href: "/reviews/" },
                   { num: String(COMPANY.truckCount), label: "Trucks in fleet" },
                   { num: `${COMPANY.facilitySize}`, label: "Sq ft facility" },
-                ].map((s) => (
+                ].map((s) => s.href ? (
+                  <Link key={s.label} href={s.href} className="story-stat story-stat-link" aria-label="4.9 star Google rating. Read our reviews">
+                    <div className="story-stat-num">{s.num}</div>
+                    <div className="story-stat-label">{s.label}</div>
+                  </Link>
+                ) : (
                   <div key={s.label} className="story-stat">
                     <div className="story-stat-num">{s.num}</div>
                     <div className="story-stat-label">{s.label}</div>
