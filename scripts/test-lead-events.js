@@ -339,6 +339,38 @@ check("production: the heavy tags are never held longer than the cap", () => {
   assert.ok(b.has("gtm.js?id=GTM-KLR2TQC"), "cap reached");
 });
 
+check("production: GA4's library also waits for a pause in the tapping", () => {
+  const { TAP_QUIET_MS, GA4_CAP_MS, TAP_HOLD_CAP_MS } = loadTrackerModule();
+  const b = runLoader({ host: PROD });
+  b.fire("pointerdown"); b.fire("click"); // tapped a form tile before React finished attaching
+  b.fire("ce:hydrated");
+  b.advance(500);
+  assert.ok(!b.has(GA4_LIB), "not right after a tap");
+  let waited = 500;
+  while (waited < GA4_CAP_MS + 1500) { b.advance(1000); waited += 1000; b.fire("click"); }
+  assert.ok(!b.has(GA4_LIB), "the 4 second limit does not apply while taps keep coming");
+  b.advance(TAP_QUIET_MS + 100);
+  assert.ok(b.has(GA4_LIB), "GA4 starts once taps have paused");
+  assert.strictEqual(ga4Configs(b), 1);
+  b.runTimers();
+  assert.strictEqual(b.injected.filter((src) => src.includes(GA4_LIB)).length, 1, "exactly once");
+
+  const contact = runLoader({ host: PROD });
+  contact.fire("pointerdown"); contact.fire("click"); contact.fire("ce:hydrated");
+  contact.advance(400); contact.fire("click");
+  assert.ok(!contact.has(GA4_LIB));
+  contact.fire("ce:contact-step");
+  assert.ok(contact.has(GA4_LIB), "the contact step starts GA4 at once");
+
+  const capped = runLoader({ host: PROD });
+  capped.fire("pointerdown"); capped.fire("click"); capped.fire("ce:hydrated");
+  let t = 0;
+  while (t < TAP_HOLD_CAP_MS - 1000) { capped.advance(1000); t += 1000; capped.fire("click"); }
+  assert.ok(!capped.has(GA4_LIB));
+  capped.advance(1100);
+  assert.ok(capped.has(GA4_LIB), "never held past the hold limit");
+});
+
 check("production: a visitor who only scrolls gets the tags as quickly as before", () => {
   const b = runLoader({ host: PROD });
   b.fire("touchstart"); b.fire("scroll"); // no click follows a scroll
