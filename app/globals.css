@@ -2,6 +2,18 @@
 /* Brand: Merriweather Bold (headings) + Merriweather (body) */
 /* Colors: #F4C430 Luminous Castle Gold, #1A1A2E dark, #FFFFFF white */
 
+/* Stand-in for Merriweather while it loads: Times New Roman stretched to
+   Merriweather's proportions so text keeps its place when the font arrives.
+   These are the exact values next/font/google generated for Merriweather. */
+@font-face {
+  font-family: "Castle Type Fallback";
+  src: local("Times New Roman");
+  ascent-override: 80.59%;
+  descent-override: 22.36%;
+  line-gap-override: 0.00%;
+  size-adjust: 122.09%;
+}
+
 :root {
   --gold: #F4C430;
   --gold-hover: #DFAA1E;
@@ -19,7 +31,9 @@
   --gray-light: #E5E7EB;
   --gray-bg: #F3F4F6;
   --green: #16A34A;
-  --castle-type: var(--font-castle, 'Merriweather'), Georgia, serif;
+  /* Merriweather in two pieces (core, then the rarely needed rest), then the
+     metric-matched stand-in shown while it loads. See app/layout.js. */
+  --castle-type: var(--font-castle, 'Merriweather'), var(--font-castle-rest), "Castle Type Fallback", Georgia, serif;
   --castle-yellow: #FBCB0B;
   --font-heading: var(--castle-type);
   --font-body: var(--castle-type);

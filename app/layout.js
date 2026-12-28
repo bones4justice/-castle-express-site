@@ -1,4 +1,5 @@
-import { Merriweather, Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -16,14 +17,54 @@ import "./globals.css";
 
 const IS_PREVIEW = process.env.VERCEL_ENV === "preview" || process.env.VERCEL_ENV === "development";
 
-const merriweather = Merriweather({
-  subsets: ["latin"],
+// Merriweather, served from app/fonts/ in two pieces instead of Google's one
+// 100 KB file per style (see scripts/fonts/subset-merriweather.py):
+//   core  every character the site prints, ASCII and the usual punctuation
+//   rest  the accented letters and the rest of Google's file, fetched by the
+//         browser only on a page that prints one of them
+// Same letter shapes and spacing as before. The three weights are declared
+// one by one, exactly as next/font/google did, so 300 / 400 / 700 are the
+// only weights drawn. The two unicode-range strings must match
+// app/fonts/merriweather-ranges.json (scripts/check-font-ranges.js checks).
+// The Times New Roman stand-in shown while the font loads is declared in
+// globals.css ("Castle Type Fallback"), after both pieces in the font stack.
+const merriweather = localFont({
+  src: [
+    { path: "./fonts/merriweather-core-roman.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/merriweather-core-roman.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/merriweather-core-roman.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/merriweather-core-italic.woff2", weight: "300", style: "italic" },
+    { path: "./fonts/merriweather-core-italic.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/merriweather-core-italic.woff2", weight: "700", style: "italic" },
+  ],
   variable: "--font-castle",
   display: "swap",
-  // Let the browser request only the weights in use. Keep the photo first.
+  // Let the browser request only the styles in use. Keep the photo first.
   preload: false,
-  weight: ["300", "400", "700"],
-  style: ["normal", "italic"],
+  adjustFontFallback: false,
+  declarations: [
+    { prop: "font-stretch", value: "100%" },
+    { prop: "unicode-range", value: "U+0020-007E, U+00A0, U+00A2-00A3, U+00A7, U+00A9, U+00AE, U+00B0-00B2, U+00B7, U+00BC-00BE, U+00D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+2032-2033, U+20AC, U+2122, U+2193, U+2212" },
+  ],
+});
+
+const merriweatherRest = localFont({
+  src: [
+    { path: "./fonts/merriweather-rest-roman.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/merriweather-rest-roman.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/merriweather-rest-roman.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/merriweather-rest-italic.woff2", weight: "300", style: "italic" },
+    { path: "./fonts/merriweather-rest-italic.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/merriweather-rest-italic.woff2", weight: "700", style: "italic" },
+  ],
+  variable: "--font-castle-rest",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    { prop: "font-stretch", value: "100%" },
+    { prop: "unicode-range", value: "U+00A1, U+00A4-00A6, U+00A8, U+00AA-00AC, U+00AF, U+00B3-00B6, U+00B8-00BB, U+00BF-00D6, U+00D8-00FF, U+0102, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+2002, U+2009, U+200B, U+201A, U+201E, U+2039-203A, U+2044, U+2191, U+2215" },
+  ],
 });
 
 const cormorant = Cormorant_Garamond({
@@ -73,7 +114,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${merriweather.variable} ${cormorant.variable} ${dmSans.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${merriweather.variable} ${merriweatherRest.variable} ${cormorant.variable} ${dmSans.variable}`}>
       <head>
         {/* Keeps outside text edits (Google call tracking) from making React
             rebuild the page. Must stay first. See lib/hydrationGuardScript.js. */}
