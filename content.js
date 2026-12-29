@@ -202,7 +202,7 @@ export const SERVICE_PAGES = {
     sections: [
       {
         heading: "Commercial Moving Services",
-        lead: "We handle commercial moves across Hartford County and Western Massachusetts. As [movers in West Hartford](/movers-west-hartford-ct/), we plan office, shop and studio moves around the narrow streets and parking limits near the Center.",
+        lead: "We handle commercial moves across Connecticut and Massachusetts. As [movers in West Hartford](/movers-west-hartford-ct/), we plan office, shop and studio moves around the narrow streets and parking limits near the Center.",
         items: [
           "Office relocations  -  desks, cubicles, conference rooms, and common areas",
           "Retail and storefront moves",

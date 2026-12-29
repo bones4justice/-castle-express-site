@@ -153,7 +153,11 @@ export default function CityPage({ params }) {
 
       {/* FORM FIRST (cityData formTop): the estimate form sits right under the
           hero, with real customer reviews under it. The page still renders
-          exactly one EstimateForm; the side column below is skipped. */}
+          exactly one EstimateForm; the side column below is skipped.
+          cityData reviews: up to three Google reviews as { name, rating, text },
+          text copied word for word from Google (never written, shortened or
+          reworded). The block stays hidden while the list is empty. Each card
+          shows the stars, the words, the name and "Google review" only. */}
       {city.formTop && (
         <section className="ip-formtop" aria-label="Free moving estimate">
           <div className="ip-formtop-inner">
@@ -166,10 +170,11 @@ export default function CityPage({ params }) {
                 <div className="ip-says-grid">
                   {city.reviews.slice(0, 3).map((r, i) => (
                     <figure key={i} className="ip-says-card">
+                      {r.rating === 5 && <div className="ip-says-stars" role="img" aria-label="5 stars">★★★★★</div>}
                       <blockquote>&ldquo;{r.text}&rdquo;</blockquote>
                       <figcaption>
                         <strong>{r.name}</strong>
-                        <span>{r.source}</span>
+                        <span>Google review</span>
                       </figcaption>
                     </figure>
                   ))}

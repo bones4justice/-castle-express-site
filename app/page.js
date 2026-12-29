@@ -269,7 +269,7 @@ export default function HomePage() {
       <TownsWeServe slugs={[
         "movers-enfield-ct", "movers-windsor-ct", "movers-suffield-ct",
         "movers-hartford-ct", "movers-longmeadow-ma", "movers-springfield-ma",
-      ]} extra={<>We are also <Link href="/movers-west-hartford-ct/" style={{ color: "inherit", fontWeight: 600 }}>movers in West Hartford</Link>, one of our busiest towns.</>} />
+      ]} />
 
       {/* ─── UNIQUE CREW & FLEET PHOTO STRIP (zero duplicates from above) ─── */}
       <section className="home-gallery" aria-label="Our crews and fleet in action">
