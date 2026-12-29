@@ -11,7 +11,8 @@ const lines = {
 
 // Never cache a time-sensitive promise in statically generated pages.
 // For a receipt, keep the promise made at submission, even if the tab stays open.
-export default function ReplyTime({ atSubmission, dot = false }) {
+// nowLine: a page can swap the in-hours line for its own wording.
+export default function ReplyTime({ atSubmission, dot = false, nowLine = null }) {
   const [period, setPeriod] = useState(null);
   useEffect(() => {
     if (atSubmission) return;
@@ -27,6 +28,6 @@ export default function ReplyTime({ atSubmission, dot = false }) {
   const active = atSubmission || period;
   return <>
     {dot && <span className={active === "now" ? "isf-dot live" : "isf-dot"} aria-hidden="true" />}
-    {lines[active] || "Request an estimate anytime."}
+    {(active === "now" && nowLine) || lines[active] || "Request an estimate anytime."}
   </>;
 }

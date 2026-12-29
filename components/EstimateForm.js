@@ -80,7 +80,11 @@ function track(name, params) {
   } catch {}
 }
 
-export default function EstimateForm({ dark = false, twoStep = false, design = null }) {
+// sameDayReply: pages that promise a same-day call back instead of the
+// 20 minute reply (fields, steps and lead tracking are identical).
+const SAME_DAY_LINE = "We call back during sales hours, usually the same day.";
+
+export default function EstimateForm({ dark = false, twoStep = false, design = null, sameDayReply = false }) {
   const uid = useId();
   const started = useRef(false);
   const [current, setCurrent] = useState("service");
@@ -714,7 +718,9 @@ export default function EstimateForm({ dark = false, twoStep = false, design = n
         </h2>
         <p className="isf-sub">
           {open
-            ? "Our Enfield team usually calls within 20 minutes to review your move."
+            ? sameDayReply
+              ? "Our Enfield team calls back during sales hours, usually the same day."
+              : "Our Enfield team usually calls within 20 minutes to review your move."
             : `Our Enfield team will call you ${followUp.label}.`}
         </p>
         <dl className="isf-recap">
@@ -771,7 +777,7 @@ export default function EstimateForm({ dark = false, twoStep = false, design = n
       <div className="isf-body">{content}</div>
       {nav}
       {(current === "service" || current === "contact") && (
-        <p className="isf-foot-note"><ReplyTime dot /></p>
+        <p className="isf-foot-note"><ReplyTime dot nowLine={sameDayReply ? SAME_DAY_LINE : null} /></p>
       )}
     </div>
   );

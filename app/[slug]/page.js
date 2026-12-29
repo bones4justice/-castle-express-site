@@ -151,6 +151,35 @@ export default function CityPage({ params }) {
           {city.localBlurb && <p>{parseInline(city.localBlurb)}</p>}
         </InteriorHero>
 
+      {/* FORM FIRST (cityData formTop): the estimate form sits right under the
+          hero, with real customer reviews under it. The page still renders
+          exactly one EstimateForm; the side column below is skipped. */}
+      {city.formTop && (
+        <section className="ip-formtop" aria-label="Free moving estimate">
+          <div className="ip-formtop-inner">
+            <div className="ip-estimate ip-estimate-top">
+              <EstimateForm sameDayReply={!!city.sameDayReply} />
+            </div>
+            {city.reviews && city.reviews.length > 0 && (
+              <div className="ip-says">
+                <h2 className="ip-says-title">What Customers Say</h2>
+                <div className="ip-says-grid">
+                  {city.reviews.slice(0, 3).map((r, i) => (
+                    <figure key={i} className="ip-says-card">
+                      <blockquote>&ldquo;{r.text}&rdquo;</blockquote>
+                      <figcaption>
+                        <strong>{r.name}</strong>
+                        <span>{r.source}</span>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* TRUST BAR */}
       <section className="trust-bar tb-v2">
         {[
@@ -164,7 +193,7 @@ export default function CityPage({ params }) {
 
       {/* MAIN CONTENT */}
       <section className="section ip-body">
-        <div className="container grid-2" style={{ alignItems: "start" }}>
+        <div className={city.formTop ? "container ip-single" : "container grid-2"} style={{ alignItems: "start" }}>
           {/* Left  -  Content */}
           <div>
             {/* LOCAL MOVERS */}
@@ -213,6 +242,16 @@ export default function CityPage({ params }) {
               As local movers serving {city.town}, {city.state}, we bring years of experience navigating {city.stateFull} roads, buildings, and neighborhoods  -  so your move goes smoothly from start to finish.
             </p>
 
+            {/* Extra town-specific sections after Local Moving (cityData afterLocal) */}
+            {(city.afterLocal || []).map((sec, i) => (
+              <div key={i}>
+                <h2 className="heading-2" style={{ marginBottom: 16 }}>{sec.h}</h2>
+                {(sec.p || []).map((para, j) => (
+                  <p key={j} className="body-md" style={{ color: "#1A1A2E", marginBottom: 32 }}>{parseInline(para)}</p>
+                ))}
+              </div>
+            ))}
+
             {/* LONG DISTANCE */}
             <h2 className="heading-2" style={{ marginBottom: 16 }}>
               {city.h2_ld}
@@ -241,9 +280,13 @@ export default function CityPage({ params }) {
             <h2 className="heading-2" style={{ marginBottom: 16 }}>
               {city.h2_commercial}
             </h2>
-            <p className="body-md" style={{ color: "#1A1A2E", marginBottom: 32 }}>
-              Castle Express handles <Link href="/services/commercial-moving/" style={linkStyle}>commercial and office relocations</Link> in {city.town} with minimal downtime and maximum efficiency. We work around your schedule to keep your business moving  -  from small offices to multi-floor commercial builds.
-            </p>
+            {city.commercialText ? (
+              <p className="body-md" style={{ color: "#1A1A2E", marginBottom: 32 }}>{parseInline(city.commercialText)}</p>
+            ) : (
+              <p className="body-md" style={{ color: "#1A1A2E", marginBottom: 32 }}>
+                Castle Express handles <Link href="/services/commercial-moving/" style={linkStyle}>commercial and office relocations</Link> in {city.town} with minimal downtime and maximum efficiency. We work around your schedule to keep your business moving  -  from small offices to multi-floor commercial builds.
+              </p>
+            )}
 
             {/* WHY CHOOSE US */}
             <h2 className="heading-2" style={{ marginBottom: 16 }}>
@@ -301,7 +344,9 @@ export default function CityPage({ params }) {
             <div style={{ marginBottom: 32 }}>
               <details className="ip-faq" style={{ marginBottom: 12, padding: "14px 18px", background: "#F9FAFB", borderRadius: 8, border: "1px solid #E5E7EB" }}>
                 <summary style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 15, color: "#1A1A2E", cursor: "pointer" }}>How much do movers cost in {city.town}, {city.state}?</summary>
-                {city.costFaq
+                {city.costFaq && city.costFaqExact
+                  ? <p className="body-sm" style={{ color: "#6B7280", marginTop: 8, lineHeight: 1.6 }}>{city.costFaq}</p>
+                  : city.costFaq
                   ? <p className="body-sm" style={{ color: "#6B7280", marginTop: 8, lineHeight: 1.6 }}>{city.costFaq} Call <a href={COMPANY.phoneLink} style={linkStyle}>{COMPANY.phone}</a> or fill out the form.</p>
                   : <p className="body-sm" style={{ color: "#6B7280", marginTop: 8, lineHeight: 1.6 }}>The cost varies by home size and distance. Most local moves in {city.town} range from $400 to $1,200. We offer free accurate estimates  -  call <a href={COMPANY.phoneLink} style={linkStyle}>{COMPANY.phone}</a> or fill out the form.</p>}
               </details>
@@ -346,16 +391,20 @@ export default function CityPage({ params }) {
             </Link>
           </div>
 
-          {/* Right  -  Estimate Form */}
-          <div className="ip-estimate">
-            <EstimateForm />
-          </div>
+          {/* Right  -  Estimate Form (pages with formTop carry it under the hero instead) */}
+          {!city.formTop && (
+            <div className="ip-estimate">
+              <EstimateForm />
+            </div>
+          )}
         </div>
       </section>
 
       {/* CTA */}
               <EstimateBand scrollToForm title={city.cta}>
-          Call us at <a href={COMPANY.phoneLink}>{COMPANY.phone}</a> or fill out the form above. We usually reply within 20 minutes during sales hours.
+          {city.ctaText
+            ? parseInline(city.ctaText)
+            : <>Call us at <a href={COMPANY.phoneLink}>{COMPANY.phone}</a> or fill out the form above. We usually reply within 20 minutes during sales hours.</>}
         </EstimateBand>
     </div>
   );

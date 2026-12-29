@@ -21,7 +21,8 @@ export const PRIORITY_TOWN_SLUGS = [
   "movers-longmeadow-ma",
 ];
 
-export default function TownsWeServe({ limit = PRIORITY_TOWN_SLUGS.length, light = false, slugs = PRIORITY_TOWN_SLUGS }) {
+// extra: optional sentence added to the end of the intro (the homepage uses it).
+export default function TownsWeServe({ limit = PRIORITY_TOWN_SLUGS.length, light = false, slugs = PRIORITY_TOWN_SLUGS, extra = null }) {
   const towns = slugs.slice(0, limit)
     .map(slug => CITY_DATA.find(c => c.slug === slug))
     .filter(Boolean);
@@ -35,7 +36,7 @@ export default function TownsWeServe({ limit = PRIORITY_TOWN_SLUGS.length, light
           <p className="body-md text-gray" style={{ maxWidth: 600, margin: "12px auto 0" }}>
             Castle Express Moving &amp; Storage has served these communities since 2011. We are{" "}
             <Link href="/movers-enfield-ct/" style={{ color: "inherit", fontWeight: 600 }}>Enfield movers</Link>{" "}
-            first, working from our own facility in town. Find your town for local details and a free estimate.
+            first, working from our own facility in town. Find your town for local details and a free estimate.{extra && <>{" "}{extra}</>}
           </p>
         </div>
         <div className="towns-grid">
