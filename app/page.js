@@ -261,6 +261,9 @@ export default function HomePage() {
               <a href="https://www.enfieldfoodshelf.org/" target="_blank" rel="noopener noreferrer" aria-label="Enfield Food Shelf" className="impact-dark-badge">
                 <Image src="/images/enfield-food-shelf-logo.png" alt="Enfield Food Shelf" width={50} height={50} />
               </a>
+              <a href="https://www.wreathsacrossamerica.org/" target="_blank" rel="noopener noreferrer" aria-label="Wreaths Across America" className="impact-dark-badge impact-wide-badge">
+                <Image src="/images/wreaths-across-america-logo.png" alt="Wreaths Across America" width={173} height={42} />
+              </a>
             </div>
           </div>
         </div>

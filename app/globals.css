@@ -2634,6 +2634,8 @@ header a:has(> .site-logo) { flex: none; }
   border-radius: 10px;
   padding: 6px;
 }
+.home-impact-bar .impact-wide-badge { padding: 8px 12px; }
+.home-impact-bar .home-impact-partners .impact-wide-badge img { max-height: 38px; }
 
 /* Unique fleet & crew photo strip + subtle Instagram link */
 .home-gallery {
@@ -2755,6 +2757,7 @@ header a:has(> .site-logo) { flex: none; }
     padding: 24px 20px;
     gap: 20px;
   }
+  .home-impact-bar .home-impact-partners { flex-wrap: wrap; flex-shrink: 1; }
   .princess-card {
     grid-template-columns: 1fr;
     gap: 28px;
