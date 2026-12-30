@@ -15,8 +15,9 @@ import EstimateScrollButton from "@/components/EstimateScrollButton";
 import { HOME_DESIGN } from "@/lib/homeDesign";
 import feedingAmericaData from "@/data/feeding-america.json";
 
+// Same count as the Giving Back page: a wreath month sponsors wreaths, not meals.
 const GIVING_BACK_TOTAL_MEALS = (feedingAmericaData.months || []).reduce(
-  (sum, m) => sum + Math.round(((m.donated || 0) + (m.matched || 0)) * (m.mealsPerDollar || feedingAmericaData.mealsPerDollar || 10)),
+  (sum, m) => m.wreaths ? sum : sum + Math.round(((m.donated || 0) + (m.matched || 0)) * (m.mealsPerDollar || feedingAmericaData.mealsPerDollar || 10)),
   0
 );
 
