@@ -49,6 +49,22 @@
       "org": "Wreaths Across America",
       "orgUrl": "https://www.wreathsacrossamerica.org/",
       "wreaths": 15
+    },
+    {
+      "month": "2026-10",
+      "donated": 180,
+      "matched": 0,
+      "org": "Enfield Food Shelf",
+      "orgUrl": "https://www.enfieldfoodshelf.org/",
+      "mealsPerDollar": 2.5
+    },
+    {
+      "month": "2026-11",
+      "donated": 150,
+      "matched": 0,
+      "org": "Enfield Food Shelf",
+      "orgUrl": "https://www.enfieldfoodshelf.org/",
+      "mealsPerDollar": 2.5
     }
   ]
 }
