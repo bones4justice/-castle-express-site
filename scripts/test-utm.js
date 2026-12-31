@@ -48,7 +48,7 @@ function loadUtm(search, { local, now } = {}) {
       static now() { return now; }
     };
   }
-  const sandbox = { URLSearchParams, Date: clock, JSON, Number };
+  const sandbox = { URL, URLSearchParams, Date: clock, JSON, Number };
   if (search !== undefined) sandbox.window = makeWindow(search, local);
   vm.createContext(sandbox);
   vm.runInContext(UTM_SOURCE, sandbox);
@@ -227,7 +227,7 @@ check("30 days: attribution older than 30 days is dropped", () => {
   const profile = new Map();
   loadUtm("?utm_source=google&utm_medium=cpc&gclid=GOLD", { local: profile, now: T0 }).captureAttribution();
   const later = loadUtm("", { local: profile, now: T0 + 31 * DAY });
-  assert.deepStrictEqual({ ...later.getAttribution() }, {});
+  assert.deepStrictEqual({ ...later.getAttribution() }, { landing_page: "/free-estimate/", referrer: "" });
   assert.deepStrictEqual({ ...later.getSmartMovingAttribution() }, {});
   assert.strictEqual(profile.size, 0);
 });
@@ -268,6 +268,71 @@ check("isGoogleAdsVisitor: organic, direct, Meta, and SSR do not qualify", () =>
   assert.strictEqual(loadUtm("?utm_source=bing&utm_medium=cpc&msclkid=M").isGoogleAdsVisitor(), false);
   assert.strictEqual(loadUtm().isGoogleAdsVisitor(), false);
 });
+
+
+check("Google referral without UTMs keeps only the hostname and landing path", () => {
+  const utm = loadUtm("?unrelated=private");
+  utm.document = { referrer: "https://www.google.com/search?q=private#fragment" };
+  utm.captureAttribution();
+  utm.window.location.pathname = "/contact/";
+  utm.captureAttribution();
+  const a = utm.getAttribution();
+  assert.strictEqual(a.landing_page, "/free-estimate/");
+  assert.strictEqual(a.referrer, "google.com");
+  assert.strictEqual(a.utm_source, undefined);
+  assert.deepStrictEqual({ ...utm.getSmartMovingAttribution() }, {
+    UtmSource: "google.com", UtmMedium: "web_referrer",
+  });
+  assert.ok(!JSON.stringify(a).includes("private"));
+  assert.strictEqual(utm.isGoogleAdsVisitor(), false);
+});
+
+check("an internal full-page navigation keeps this visit's source", () => {
+  const a = loadUtm("");
+  a.document = { referrer: "https://www.bing.com/search" };
+  a.captureAttribution();
+  const b = loadUtm("");
+  b.window.sessionStorage = a.window.sessionStorage;
+  b.window.location.pathname = "/get-estimate/";
+  b.document = { referrer: "https://www.castleexpressmoving.com/free-estimate/" };
+  assert.strictEqual(b.getAttribution().referrer, "bing.com");
+  assert.strictEqual(b.getAttribution().landing_page, "/free-estimate/");
+});
+
+check("self referrals, malformed links and private URLs add no source", () => {
+  for (const referrer of ["", "file:///home/test", "broken", "https://castleexpressmoving.com/",
+    "https://marketing.castleexpressmoving.com/", "http://127.0.0.1/", "http://localhost:3000"]) {
+    const utm = loadUtm("");
+    utm.document = { referrer };
+    assert.deepStrictEqual({ ...utm.getSmartMovingAttribution() }, {});
+  }
+});
+
+check("a tagged return keeps paid credit and separate current referral evidence", () => {
+  const profile = new Map();
+  loadUtm(CLEAN, { local: profile, now: T0 }).captureAttribution();
+  const next = loadUtm("", { local: profile, now: T0 + DAY });
+  next.document = { referrer: "https://chatgpt.com/" };
+  assert.strictEqual(next.getSmartMovingAttribution().UtmSource, "google");
+  assert.strictEqual(next.getAttribution().referrer, "chatgpt.com");
+  assert.strictEqual(next.isGoogleAdsVisitor(), false);
+});
+
+check("mixed-case tags and blocked storage survive navigation in memory", () => {
+  const utm = loadUtm("?UTM_SOURCE=partner&UTM_MEDIUM=referral&utm_campaign=local", { local: null });
+  delete utm.window.sessionStorage;
+  utm.captureAttribution();
+  utm.window.location.search = "";
+  assert.strictEqual(utm.getSmartMovingAttribution().UtmSource, "partner");
+  assert.strictEqual(utm.getSmartMovingAttribution().UtmCampaign, "local");
+});
+
+check("an untagged Facebook click alone does not establish paid traffic", () => {
+  const utm = loadUtm("?fbclid=link-click");
+  assert.strictEqual(utm.getSmartMovingAttribution().UtmMedium, "social");
+  assert.strictEqual(utm.getSmartMovingAttribution().UtmCustomTracking, "link-click");
+});
+
 
 if (failures) {
   console.error(`\ntest-utm: ${failures} case(s) failed`);
